@@ -45,7 +45,7 @@ The stored run is an example with the most common outcome of its case, not an av
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.
 
-**Main limits.** The simulated samples come from the same model as the predictions, so real error rates will be higher. The right structure must be among the candidates: in a test without it, 28 of 59 samples were decided wrongly without a warning. Automatic ¹H assignment is right for only 64 % of proton groups.
+**Main limits.** The simulated samples come from the same model as the predictions, so real error rates will be higher. The right structure must be among the candidates: with it removed, a wrong structure passed 0.99 without a warning in 23 of 47 simulated samples (eight cases that keep at least two candidates, `real_sample/README.md`). Automatic ¹H assignment is right for only 64 % of proton groups.
 
 ## Run it
 

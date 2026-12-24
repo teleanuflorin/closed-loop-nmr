@@ -61,8 +61,12 @@ Replays of the spectra of 59 finished samples at 1000 (`test_failures.py`):
 
 | what is wrong | noticed | no decision | not noticed |
 |---|---|---|---|
-| right structure missing from the candidates | 21 | 10 | 28 |
+| right structure missing, eight cases with 3 or 4 structures | 14 | 10 | 23 of 47: a wrong structure was decided |
+| right structure missing, two cases with 2 structures | 7 | - | 5 of 12: no misfit, but only one structure was left, so nothing was decided |
 | every spectrum referenced 0.06 ppm off | 57 | 2 | 0 |
+
+The replays reuse the spectra that the loop chose while the right structure was still a candidate, and end with the last of them. A loop without the right
+structure would choose other experiments and could go on, so these are not rates for real use. Files: `test_results/` (one line per sample).
 
 Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7). The Bruker reader agrees with nmrglue on every point.
 
