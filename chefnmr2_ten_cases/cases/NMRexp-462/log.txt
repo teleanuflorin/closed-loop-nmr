@@ -1,0 +1,16 @@
+library 0: (3, 1000, 32, 8) (3, 1600, 24, 8) 36 s
+library 1: (3, 4000, 32, 8) (3, 1600, 24, 8) 175 s
+samples, known 175 s
+samples, unaware 176 s
+samples, aware 176 s
+cases/NMRexp-462 177 s
+   known|1000 {'n': 150, 'right': 150, 'wrong': 0, 'undecided': 0, 'full_right': 150, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   known|100 {'n': 150, 'right': 150, 'wrong': 0, 'undecided': 0, 'full_right': 150, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   known|30 {'n': 150, 'right': 150, 'wrong': 0, 'undecided': 0, 'full_right': 150, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   unaware|100 {'n': 150, 'right': 117, 'wrong': 33, 'undecided': 0, 'full_right': 117, 'full_wrong': 33, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   aware|100 {'n': 150, 'right': 150, 'wrong': 0, 'undecided': 0, 'full_right': 150, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}

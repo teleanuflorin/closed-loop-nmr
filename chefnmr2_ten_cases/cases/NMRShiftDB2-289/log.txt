@@ -1,0 +1,16 @@
+library 0: (2, 1000, 28, 8) (2, 1600, 24, 8) 8 s
+library 1: (2, 4000, 28, 8) (2, 1600, 24, 8) 41 s
+samples, known 41 s
+samples, unaware 95 s
+samples, aware 110 s
+cases/NMRShiftDB2-289 133 s
+   known|1000 {'n': 100, 'right': 97, 'wrong': 1, 'undecided': 2, 'full_right': 97, 'full_wrong': 1, 'median_min': 1.31, 'median_experiments': 5.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 1.31, 'median_experiments': 5.0}
+   known|100 {'n': 100, 'right': 74, 'wrong': 2, 'undecided': 24, 'full_right': 74, 'full_wrong': 2, 'median_min': 8.37, 'median_experiments': 10.0} 
+      reported {'n': 50, 'right': 42, 'wrong': 0, 'undecided': 8, 'full_right': 42, 'full_wrong': 0, 'median_min': 8.26, 'median_experiments': 10.0}
+   known|30 {'n': 100, 'right': 30, 'wrong': 1, 'undecided': 69, 'full_right': 30, 'full_wrong': 1, 'median_min': 47.83, 'median_experiments': 14.0} 
+      reported {'n': 50, 'right': 17, 'wrong': 0, 'undecided': 33, 'full_right': 17, 'full_wrong': 0, 'median_min': 39.27, 'median_experiments': 14.0}
+   unaware|100 {'n': 100, 'right': 71, 'wrong': 16, 'undecided': 13, 'full_right': 71, 'full_wrong': 16, 'median_min': 5.07, 'median_experiments': 7.0} 
+      reported {'n': 50, 'right': 41, 'wrong': 1, 'undecided': 8, 'full_right': 41, 'full_wrong': 1, 'median_min': 4.71, 'median_experiments': 7.0}
+   aware|100 {'n': 100, 'right': 70, 'wrong': 2, 'undecided': 28, 'full_right': 70, 'full_wrong': 2, 'median_min': 7.31, 'median_experiments': 10.0} 
+      reported {'n': 50, 'right': 37, 'wrong': 0, 'undecided': 13, 'full_right': 37, 'full_wrong': 0, 'median_min': 7.82, 'median_experiments': 9.5}

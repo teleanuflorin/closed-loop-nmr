@@ -1,0 +1,12 @@
+{
+ "snr": 30.0,
+ "kinds": "all",
+ "stress": false,
+ "replicates": 40,
+ "decided": 40,
+ "decided_correct": 38,
+ "top_correct": 38,
+ "mean_posterior_of_top": 0.997022807341067,
+ "median_time_min": 0.6773333333333333,
+ "max_time_min": 3.820888888888889
+}

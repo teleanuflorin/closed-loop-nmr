@@ -1,0 +1,25 @@
+{"id": "SpecTeach-016", "formula": "C6H12O2", "reported": "CCCCOC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCCOC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 68}
+{"id": "SpecTeach-060", "formula": "C6H12O", "reported": "CCCCC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCCC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 71}
+{"id": "SpecTeach-068", "formula": "C6H12O2", "reported": "COC(=O)CC(C)C", "n_samples": 20, "candidates": [{"smiles": "COC(=O)CC(C)C", "votes": 19, "vote_fraction": 0.95}, {"smiles": "CC(C)CCC(=O)O", "votes": 1, "vote_fraction": 0.05}], "seconds": 83}
+{"id": "SpecTeach-072", "formula": "C7H12O2", "reported": "CCC(=O)CC(=O)CC", "n_samples": 20, "candidates": [{"smiles": "CCC(=O)CC(=O)CC", "votes": 15, "vote_fraction": 0.75}, {"smiles": "CCC(=O)C=C(O)CC", "votes": 5, "vote_fraction": 0.25}], "seconds": 68}
+{"id": "SpecTeach-073", "formula": "C8H16O2", "reported": "CCCC(C)OC(=O)CC", "n_samples": 20, "candidates": [{"smiles": "CCCC(C)OC(=O)CC", "votes": 20, "vote_fraction": 1.0}], "seconds": 77}
+{"id": "SpecTeach-086", "formula": "C7H14O2", "reported": "CC(=O)OCCC(C)C", "n_samples": 20, "candidates": [{"smiles": "CC(=O)OCCC(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 65}
+{"id": "SpecTeach-094", "formula": "C7H14O2", "reported": "CCC(C)COC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCC(C)COC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 76}
+{"id": "SpecTeach-096", "formula": "C7H14O2", "reported": "CCCCCOC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCCCOC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 64}
+{"id": "SpecTeach-106", "formula": "C8H16O2", "reported": "CCCC(=O)OCC(C)C", "n_samples": 20, "candidates": [{"smiles": "CCCC(=O)OCC(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 66}
+{"id": "SpecTeach-110", "formula": "C5H10O2", "reported": "CCOC(=O)CC", "n_samples": 20, "candidates": [{"smiles": "CCOC(=O)CC", "votes": 20, "vote_fraction": 1.0}], "seconds": 62}
+{"id": "SpecTeach-114", "formula": "C8H16O2", "reported": "CCC(=O)OCC(C)CC", "n_samples": 20, "candidates": [{"smiles": "CCC(=O)OCC(C)CC", "votes": 19, "vote_fraction": 1.0}], "seconds": 80}
+{"id": "SpecTeach-127", "formula": "C7H14O", "reported": "CCCCC(=O)CC", "n_samples": 20, "candidates": [{"smiles": "CCCCC(=O)CC", "votes": 20, "vote_fraction": 1.0}], "seconds": 63}
+{"id": "SpecTeach-134", "formula": "C6H10O3", "reported": "CCOC(=O)CC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCOC(=O)CC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 68}
+{"id": "SpecTeach-142", "formula": "C5H10O2", "reported": "CCCOC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCOC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 61}
+{"id": "SpecTeach-144", "formula": "C6H12O2", "reported": "CC(=O)OCC(C)C", "n_samples": 20, "candidates": [{"smiles": "CC(=O)OCC(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 62}
+{"id": "SpecTeach-171", "formula": "C7H14O2", "reported": "CCOC(=O)CC(C)C", "n_samples": 20, "candidates": [{"smiles": "CCOC(=O)CC(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 70}
+{"id": "SpecTeach-190", "formula": "C8H16O2", "reported": "CCC(CC)COC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCC(CC)COC(C)=O", "votes": 13, "vote_fraction": 0.65}, {"smiles": "CCCC(C)COC(C)=O", "votes": 6, "vote_fraction": 0.3}, {"smiles": "CCC(C)CCOC(C)=O", "votes": 1, "vote_fraction": 0.05}], "seconds": 72}
+{"id": "SpecTeach-192", "formula": "C8H16O2", "reported": "CCCCCCOC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCCCCOC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 72}
+{"id": "SpecTeach-215", "formula": "C8H16O2", "reported": "CCCCOC(=O)CCC", "n_samples": 20, "candidates": [{"smiles": "CCCCOC(=O)CCC", "votes": 20, "vote_fraction": 1.0}], "seconds": 68}
+{"id": "SpecTeach-005", "formula": "C7H14O", "reported": "CCCC(=O)C(C)C", "n_samples": 20, "candidates": [{"smiles": "CCCC(=O)C(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 65}
+{"id": "SpecTeach-027", "formula": "C6H12O", "reported": "CCC(=O)C(C)C", "n_samples": 20, "candidates": [{"smiles": "CCC(=O)C(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 60}
+{"id": "SpecTeach-175", "formula": "C5H10O", "reported": "CCCC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCCC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 57}
+{"id": "SpecTeach-212", "formula": "C6H12O", "reported": "CC(=O)CC(C)C", "n_samples": 20, "candidates": [{"smiles": "CC(=O)CC(C)C", "votes": 20, "vote_fraction": 1.0}], "seconds": 60}
+{"id": "SpecTeach-088", "formula": "C4H8O2", "reported": "CCOC(C)=O", "n_samples": 20, "candidates": [{"smiles": "CCOC(C)=O", "votes": 20, "vote_fraction": 1.0}], "seconds": 53}
+{"id": "SpecTeach-152", "formula": "C6H14O", "reported": "CCCC(O)CC", "n_samples": 20, "candidates": [{"smiles": "CCCC(O)CC", "votes": 20, "vote_fraction": 1.0}], "seconds": 61}

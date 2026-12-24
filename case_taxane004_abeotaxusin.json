@@ -1,0 +1,838 @@
+{
+ "name": "taxane-004, C28H40O9: 15-hydroxy-11(15→1)abeo-taxusin, OAc at C5 or at C7",
+ "short": "taxane-004 (abeo-taxusin): ChefNMR2 regioisomers, OAc at C7 vs C5",
+ "source": "ChefNMR2 test set data/taxanes.jsonl, id taxane-004 (reported structure: 15-hydroxy-11(15→1)abeo-taxusin, 5-OAc). Experimental 1H peak list as in the test set; multiplet assignment ASSUMED here (see make_case_taxane004.py).",
+ "prior_source": "Priors from a real ChefNMR2 run (CPU, 10 checkpoints, 100 samples, seed 0): 19 samples gave a valid structure; rank 1 (7-OAc) 0.158 (3 votes), rank 2 (5-OAc, reported) 0.053 (1 vote), renormalised over these two to 0.75 / 0.25. The ChefNMR2 web page shows 22% / 7.6% for the same pair (same 3:1 ratio). The other candidates (each below 0.06) are left out.",
+ "prior_note": "Priors from a real ChefNMR2 run (CPU, 10 checkpoints, 100 samples, seed 0): 19 samples gave a valid structure; rank 1 (7-OAc) 0.158 (3 votes), rank 2 (5-OAc, reported) 0.053 (1 vote), renormalised over these two to 0.75 / 0.25. The ChefNMR2 web page shows 22% / 7.6% for the same pair (same 3:1 ratio). The other candidates (each below 0.06) are left out.",
+ "field_T": 14.1,
+ "measured_peaks": [
+  {
+   "ppm": 6.16,
+   "nH": 1,
+   "mult": "d"
+  },
+  {
+   "ppm": 5.78,
+   "nH": 1,
+   "mult": "d"
+  },
+  {
+   "ppm": 5.53,
+   "nH": 1,
+   "mult": "t"
+  },
+  {
+   "ppm": 5.31,
+   "nH": 1,
+   "mult": "t"
+  },
+  {
+   "ppm": 5.17,
+   "nH": 1,
+   "mult": "s"
+  },
+  {
+   "ppm": 4.76,
+   "nH": 1,
+   "mult": "s"
+  },
+  {
+   "ppm": 2.7,
+   "nH": 1,
+   "mult": "d"
+  },
+  {
+   "ppm": 2.49,
+   "nH": 1,
+   "mult": "dd"
+  },
+  {
+   "ppm": 2.17,
+   "nH": 1,
+   "mult": "dd"
+  },
+  {
+   "ppm": 1.88,
+   "nH": 1,
+   "mult": "m"
+  },
+  {
+   "ppm": 1.79,
+   "nH": 1,
+   "mult": "m"
+  },
+  {
+   "ppm": 1.69,
+   "nH": 2,
+   "mult": "m"
+  },
+  {
+   "ppm": 1.38,
+   "nH": 1,
+   "mult": "d"
+  },
+  {
+   "ppm": 1.22,
+   "nH": 1,
+   "mult": "dd"
+  },
+  {
+   "ppm": 2.04,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 2.02,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 2.01,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 2.0,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 1.83,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 1.32,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 1.15,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 0.78,
+   "nH": 3,
+   "mult": "s"
+  }
+ ],
+ "uncertainty": {
+  "shift_ppm": 0.004,
+  "J_Hz": 0.5,
+  "note": "Shifts tied to the measured multiplets; each coupling has its own sigma (0.5-1.0 Hz): ring C J's depend on the chair conformation, which is predicted, not measured."
+ },
+ "candidates": [
+  {
+   "name": "7-OAc isomer (ChefNMR2 rank 1)",
+   "smiles": "C=C1CCC(OC(C)=O)C2(C)C1CC1(C(C)(C)O)CC(OC(C)=O)C(C)=C1C(OC(C)=O)C2OC(C)=O",
+   "prior": 0.7501,
+   "fragments": [
+    {
+     "groups": [
+      {
+       "label": "H20a",
+       "n": 1,
+       "peak": 4
+      },
+      {
+       "label": "H20b",
+       "n": 1,
+       "peak": 5
+      },
+      {
+       "label": "H3",
+       "n": 1,
+       "peak": 6
+      },
+      {
+       "label": "H2a",
+       "n": 1,
+       "peak": 11,
+       "dppm": 0.01
+      },
+      {
+       "label": "H2b",
+       "n": 1,
+       "peak": 12
+      },
+      {
+       "label": "H5a",
+       "n": 1,
+       "peak": 10
+      },
+      {
+       "label": "H5b",
+       "n": 1,
+       "peak": 13
+      },
+      {
+       "label": "H6a",
+       "n": 1,
+       "peak": 9
+      },
+      {
+       "label": "H6b",
+       "n": 1,
+       "peak": 11,
+       "dppm": -0.01
+      },
+      {
+       "label": "H7 (CH-OAc)",
+       "n": 1,
+       "peak": 3
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       1.5,
+       0.5
+      ],
+      [
+       2,
+       0,
+       1.2,
+       0.6
+      ],
+      [
+       2,
+       1,
+       1.0,
+       0.6
+      ],
+      [
+       2,
+       3,
+       7.0,
+       1.0
+      ],
+      [
+       2,
+       4,
+       0.5,
+       0.5
+      ],
+      [
+       3,
+       4,
+       -14.5,
+       0.5
+      ],
+      [
+       5,
+       0,
+       1.0,
+       0.6
+      ],
+      [
+       5,
+       1,
+       1.0,
+       0.6
+      ],
+      [
+       6,
+       0,
+       0.8,
+       0.5
+      ],
+      [
+       6,
+       1,
+       0.8,
+       0.5
+      ],
+      [
+       5,
+       6,
+       -13.5,
+       0.5
+      ],
+      [
+       5,
+       7,
+       4.0,
+       1.0
+      ],
+      [
+       5,
+       8,
+       13.0,
+       1.0
+      ],
+      [
+       6,
+       7,
+       3.5,
+       1.0
+      ],
+      [
+       6,
+       8,
+       4.0,
+       1.0
+      ],
+      [
+       7,
+       8,
+       -14.0,
+       0.5
+      ],
+      [
+       7,
+       9,
+       4.5,
+       1.0
+      ],
+      [
+       8,
+       9,
+       11.5,
+       1.0
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "H9",
+       "n": 1,
+       "peak": 1
+      },
+      {
+       "label": "H10",
+       "n": 1,
+       "peak": 0
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       10.5,
+       0.7
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "H13",
+       "n": 1,
+       "peak": 2
+      },
+      {
+       "label": "H14a",
+       "n": 1,
+       "peak": 7
+      },
+      {
+       "label": "H14b",
+       "n": 1,
+       "peak": 8
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       7.5,
+       1.0
+      ],
+      [
+       0,
+       2,
+       7.0,
+       1.0
+      ],
+      [
+       1,
+       2,
+       -14.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 14
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 15
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 16
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 17
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me18",
+       "n": 3,
+       "peak": 18
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me16/17",
+       "n": 3,
+       "peak": 19
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me16/17",
+       "n": 3,
+       "peak": 20
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me19",
+       "n": 3,
+       "peak": 21
+      }
+     ],
+     "J": []
+    }
+   ]
+  },
+  {
+   "name": "5-OAc, reported structure (rank 2)",
+   "smiles": "C=C1C(OC(C)=O)CCC2(C)C1CC1(C(C)(C)O)CC(OC(C)=O)C(C)=C1C(OC(C)=O)C2OC(C)=O",
+   "prior": 0.2499,
+   "fragments": [
+    {
+     "groups": [
+      {
+       "label": "H20a",
+       "n": 1,
+       "peak": 4
+      },
+      {
+       "label": "H20b",
+       "n": 1,
+       "peak": 5
+      },
+      {
+       "label": "H3",
+       "n": 1,
+       "peak": 6
+      },
+      {
+       "label": "H2a",
+       "n": 1,
+       "peak": 11,
+       "dppm": 0.01
+      },
+      {
+       "label": "H2b",
+       "n": 1,
+       "peak": 12
+      },
+      {
+       "label": "H5 (CH-OAc)",
+       "n": 1,
+       "peak": 3
+      },
+      {
+       "label": "H6a",
+       "n": 1,
+       "peak": 9
+      },
+      {
+       "label": "H6b",
+       "n": 1,
+       "peak": 11,
+       "dppm": -0.01
+      },
+      {
+       "label": "H7a",
+       "n": 1,
+       "peak": 10
+      },
+      {
+       "label": "H7b",
+       "n": 1,
+       "peak": 13
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       1.5,
+       0.5
+      ],
+      [
+       2,
+       0,
+       1.2,
+       0.6
+      ],
+      [
+       2,
+       1,
+       1.0,
+       0.6
+      ],
+      [
+       2,
+       3,
+       7.0,
+       1.0
+      ],
+      [
+       2,
+       4,
+       0.5,
+       0.5
+      ],
+      [
+       3,
+       4,
+       -14.5,
+       0.5
+      ],
+      [
+       5,
+       0,
+       1.2,
+       0.6
+      ],
+      [
+       5,
+       1,
+       1.0,
+       0.6
+      ],
+      [
+       5,
+       6,
+       2.8,
+       1.0
+      ],
+      [
+       5,
+       7,
+       2.8,
+       1.0
+      ],
+      [
+       6,
+       7,
+       -14.0,
+       0.5
+      ],
+      [
+       6,
+       8,
+       4.0,
+       1.0
+      ],
+      [
+       6,
+       9,
+       13.0,
+       1.0
+      ],
+      [
+       7,
+       8,
+       3.5,
+       1.0
+      ],
+      [
+       7,
+       9,
+       4.0,
+       1.0
+      ],
+      [
+       8,
+       9,
+       -13.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "H9",
+       "n": 1,
+       "peak": 1
+      },
+      {
+       "label": "H10",
+       "n": 1,
+       "peak": 0
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       10.5,
+       0.7
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "H13",
+       "n": 1,
+       "peak": 2
+      },
+      {
+       "label": "H14a",
+       "n": 1,
+       "peak": 7
+      },
+      {
+       "label": "H14b",
+       "n": 1,
+       "peak": 8
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       7.5,
+       1.0
+      ],
+      [
+       0,
+       2,
+       7.0,
+       1.0
+      ],
+      [
+       1,
+       2,
+       -14.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 14
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 15
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 16
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OAc",
+       "n": 3,
+       "peak": 17
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me18",
+       "n": 3,
+       "peak": 18
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me16/17",
+       "n": 3,
+       "peak": 19
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me16/17",
+       "n": 3,
+       "peak": 20
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "Me19",
+       "n": 3,
+       "peak": 21
+      }
+     ],
+     "J": []
+    }
+   ]
+  }
+ ],
+ "truth": {
+  "candidate": 1,
+  "seed": 2024,
+  "note": "Synthetic ground truth: the reported structure, with shifts and J's drawn once from its uncertainty model (seed 2024)."
+ },
+ "acquisition": {
+  "offset_ppm": 3.45,
+  "sweep_Hz": 4800.0,
+  "npoints": 8192,
+  "linewidth_Hz": 1.5,
+  "bin_ppm": [
+   0.6,
+   6.4,
+   0.01
+  ]
+ },
+ "experiments": {
+  "type": "z-filtered selective 1D TOCSY (ideal), as in the other examples",
+  "targets": [
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   13
+  ],
+  "mix_ms": [
+   0,
+   20,
+   40,
+   80,
+   160,
+   320
+  ],
+  "ns": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "selective_bw_Hz": 30.0,
+  "selective_pulse_ms": 60.0,
+  "d1_s": 1.5,
+  "dummy_scans": 2
+ },
+ "noise": {
+  "snr_1H_singlet_per_scan": 2.0,
+  "model_error_per_bin": 0.002,
+  "note": "As in the other examples."
+ },
+ "design": {
+  "particles_per_candidate": 32,
+  "eig_outer_samples": 600,
+  "stop_posterior": 0.99,
+  "time_budget_s": 1800
+ },
+ "chefnmr2": {
+  "n_samples": 100,
+  "seed": 0,
+  "candidates": [
+   {
+    "smiles": "C=C1CCC(OC(C)=O)C2(C)C1CC1(C(C)(C)O)CC(OC(C)=O)C(C)=C1C(OC(C)=O)C2OC(C)=O",
+    "votes": 3,
+    "vote_fraction": 0.1579
+   },
+   {
+    "smiles": "C=C1C(OC(C)=O)CCC2(C)C1CC1(C(C)(C)O)CC(OC(C)=O)C(C)=C1C(OC(C)=O)C2OC(C)=O",
+    "votes": 1,
+    "vote_fraction": 0.0526
+   },
+   {
+    "smiles": "C=C1C(O)CCC2(C)C1CC1(OC(C)=O)CC(OC(C)=O)C(C)=C(C(OC(C)=O)C2OC(C)=O)C1(C)C",
+    "votes": 1,
+    "vote_fraction": 0.0526
+   },
+   {
+    "smiles": "C=C1C(O)CCC2(CO)C(OC(C)=O)C(OC(C)=O)C3=C(C)C(OC(C)=O)CC(O)(C4CC12C4)C3(C)C",
+    "votes": 1,
+    "vote_fraction": 0.0526
+   },
+   {
+    "smiles": "C=C1C(O)CCC2(C)C(OC(C)=O)C(OC(C)=O)C3=C(C)C(OC(C)=O)CC(C(OC(C)=O)C12)C3(C)C",
+    "votes": 1,
+    "vote_fraction": 0.0526
+   },
+   {
+    "smiles": "C=C1C(O)CC(OC(C)=O)C2(C)C1CC1CC(OC(C)=O)C(C)=C(C(OC(C)=O)C2OC(C)=O)C1(C)C",
+    "votes": 1,
+    "vote_fraction": 0.0526
+   }
+  ]
+ }
+}

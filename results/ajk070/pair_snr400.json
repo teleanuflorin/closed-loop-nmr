@@ -1,0 +1,146 @@
+[
+ {
+  "snr": 400.0,
+  "stress": false,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    32
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    32
+   ]
+  ],
+  "minutes": 6.0,
+  "right": 0.948,
+  "wrong": 0.0,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": true,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    32
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    32
+   ]
+  ],
+  "minutes": 6.0,
+  "right": 0.79,
+  "wrong": 0.073,
+  "median_p_true": 0.9999
+ },
+ {
+  "snr": 400.0,
+  "stress": false,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    128
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    128
+   ]
+  ],
+  "minutes": 21.9,
+  "right": 0.963,
+  "wrong": 0.0,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": true,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    128
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    128
+   ]
+  ],
+  "minutes": 21.9,
+  "right": 0.812,
+  "wrong": 0.065,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": false,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    512
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    512
+   ]
+  ],
+  "minutes": 85.7,
+  "right": 0.96,
+  "wrong": 0.0,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": true,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    512
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    512
+   ]
+  ],
+  "minutes": 85.7,
+  "right": 0.844,
+  "wrong": 0.065,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": false,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    2048
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    2048
+   ]
+  ],
+  "minutes": 340.7,
+  "right": 0.958,
+  "wrong": 0.0,
+  "median_p_true": 1.0
+ },
+ {
+  "snr": 400.0,
+  "stress": true,
+  "experiments": [
+   [
+    "sel-HMBC 1H 8.6754 ppm, 62.5 ms, t1 4 ms",
+    2048
+   ],
+   [
+    "sel-NOESY 1H 6.7761 ppm, 800 ms",
+    2048
+   ]
+  ],
+  "minutes": 340.7,
+  "right": 0.85,
+  "wrong": 0.069,
+  "median_p_true": 1.0
+ }
+]

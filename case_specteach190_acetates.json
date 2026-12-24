@@ -1,0 +1,343 @@
+{
+ "name": "SpecTeach-190, C8H16O2: three acetate esters proposed by ChefNMR2",
+ "short": "SpecTeach-190: 2-ethylbutyl vs 2-methylpentyl vs 2,3-dimethylbutyl acetate (real ChefNMR2 priors)",
+ "source": "ChefNMR2 test set data/specteach.jsonl, id SpecTeach-190 (reported structure: 2-ethylbutyl acetate). Peak list as in the test set (automatically picked, shifts about 0.3 ppm below CDCl3 values, integrals off). Multiplets re-assigned here: 3.66 (2H, OCH2), 1.71 (3H, acetyl), 1.18 (1H, CH), 1.03 (4H, CH2), 0.57 (6H, CH3); the test set's 1.72 (d, 1H) is taken as part of the acetyl singlet.",
+ "prior_source": "Priors are ChefNMR2's vote fractions from a real run (10 released checkpoints, 100 samples, seed 0, CPU): 0.6566 / 0.3131 / 0.0303. The reported structure is the top candidate.",
+ "prior_note": "Priors = ChefNMR2 vote fractions (100 samples, seed 0). Chemical shifts of the second and third candidates are assigned to the same measured multiplets, with small per-group offsets where a candidate has two different groups in one multiplet; J values are typical vicinal values.",
+ "chefnmr2": {
+  "n_samples": 100,
+  "seed": 0,
+  "candidates": [
+   {
+    "smiles": "CCC(CC)COC(C)=O",
+    "vote_fraction": 0.6566
+   },
+   {
+    "smiles": "CCCC(C)COC(C)=O",
+    "vote_fraction": 0.3131
+   },
+   {
+    "smiles": "CC(=O)OCC(C)C(C)C",
+    "vote_fraction": 0.0303
+   }
+  ]
+ },
+ "field_T": 14.1,
+ "measured_peaks": [
+  {
+   "ppm": 3.66,
+   "nH": 2,
+   "mult": "d"
+  },
+  {
+   "ppm": 1.71,
+   "nH": 3,
+   "mult": "s"
+  },
+  {
+   "ppm": 1.18,
+   "nH": 1,
+   "mult": "m"
+  },
+  {
+   "ppm": 1.03,
+   "nH": 4,
+   "mult": "m"
+  },
+  {
+   "ppm": 0.57,
+   "nH": 6,
+   "mult": "m"
+  }
+ ],
+ "uncertainty": {
+  "shift_ppm": 0.004,
+  "J_Hz": 0.5,
+  "note": "As in the ethyl butanoate case. Shifts are tied to the measured multiplet centres (plus the fixed group offsets), J's are predicted."
+ },
+ "candidates": [
+  {
+   "name": "2-ethylbutyl acetate",
+   "smiles": "CCC(CC)COC(C)=O",
+   "prior": 0.6566,
+   "fragments": [
+    {
+     "groups": [
+      {
+       "label": "C(=O)CH3",
+       "n": 3,
+       "peak": 1
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OCH2",
+       "n": 2,
+       "peak": 0
+      },
+      {
+       "label": "CH",
+       "n": 1,
+       "peak": 2
+      },
+      {
+       "label": "CH2 (x2, equivalent ethyls)",
+       "n": 4,
+       "peak": 3
+      },
+      {
+       "label": "CH3 (x2)",
+       "n": 6,
+       "peak": 4
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       5.8
+      ],
+      [
+       1,
+       2,
+       6.5
+      ],
+      [
+       2,
+       3,
+       7.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2-methylpentyl acetate",
+   "smiles": "CCCC(C)COC(C)=O",
+   "prior": 0.3131,
+   "fragments": [
+    {
+     "groups": [
+      {
+       "label": "C(=O)CH3",
+       "n": 3,
+       "peak": 1
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OCH2",
+       "n": 2,
+       "peak": 0
+      },
+      {
+       "label": "CH",
+       "n": 1,
+       "peak": 2
+      },
+      {
+       "label": "CH-CH3 (d)",
+       "n": 3,
+       "peak": 4,
+       "dppm": 0.03
+      },
+      {
+       "label": "CH2 (C3)",
+       "n": 2,
+       "peak": 3,
+       "dppm": 0.04
+      },
+      {
+       "label": "CH2 (C4)",
+       "n": 2,
+       "peak": 3,
+       "dppm": -0.04
+      },
+      {
+       "label": "CH3 (t)",
+       "n": 3,
+       "peak": 4,
+       "dppm": -0.03
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       6.3
+      ],
+      [
+       1,
+       2,
+       6.8
+      ],
+      [
+       1,
+       3,
+       6.5
+      ],
+      [
+       3,
+       4,
+       7.0
+      ],
+      [
+       4,
+       5,
+       7.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2,3-dimethylbutyl acetate",
+   "smiles": "CC(=O)OCC(C)C(C)C",
+   "prior": 0.0303,
+   "fragments": [
+    {
+     "groups": [
+      {
+       "label": "C(=O)CH3",
+       "n": 3,
+       "peak": 1
+      }
+     ],
+     "J": []
+    },
+    {
+     "groups": [
+      {
+       "label": "OCH2",
+       "n": 2,
+       "peak": 0
+      },
+      {
+       "label": "C2-H",
+       "n": 1,
+       "peak": 2
+      },
+      {
+       "label": "C2-CH3 (d)",
+       "n": 3,
+       "peak": 4,
+       "dppm": 0.02
+      },
+      {
+       "label": "C3-H",
+       "n": 1,
+       "peak": 3
+      },
+      {
+       "label": "C3-(CH3)2 (d)",
+       "n": 6,
+       "peak": 4,
+       "dppm": -0.01
+      }
+     ],
+     "J": [
+      [
+       0,
+       1,
+       6.3
+      ],
+      [
+       1,
+       2,
+       6.9
+      ],
+      [
+       1,
+       3,
+       6.0
+      ],
+      [
+       3,
+       4,
+       6.8
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "truth": {
+  "candidate": 0,
+  "note": "Synthetic ground truth = the reported structure; J values differ slightly from the predictions.",
+  "J": [
+   [],
+   [
+    5.95,
+    6.4,
+    7.5
+   ]
+  ],
+  "shift_ppm_offsets": [
+   [
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "acquisition": {
+  "offset_ppm": 2.2,
+  "sweep_Hz": 3000.0,
+  "npoints": 4096,
+  "linewidth_Hz": 1.5,
+  "bin_ppm": [
+   0.3,
+   3.9,
+   0.01
+  ]
+ },
+ "experiments": {
+  "type": "z-filtered selective 1D TOCSY (ideal), as in the ethyl butanoate case",
+  "targets": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "mix_ms": [
+   0,
+   20,
+   40,
+   80,
+   160
+  ],
+  "ns": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "selective_bw_Hz": 30.0,
+  "selective_pulse_ms": 60.0,
+  "d1_s": 1.5,
+  "dummy_scans": 2
+ },
+ "noise": {
+  "snr_1H_singlet_per_scan": 2.0,
+  "model_error_per_bin": 0.002,
+  "note": "As in the ethyl butanoate case."
+ },
+ "design": {
+  "particles_per_candidate": 24,
+  "eig_outer_samples": 600,
+  "stop_posterior": 0.99,
+  "time_budget_s": 1800
+ }
+}

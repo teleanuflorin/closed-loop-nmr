@@ -1,0 +1,30 @@
+{
+ "snr": 1000.0,
+ "kinds": [
+  "hsqc",
+  "hmbc"
+ ],
+ "stress": false,
+ "replicates": 40,
+ "decided": 40,
+ "decided_correct": 40,
+ "top_correct": 40,
+ "mean_posterior_of_top": 0.9990724311324566,
+ "median_time_min": 0.6734583333333333,
+ "max_time_min": 1.3548536666666666,
+ "confirmation": {
+  "agrees": {
+   "right": 0,
+   "wrong": 0
+  },
+  "disagrees": {
+   "right": 0,
+   "wrong": 0
+  },
+  "undecided": {
+   "right": 40,
+   "wrong": 0
+  },
+  "median_extra_min": 2.6193533333333336
+ }
+}

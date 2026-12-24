@@ -1,0 +1,16 @@
+library 0: (2, 1000, 16, 5) (2, 1600, 12, 5) 24 s
+library 1: (2, 4000, 16, 5) (2, 1600, 12, 5) 96 s
+samples, known 96 s
+samples, unaware 96 s
+samples, aware 96 s
+cases/SpecTeach-190 97 s
+   known|1000 {'n': 100, 'right': 100, 'wrong': 0, 'undecided': 0, 'full_right': 100, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   known|100 {'n': 100, 'right': 100, 'wrong': 0, 'undecided': 0, 'full_right': 100, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   known|30 {'n': 100, 'right': 100, 'wrong': 0, 'undecided': 0, 'full_right': 100, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   unaware|100 {'n': 100, 'right': 71, 'wrong': 29, 'undecided': 0, 'full_right': 71, 'full_wrong': 29, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}
+   aware|100 {'n': 100, 'right': 100, 'wrong': 0, 'undecided': 0, 'full_right': 100, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0} 
+      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 50, 'full_wrong': 0, 'median_min': 0.22, 'median_experiments': 1.0}

@@ -1,0 +1,8 @@
+# Python 3.11
+spynach @ git+https://github.com/teleanuflorin/spynach.git
+numpy
+scipy
+rdkit
+lightgbm
+matplotlib
+pillow

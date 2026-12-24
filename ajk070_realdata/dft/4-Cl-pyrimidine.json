@@ -1,0 +1,11 @@
+{
+ "name": "4-Cl-pyrimidine",
+ "nao": 223,
+ "converged": true,
+ "J": {
+  "C1 (C-Cl-N), 3 bonds": 9.94,
+  "C3 (H-N-N), 3 bonds": 12.42,
+  "C5 (C-H-N), 1 bonds": 187.1,
+  "C6 (C-C-H), 2 bonds": 9.9
+ }
+}

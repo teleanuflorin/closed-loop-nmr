@@ -1,0 +1,48 @@
+{
+ "ground_truth": "ethyl butanoate",
+ "prior": [
+  0.53,
+  0.46999999999999975
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "time_s": 11.861333333333334,
+   "target_ppm": 1.25,
+   "mix_ms": 40,
+   "ns": 2,
+   "eig_bits": 0.6688323361356672,
+   "bits_per_min": 3.3832570960100066,
+   "posterior": [
+    0.9394084738701889,
+    0.06059152612981099
+   ]
+  },
+  {
+   "step": 2,
+   "time_s": 23.72266666666667,
+   "target_ppm": 1.25,
+   "mix_ms": 40,
+   "ns": 2,
+   "eig_bits": 0.19994697385105045,
+   "bits_per_min": 1.011422417187193,
+   "posterior": [
+    0.9998377452248037,
+    0.00016225477519629878
+   ]
+  }
+ ],
+ "final_posterior": [
+  0.9998377452248037,
+  0.00016225477519629878
+ ],
+ "total_time_min": 0.39537777777777783,
+ "replicates": {
+  "n": 20,
+  "reached_stop_and_correct": 20,
+  "converged_to_wrong_candidate": 0,
+  "median_time_min": 0.39537777777777783,
+  "max_time_min": 0.8896000000000001,
+  "median_steps": 2.0
+ }
+}

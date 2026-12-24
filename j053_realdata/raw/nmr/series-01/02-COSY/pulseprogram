@@ -1,0 +1,98 @@
+;cosygpqf45
+;avance-version (00/04/28)
+;2D homonuclear shift correlation
+;using gradient pulses for selection
+;
+;$CLASS=HighRes
+;$DIM=2D
+;$TYPE=
+;$SUBTYPE=
+;$COMMENT=
+
+
+;$OWNER=neutral
+;Avance2.incl
+;   for TCU3
+;
+;avance-version (13/06/17)
+;
+;$CLASS=HighRes Incl
+;$COMMENT=
+;$Id: Avance2.incl,v 1.23.8.3 2013/08/30 09:44:49 ber Exp $
+
+;Grad2.incl  -  include file for Gradient Spectroscopy
+;   for TCU3
+;
+;avance-version (07/01/17)
+;
+;$CLASS=HighRes Incl
+;$COMMENT=
+
+define list<gradient> EA=<EA>
+
+
+;$Id: Grad2.incl,v 1.13.8.1 2012/01/31 17:56:17 ber Exp $
+
+
+"d0=3u"
+"d13=4u"
+
+"in0=inf1"
+
+define delay MCWRK
+define delay MCREST
+"MCREST = d1 - d1"
+"MCWRK = 0.500000*d1"
+
+    dccorr
+1 ze
+2 MCWRK 
+LBLF1, MCWRK
+  MCREST
+3 p1 ph1
+  d0
+  50u setnmr3|0 setnmr0|34|32|33 ctrlgrad 0
+  p16:gp1
+  d16
+  p1*0.5 ph2
+  d13
+  p16:gp2
+  d16
+  4u setnmr3^0 setnmr0^34^32^33 ctrlgrad 7
+  go=2 ph31
+  MCWRK  wr #0 if #0 zd id0 
+  lo to LBLF1 times td1
+  MCWRK
+exit
+
+
+ph1=0 2
+ph2=0 0 2 2
+ph31=0 2
+;pl1 : f1 channel - power level for pulse (default)
+;p0 : f1 channel -  20 to 90 degree high power pulse
+;p1 : f1 channel -  90 degree high power pulse
+;p16: homospoil/gradient pulse
+;d0 : incremented delay (2D)                         [3 usec]
+;d1 : relaxation delay; 1-5 * T1
+;d13: short delay                                    [4 usec]
+;d16: delay for homospoil/gradient recovery
+;in0: 1/(1 * SW) = 2 * DW
+;nd0: 1
+;NS: 1 * n
+;DS: 16
+;td1: number of experiments
+;FnMODE: QF
+
+;use gradient ratio:	gp 1 : gp 2
+;			  10 :   10
+
+;for z-only gradients:
+;gpz1: 10%
+;gpz2: 10%
+;use gradient files:   
+;gpnam1: SINE.100
+;gpnam2: SINE.100
+
+
+;$Id: cosygpqf,v 1.4 2005/11/10 12:16:59 ber Exp $

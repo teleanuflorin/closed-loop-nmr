@@ -1,0 +1,48 @@
+{
+ "ground_truth": "propyl propanoate",
+ "prior": [
+  0.53,
+  0.46999999999999975
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "time_s": 11.861333333333334,
+   "target_ppm": 1.25,
+   "mix_ms": 40,
+   "ns": 2,
+   "eig_bits": 0.6688323361356672,
+   "bits_per_min": 3.3832570960100066,
+   "posterior": [
+    0.013832487500055881,
+    0.9861675124999442
+   ]
+  },
+  {
+   "step": 2,
+   "time_s": 23.72266666666667,
+   "target_ppm": 1.25,
+   "mix_ms": 40,
+   "ns": 2,
+   "eig_bits": 0.0620169988518883,
+   "bits_per_min": 0.31371008861679106,
+   "posterior": [
+    0.002249958967128157,
+    0.9977500410328717
+   ]
+  }
+ ],
+ "final_posterior": [
+  0.002249958967128157,
+  0.9977500410328717
+ ],
+ "total_time_min": 0.39537777777777783,
+ "replicates": {
+  "n": 20,
+  "reached_stop_and_correct": 20,
+  "converged_to_wrong_candidate": 0,
+  "median_time_min": 0.39537777777777783,
+  "max_time_min": 1.1861333333333335,
+  "median_steps": 2.0
+ }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+work/
+# rebuilt by the scripts, see README.md
+viewers/data/
+results/**/library.npz
+results/**/fine.npz
+results/library.npz
+results/fine.npz
+results/web_data.json
+results/**/web_data.json
+chefnmr2_ten_cases/cases/*/library.npz

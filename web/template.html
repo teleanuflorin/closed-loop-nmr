@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selective NMR Design</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --ink: #1d1f23; --muted: #646a73; --line: #e1e2e0;
+  --accent: #2a6fdb; --c0: #2a6fdb; --c1: #e0782f; --c2: #3a9e5c; --c3: #9b59b6;
+  --meas: #1d1f23; --hl: #d9384a; --good: #2f8f4e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --card: #1e2125; --ink: #e8e9ea; --muted: #9aa0a8; --line: #33373d;
+    --accent: #6ea2ff; --c0: #6ea2ff; --c1: #f19a5a; --c2: #5cc07f; --c3: #c08ae0; --meas: #e8e9ea; --hl: #ff6b7a; --good: #5cc07f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --card: #1e2125; --ink: #e8e9ea; --muted: #9aa0a8; --line: #33373d;
+  --accent: #6ea2ff; --c0: #6ea2ff; --c1: #f19a5a; --c2: #5cc07f; --c3: #c08ae0; --meas: #e8e9ea; --hl: #ff6b7a; --good: #5cc07f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 16px 8px; max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); max-width: 900px; }
+main { max-width: 1240px; margin: 0 auto; padding: 8px 16px 40px; display: grid; grid-template-columns: 300px 1fr; gap: 14px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.stack { display: grid; gap: 14px; align-content: start; min-width: 0; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+select, input[type=number] { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+input[type=range] { width: 100%; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+button { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; width: 100%; margin-top: 8px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.cands { display: grid; gap: 8px; }
+.cand { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+.sw { width: 12px; height: 12px; border-radius: 3px; }
+.cand small { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; display: block; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; grid-column: 2 / 4; }
+.bar > div { height: 100%; transition: width .3s; }
+.big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1.4em; }
+.status.done { color: var(--good); font-weight: 600; }
+svg { width: 100%; height: auto; display: block; }
+svg text { fill: var(--muted); font-size: 11px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.hm { display: grid; gap: 3px; font-variant-numeric: tabular-nums; }
+.hm .cell { border-radius: 4px; padding: 6px 2px; text-align: center; font-size: 11px; cursor: pointer; border: 2px solid transparent; line-height: 1.2; }
+.hm .cell.sel { border-color: var(--hl); }
+.hm .hd { font-size: 11px; color: var(--muted); text-align: center; align-self: center; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+details { font-size: 13px; }
+details summary { cursor: pointer; font-weight: 600; }
+details li { margin: 4px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; background: var(--c, currentColor); }
+code { font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip { width: auto; margin: 0; padding: 5px 9px; font-size: 12px; text-align: left; line-height: 1.3; }
+.chip small { font-variant-numeric: tabular-nums; }
+.chip.on { border-color: var(--hl); box-shadow: 0 0 0 1px var(--hl) inset; }
+.chip.next { border-style: dashed; }
+.flowsteps { margin: 4px 0 0 18px; padding: 0; font-size: 13px; }
+.flowsteps li { margin: 6px 0; }
+table.mini { width: auto; margin: 6px 0; }
+table.mini td, table.mini th { padding: 2px 8px; }
+table.mini tr.hl td { color: var(--hl); font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin: 0 10px 8px 0; font-size: 12px; }
+.seg button { width: auto; margin: 0; border: 0; border-radius: 0; padding: 4px 10px; background: var(--bg); color: var(--muted); }
+.seg button.on { background: var(--accent); color: #fff; }
+.seg + .seg { }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bayesian design of selective 1D NMR experiments</h1>
+  <div class="sub">Candidate structures for the same 1D spectra. The page picks the selective 1D TOCSY with the highest expected information gain per minute, simulates the measurement from the structure you choose as the truth, and updates the odds with Bayes' rule. The spectra were simulated with Spynach in Python and are stored in this file. The design and the Bayesian updates run live in your browser.</div>
+  <div class="sub" id="casedesc" style="margin-top:6px"></div>
+</header>
+<main>
+  <div class="stack">
+    <section class="card">
+      <h2>Candidates (current odds)</h2>
+      <div class="cands" id="cands"></div>
+      <div class="row" style="margin-top:12px">
+        <div><div class="big" id="clock">0.0 min</div><div class="status">spectrometer time</div></div>
+        <div><div class="big" id="nsteps">0</div><div class="status">experiments</div></div>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+    <section class="card">
+      <h2>Set-up</h2>
+      <label for="case">Example</label>
+      <select id="case"></select>
+      <label for="truth">Ground truth (used only to simulate the measurements)</label>
+      <select id="truth"></select>
+      <label for="snr">Sensitivity: SNR of a 1-proton singlet in one scan = <b id="snrv"></b></label>
+      <input type="range" id="snr" min="-1.3" max="1.3" step="0.01">
+      <label for="prior">Prior for <span id="prior0name"></span> = <b id="priorv"></b></label>
+      <input type="range" id="prior" min="0.02" max="0.98" step="0.01">
+      <div class="row">
+        <div><label for="stop">Stop at p ≥</label><input type="number" id="stop" min="0.6" max="0.9999" step="0.005"></div>
+        <div><label for="seed">Noise seed</label><input type="number" id="seed" min="1" step="1" value="1"></div>
+      </div>
+      <button id="reset">Reset with these settings</button>
+    </section>
+    <section class="card">
+      <h2>Run</h2>
+      <button class="primary" id="btnDesign">1. Design next experiment</button>
+      <button id="btnMeasure" disabled>2. Acquire (simulate) and update odds</button>
+      <button id="btnAuto">Run to convergence</button>
+      <div class="hint">After a design you can click any cell of the map to run that experiment instead, at its best number of scans.</div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <div class="grid2">
+      <section class="card">
+        <h2>Expected information gain per minute</h2>
+        <div id="heat"><div class="hint">Press “Design next experiment”.</div></div>
+        <div class="hint" id="heatnote"></div>
+      </section>
+      <section class="card">
+        <h2>Odds vs spectrometer time</h2>
+        <div id="trace"></div>
+        <div class="legend" id="traceleg"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Decision workflow, step by step</h2>
+      <div id="flow"></div>
+    </section>
+    <section class="card">
+      <h2 id="spech">Spectra</h2>
+      <div><span class="seg" id="xmode"><button data-v="zoom" class="on">Zoom on multiplets</button><button data-v="full">Whole spectrum</button></span><span class="seg" id="ymode"><button data-v="fine" class="on">Full resolution</button><button data-v="bins">0.01 ppm bins (used by the statistics)</button></span></div>
+      <div id="spec"><div class="hint">The selected experiment's predicted spectra and the simulated measurement appear here.</div></div>
+      <div class="legend" id="specleg"></div>
+    </section>
+    <section class="card">
+      <h2>Experiment log</h2>
+      <div class="tablewrap"><table id="log"><thead><tr><th>#</th><th>Excite</th><th>Mixing</th><th>Scans</th><th>Time</th><th>EIG</th><th>bits/min</th><th id="logp"></th><th>Total</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="card">
+      <details>
+        <summary>How it works and what is assumed</summary>
+        <ul>
+          <li><b>Forward model (Spynach, precomputed).</b> Each candidate is split into isolated spin fragments (proton groups separated by a carbonyl, an ester or ether oxygen or a quaternary carbon do not couple). These are simulated at 14.1 T in Hilbert space with full strong coupling. The idealised sequence is selective Gaussian 90° (30 Hz), then isotropic mixing, then a z-filter with ideal zero-quantum suppression, then 90° and acquire. Spectra are normalised to 1 per proton and integrated into 0.01 ppm bins, which are the data the statistics use. The plots also show the unbinned spectra (2× zero-filled) so the multiplets are resolved.</li>
+          <li><b>Prediction uncertainty.</b> There are 48 parameter draws per candidate: shifts ± 0.004 ppm around the assigned multiplet, and J ± 0.5 Hz around typical vicinal values. Together they give p(spectrum | candidate) as a mixture.</li>
+          <li><b>Design.</b> EIG = H[p(m)] − E<sub>y</sub> H[p(m | y)] in bits, estimated by nested Monte Carlo with 600 simulated outcomes and leave-one-out. Each experiment's time is (ns + 2 dummy scans) × (d1 1.5 s + selective pulse 60 ms + mixing + acquisition 1.37 s).</li>
+          <li><b>Measurement.</b> The truth spectrum plus white Gaussian noise per bin. The truth's J values differ from the predictions, so the model is never exactly right. The likelihood adds a model error of 0.002 proton per bin.</li>
+          <li><b>Assumed.</b> The priors are illustrative ChefNMR2-style vote fractions, not the result of a ChefNMR2 run. The pulses and mixing are perfect, with no NOE/ROE or relaxation during mixing, and the intensity scale is known. The existing 1D data are not reused as evidence, to avoid double counting with ChefNMR2.</li>
+        </ul>
+        <div class="hint">Source: the repository this page came with (seltocsy.py, build_library.py, design_loop.py, export_web_data.py). To change the case, edit the JSON and re-run build_library.py, export_web_data.py and make_html.py.</div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<script>/*__ENGINE__*/</script>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+const CASES = JSON.parse(document.getElementById("data").textContent);   // one entry per example
+let D, model, M, FINE = null;
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = m => cssv("--c" + m);
+const $ = id => document.getElementById(id);
+const S_OUTER = 600;
+
+let st;  // state
+function settings() {
+  const p0 = +$("prior").value;
+  const priors = M === 2 ? [p0, 1 - p0] : D.candidates.map(c => c.prior);
+  return { truth: +$("truth").value, snr: Math.pow(10, +$("snr").value), priors, stop: +$("stop").value, seed: +$("seed").value };
+}
+function reset() {
+  const s = settings();
+  st = { ...s, rand: mulberry32(s.seed), logW: model.initialLogW(s.priors), clock: 0, steps: [], design: null, choice: null,
+         history: [{ time: 0, p: model.candidatePosterior(model.initialLogW(s.priors)) }], lastY: null, viewStep: null };
+  renderAll();
+}
+
+async function loadCase(i) {
+  D = CASES[i]; model = new DesignModel(D); M = model.M;
+  FINE = null; try { FINE = await decodeFine(); } catch (e) { console.warn("full-resolution spectra unavailable", e); }
+  $("truth").innerHTML = "";
+  D.candidates.forEach((c, m) => { const o = document.createElement("option"); o.value = m; o.textContent = c.name; $("truth").appendChild(o); });
+  $("truth").value = D.truth_default ?? 0;
+  $("snr").value = Math.log10(D.snr);
+  $("prior").value = D.candidates[0].prior;
+  $("prior").disabled = M !== 2;
+  $("prior0name").textContent = M === 2 ? D.candidates[0].name : "the candidates (fixed: more than two)";
+  $("stop").value = D.stop;
+  $("logp").textContent = "p(" + D.candidates[0].name + ")";
+  $("casedesc").innerHTML = `<b>${D.case}</b>. ${D.prior_source || ""}`;
+  $("snrv").textContent = Math.pow(10, +$("snr").value).toFixed(2); $("priorv").textContent = (+$("prior").value).toFixed(2);
+  reset();
+}
+function init() {
+  CASES.forEach((c, i) => { const o = document.createElement("option"); o.value = i; o.textContent = c.short || c.case; $("case").appendChild(o); });
+  $("case").addEventListener("change", () => loadCase(+$("case").value));
+  const upd = () => { $("snrv").textContent = Math.pow(10, +$("snr").value).toFixed(2); $("priorv").textContent = (+$("prior").value).toFixed(2); };
+  ["snr", "prior"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  ["truth", "snr", "prior", "stop", "seed"].forEach(id => $(id).addEventListener("change", reset));
+  $("reset").onclick = reset;
+  $("btnDesign").onclick = () => busy(() => doDesign());
+  $("btnMeasure").onclick = () => busy(() => doMeasure());
+  $("btnAuto").onclick = autoRun;
+  for (const id of ["xmode", "ymode"]) $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
+    view[id] = b.dataset.v; $(id).querySelectorAll("button").forEach(c => c.classList.toggle("on", c === b)); renderSpec(); });
+  loadCase(0);
+}
+const view = { xmode: "zoom", ymode: "fine" };
+
+// ---------------------------------------------------------------- full-resolution spectra (plots only)
+// D.fine holds the unbinned Spynach spectra (zero-filled for plotting) in windows around each multiplet,
+// int16 + gzip + base64. The statistics never use them: they use the 0.01 ppm bins in D.mu / D.truth.
+async function decodeFine() {
+  const F = D.fine;
+  if (!F || typeof DecompressionStream === "undefined") return null;
+  const unpack = async b64 => {
+    const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    return new Int16Array(buf);
+  };
+  const [mu, truth] = await Promise.all([unpack(F.mu), unpack(F.truth)]);
+  const P = F.shape_mu[4];
+  // kept point j sits at full-grid index gidx[j]; full-grid point i lies in 0.01 ppm bin bin[i]
+  const gidx = new Int32Array(P); let j = 0;
+  for (const [i0, n] of F.runs) for (let i = 0; i < n; i++) gidx[j++] = i0 + i;
+  const step = D.all_bins_ppm[2], nb = Math.round((D.all_bins_ppm[1] - D.all_bins_ppm[0]) / step) + 1;
+  const bin = new Int32Array(F.n);
+  for (let i = 0; i < F.n; i++) { const b = Math.floor((F.ppm0 + i * F.d_ppm - D.bin_lo_edge) / step + 1e-9); bin[i] = b >= 0 && b < nb ? b : -1; }
+  return { mu, truth, P, gidx, bin, nb, toDensity: step / F.d_ppm };   // protons per point -> protons per 0.01 ppm
+}
+// full-resolution spectra of each candidate's most probable parameter draws (particles), on the full grid,
+// in protons per 0.01 ppm: [{a, w}] sorted by weight, w relative to the best draw. A mean over draws would
+// smear the multiplets (each draw has its own shifts and J's), so the plot shows real draws instead.
+function fineDraws(logW, t, x, top = 8) {
+  const F = D.fine, [M, K, T, X, P] = F.shape_mu, sc = F.scale[t][x] / (F.qmax || 32767) * FINE.toDensity;
+  return Array.from({ length: M }, (_, m) => {
+    const ks = Array.from({ length: K }, (_, k) => k).sort((a, b) => logW[m * K + b] - logW[m * K + a]).slice(0, top);
+    const best = logW[m * K + ks[0]];
+    return ks.map(k => {
+      const f = new Float64Array(F.n), off = (((m * K + k) * T + t) * X + x) * P;
+      for (let p = 0; p < P; p++) f[FINE.gidx[p]] = FINE.mu[off + p] * sc;
+      return { a: f, w: Math.exp(logW[m * K + k] - best) };
+    }).filter(d => d.w > 1e-3);
+  });
+}
+// simulated measurement at full resolution: truth + white noise per point, drawn conditional on the
+// binned noise that the Bayesian update actually saw, so that every 0.01 ppm bin sums to the data y.
+function fineMeasured(yBins, truthIdx, t, x, sn, seed) {
+  const F = D.fine, [, T, X, P] = F.shape_truth, sc = F.scale[t][x] / (F.qmax || 32767) * FINE.toDensity;
+  const f = new Float64Array(F.n), off = ((truthIdx * T + t) * X + x) * P;
+  for (let p = 0; p < P; p++) f[FINE.gidx[p]] = FINE.truth[off + p] * sc;
+  const g = makeGauss(mulberry32(seed)), z = new Float64Array(F.n);
+  const cnt = new Float64Array(FINE.nb), sum = new Float64Array(FINE.nb);
+  const tsum = new Float64Array(FINE.nb);   // the fine truth's own bin sums (zero-filled grid, so not exactly D.truth)
+  for (let i = 0; i < F.n; i++) { const b = FINE.bin[i]; if (b < 0) continue; cnt[b]++; tsum[b] += f[i] / FINE.toDensity; }
+  for (let i = 0; i < F.n; i++) { const b = FINE.bin[i]; if (b < 0) continue; z[i] = sn / Math.sqrt(cnt[b]) * g(); sum[b] += z[i]; }
+  for (let i = 0; i < F.n; i++) { const b = FINE.bin[i]; if (b < 0) continue; f[i] += (z[i] - sum[b] / cnt[b] + (yBins[b] - tsum[b]) / cnt[b]) * FINE.toDensity; }
+  return f;
+}
+
+function busy(fn) {
+  setButtons(true); $("status").textContent = "computing…"; $("status").className = "status";
+  setTimeout(() => { fn(); setButtons(false); }, 20);
+}
+function setButtons(b) {
+  $("btnDesign").disabled = b || finished();
+  $("btnMeasure").disabled = b || !st.choice || finished();
+  $("btnAuto").disabled = b || finished();
+}
+const pNow = () => model.candidatePosterior(st.logW);
+const finished = () => Math.max(...pNow()) >= st.stop;
+
+function doDesign() {
+  st.design = model.designAll(st.logW, st.snr, D.model_error, S_OUTER, st.rand);
+  st.choice = st.design.reduce((a, b) => b.rate > a.rate ? b : a);
+  renderAll();
+}
+function doMeasure() {
+  const c = st.choice; if (!c) return;
+  const logWbefore = st.logW, pBefore = pNow();
+  const r = model.measure(st.logW, st.truth, c.t, c.x, c.ns, st.snr, D.model_error, st.rand);
+  st.logW = r.logW; st.clock += c.time;
+  st.lastY = { y: r.y, t: c.t, x: c.x, ns: c.ns, sn: model.sigma1(st.snr) / Math.sqrt(c.ns), seed: st.steps.length + 11, logWbefore };
+  const p = pNow();
+  // workflow record: what was believed, what the design ranked, what was measured, how the odds moved
+  const ranked = st.design ? [...st.design].sort((a, b) => b.rate - a.rate) : [];
+  const seen = new Set(), top = [];
+  for (const d of ranked) { const k = d.t + "," + d.x; if (seen.has(k)) continue; seen.add(k); top.push(d); if (top.length === 5) break; }
+  const picked = ranked.length && !(ranked[0].t === c.t && ranked[0].x === c.x && ranked[0].ns === c.ns);
+  st.steps.push({ ...c, p, pBefore, total: st.clock, top, manual: picked, meas: st.lastY, logWbefore });
+  st.viewStep = null;
+  st.history.push({ time: st.clock, p });
+  st.design = null; st.choice = null;
+  renderAll();
+}
+function autoRun() {
+  setButtons(true);
+  const tick = () => {
+    if (finished() || st.clock >= D.budget_s || st.steps.length >= 60) { setButtons(false); renderAll(); return; }
+    if (!st.choice) doDesign(); else doMeasure();
+    setTimeout(tick, 30);
+  };
+  tick();
+}
+
+// ---------------------------------------------------------------- rendering
+function renderAll() { renderCands(); renderHeat(); renderTrace(); renderFlow(); renderSpec(); renderLog(); setButtons(false); }
+
+// ---------------------------------------------------------------- decision workflow (one card per step)
+const fmtP = p => p.map((q, m) => `<span style="color:${col(m)}">${q.toFixed(3)}</span>`).join(" : ");
+function bayesFactor(s) {   // posterior odds / prior odds of the two leading candidates, = p(y | A) / p(y | B)
+  const [a, b] = [0, 1]; return (s.p[a] / s.p[b]) / (s.pBefore[a] / s.pBefore[b]);
+}
+function renderFlow() {
+  const el = $("flow"); if (!el) return;
+  const prior = st.history[0].p;
+  let chips = `<button class="chip${st.viewStep == null && !st.steps.length ? " on" : ""}" data-s="-1"><b>0</b> ChefNMR2 prior<br><small>${fmtP(prior)}</small></button>`;
+  st.steps.forEach((s, i) => chips += `<button class="chip${st.viewStep === i ? " on" : ""}" data-s="${i}"><b>${i + 1}</b> ${D.targets_ppm[s.t].toFixed(2)} ppm, ${D.mix_ms[s.x]} ms, ns ${s.ns}<br><small>${fmtP(s.p)}</small></button>`);
+  if (st.choice) chips += `<button class="chip next${st.viewStep == null ? " on" : ""}" data-s="next"><b>${st.steps.length + 1}</b> next: ${D.targets_ppm[st.choice.t].toFixed(2)} ppm, ${D.mix_ms[st.choice.x]} ms<br><small>designed, not run</small></button>`;
+  let det = "";
+  const vs = st.viewStep != null ? st.steps[st.viewStep] : null;
+  const names = D.candidates.map((c, m) => `<span style="color:${col(m)}">${c.name}</span>`);
+  if (vs) {
+    const i = st.viewStep, bf = bayesFactor(vs), lead = bf >= 1 ? 0 : 1, f = bf >= 1 ? bf : 1 / bf;
+    det = `<ol class="flowsteps">
+      <li><b>Belief before.</b> p = ${fmtP(vs.pBefore)} (${D.candidates.map(c => c.name).join(" : ")}), after ${i ? (st.steps[i - 1].total / 60).toFixed(1) : "0.0"} min of follow-up.</li>
+      <li><b>Design.</b> Every selective excitation × mixing time × scan count was scored by expected information gain about the structure, per minute. Best five:
+        <table class="mini"><tr><th>excite</th><th>mixing</th><th>scans</th><th>EIG (bits)</th><th>time</th><th>bits/min</th></tr>${vs.top.map(d => `<tr class="${d.t === vs.t && d.x === vs.x ? "hl" : ""}"><td>${D.targets_ppm[d.t].toFixed(2)} ppm</td><td>${D.mix_ms[d.x]} ms</td><td>${d.ns}</td><td>${d.eig.toFixed(3)}</td><td>${d.time.toFixed(0)} s</td><td>${d.rate.toFixed(2)}</td></tr>`).join("")}</table>
+        ${vs.manual ? "You picked a different cell of the map." : "The highest bits per minute was run."} Its predicted spectra (below) differ most between the candidates where the signal is large compared with the noise.</li>
+      <li><b>Measurement.</b> Excite ${D.targets_ppm[vs.t].toFixed(2)} ppm, ${D.mix_ms[vs.x]} ms mixing, ${vs.ns} scans (${vs.time.toFixed(0)} s), simulated from the ground truth plus noise. Compare the measured trace below with each candidate's prediction.</li>
+      <li><b>Update.</b> Bayes factor ${f >= 1e4 ? f.toExponential(1) : f.toFixed(f < 10 ? 2 : 0)} in favour of ${names[lead]} (likelihood of these data under each candidate, averaged over its predicted shifts and J's). New p = ${fmtP(vs.p)}.${Math.max(...vs.p) >= st.stop ? ` Above the stop threshold ${st.stop}: <b>${D.candidates[vs.p.indexOf(Math.max(...vs.p))].name}</b> is accepted.` : " Below the stop threshold, so the next experiment is designed with these odds."}</li></ol>`;
+  } else if (st.choice) {
+    det = `<div class="hint">Step ${st.steps.length + 1} is designed: excite ${D.targets_ppm[st.choice.t].toFixed(2)} ppm with ${D.mix_ms[st.choice.x]} ms mixing and ${st.choice.ns} scans (EIG ${st.choice.eig.toFixed(3)} bits in ${st.choice.time.toFixed(0)} s). Press “Acquire” to run it.</div>`;
+  } else if (!st.steps.length) {
+    det = `<div class="hint">Start: ChefNMR2's candidates and their vote fractions are the prior. ${D.prior_source || ""} Press “Design next experiment”.</div>`;
+  } else det = `<div class="hint">Click a step to see why it was chosen, what was measured and how the odds moved.</div>`;
+  el.innerHTML = `<div class="chips">${chips}</div>${det}`;
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const v = b.dataset.s; st.viewStep = v === "-1" || v === "next" ? null : +v; renderFlow(); renderSpec(); });
+}
+
+function renderCands() {
+  const p = pNow();
+  $("cands").innerHTML = D.candidates.map((c, m) => `
+    <div class="cand"><div class="sw" style="background:${col(m)}"></div>
+      <div>${c.name}${m === st.truth ? ' <span style="color:var(--muted);font-size:11px">(truth)</span>' : ""}<small>${c.smiles}</small></div>
+      <div class="big" style="font-size:16px">${p[m].toFixed(3)}</div>
+      <div class="bar"><div style="width:${(100 * p[m]).toFixed(1)}%;background:${col(m)}"></div></div></div>`).join("");
+  $("clock").textContent = (st.clock / 60).toFixed(1) + " min";
+  $("nsteps").textContent = st.steps.length;
+  const s = $("status");
+  if (finished()) {
+    const m = p.indexOf(Math.max(...p));
+    s.textContent = `Converged: ${D.candidates[m].name} at p = ${p[m].toFixed(4)}` + (m === st.truth ? " ✓ correct" : " ✗ wrong candidate");
+    s.className = "status done";
+  } else if (st.choice) {
+    s.textContent = `Next: excite ${D.targets_ppm[st.choice.t].toFixed(2)} ppm, ${D.mix_ms[st.choice.x]} ms mixing, ${st.choice.ns} scans`;
+    s.className = "status";
+  } else { s.textContent = st.steps.length ? "Ready to design the next experiment." : "Ready."; s.className = "status"; }
+}
+
+function renderHeat() {
+  const el = $("heat");
+  if (!st.design) { el.innerHTML = `<div class="hint">${finished() ? "Done: no further experiment needed." : "Press “Design next experiment”."}</div>`; $("heatnote").textContent = ""; return; }
+  const T = model.T, X = model.X, best = {};
+  for (const r of st.design) { const k = r.t + "," + r.x; if (!best[k] || r.rate > best[k].rate) best[k] = r; }
+  const mx = Math.max(...Object.values(best).map(r => r.rate)) || 1;
+  const acc = cssv("--accent");
+  let h = `<div class="hm" style="grid-template-columns:64px repeat(${X},1fr)"><div></div>` + D.mix_ms.map(m => `<div class="hd">${m} ms</div>`).join("");
+  for (let t = 0; t < T; t++) {
+    h += `<div class="hd">${D.targets_ppm[t].toFixed(2)} ppm</div>`;
+    for (let x = 0; x < X; x++) {
+      const r = best[t + "," + x], a = r.rate / mx;
+      const sel = st.choice && st.choice.t === t && st.choice.x === x;
+      h += `<div class="cell${sel ? " sel" : ""}" data-t="${t}" data-x="${x}" title="EIG ${r.eig.toFixed(3)} bits in ${r.time.toFixed(0)} s"
+        style="background:color-mix(in srgb, ${acc} ${Math.round(8 + 80 * a)}%, transparent);color:${a > 0.55 ? "#fff" : "var(--ink)"}">
+        <b>${r.rate.toFixed(2)}</b><br>ns ${r.ns}</div>`;
+    }
+  }
+  el.innerHTML = h + "</div>";
+  el.querySelectorAll(".cell").forEach(c => c.onclick = () => { st.choice = best[c.dataset.t + "," + c.dataset.x]; renderAll(); });
+  const c = st.choice;
+  $("heatnote").innerHTML = `Rows: the multiplet that is selectively excited. Columns: TOCSY mixing time. Each cell shows bits per minute at its best number of scans. Selected: <b>${D.targets_ppm[c.t].toFixed(2)} ppm, ${D.mix_ms[c.x]} ms, ns ${c.ns}</b>, with EIG ${c.eig.toFixed(3)} bits in ${c.time.toFixed(0)} s.`;
+}
+
+function svgEl(w, h, inner) { return `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`; }
+
+function renderTrace() {
+  const W = 520, H = 260, L = 40, R = 10, T0 = 10, B0 = 30;
+  const tmax = Math.max(1, ...st.history.map(h => h.time / 60)) * 1.05;
+  const xs = t => L + (W - L - R) * (t / 60) / tmax, ys = p => T0 + (H - T0 - B0) * (1 - p);
+  let g = "";
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end">${v}</text>`;
+  const nt = 5; for (let i = 0; i <= nt; i++) { const t = tmax * i / nt; g += `<text x="${xs(t * 60)}" y="${H - 10}" text-anchor="middle">${t.toFixed(1)}</text>`; }
+  g += `<text x="${(L + W) / 2}" y="${H}" text-anchor="middle">min</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${ys(st.stop)}" y2="${ys(st.stop)}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  for (let m = 0; m < M; m++) {
+    let d = ""; st.history.forEach((h, i) => {
+      d += (i ? `H${xs(h.time)}V${ys(h.p[m])}` : `M${xs(h.time)},${ys(h.p[m])}`);
+    });
+    g += `<path d="${d}" fill="none" stroke="${col(m)}" stroke-width="2.2"/>`;
+    st.history.forEach(h => g += `<circle cx="${xs(h.time)}" cy="${ys(h.p[m])}" r="2.6" fill="${col(m)}"/>`);
+  }
+  $("trace").innerHTML = svgEl(W, H, g);
+  $("traceleg").innerHTML = D.candidates.map((c, m) => `<span style="--c:${col(m)}">p(${c.name})</span>`).join("") + `<span style="--c:var(--muted)">stop threshold</span>`;
+}
+
+function renderSpec() {
+  let t, x, y = null, title, lw = st.logW, ys = st.lastY;
+  const vs = st.viewStep != null ? st.steps[st.viewStep] : null;
+  if (vs) { t = vs.t; x = vs.x; y = vs.meas.y; ys = vs.meas; lw = vs.logWbefore; title = `Step ${st.viewStep + 1}: excite ${D.targets_ppm[t].toFixed(2)} ppm, ${D.mix_ms[x]} ms mixing, ${vs.ns} scans (predictions with the odds before this step)`; }
+  else if (st.choice) { t = st.choice.t; x = st.choice.x; title = `Selected experiment: excite ${D.targets_ppm[t].toFixed(2)} ppm, ${D.mix_ms[x]} ms mixing (predictions only, not yet measured)`; }
+  else if (st.lastY) { t = st.lastY.t; x = st.lastY.x; y = st.lastY.y; lw = st.lastY.logWbefore; title = `Last measurement: excite ${D.targets_ppm[t].toFixed(2)} ppm, ${D.mix_ms[x]} ms mixing, ${st.lastY.ns} scans`; }
+  else { $("spec").innerHTML = `<div class="hint">The selected experiment's predicted spectra and the simulated measurement appear here.</div>`; $("specleg").innerHTML = ""; $("spech").textContent = "Spectra"; return; }
+  $("spech").textContent = title;
+  const fine = view.ymode === "fine" && FINE;
+  $("ymode").style.display = FINE ? "" : "none";
+  const [lo, hi, step] = D.all_bins_ppm, nb = Math.round((hi - lo) / step) + 1;
+  const full = (arr, noise) => {
+    const f = new Float64Array(nb);
+    if (noise) { const g = makeGauss(mulberry32(noise.seed)); for (let b = 0; b < nb; b++) f[b] = noise.sn * g(); }  // display-only noise where every hypothesis predicts zero
+    D.bins_ppm.forEach((p, i) => f[Math.round((p - lo) / step)] = arr[i]); return f; };
+  // each trace: a(i) value at point i of n points, ppm(i) its position, step: drawn as bins
+  let traces;
+  if (fine) {
+    const F = D.fine, ppm = i => F.ppm0 + i * F.d_ppm;
+    const means = fineDraws(lw, t, x).map((ds, m) => ({ a: ds[0].a, others: ds.slice(1), n: F.n, ppm, c: col(m), name: "predicted: " + D.candidates[m].name }));
+    traces = means;
+    if (y) {
+      traces = [{ a: fineMeasured(full(y, ys), st.truth, t, x, ys.sn, ys.seed + 1000), n: F.n, ppm, c: cssv("--meas"), name: "measured (simulated)", meas: true }, ...means];
+    }
+  } else {
+    const ppm = b => lo + b * step;
+    traces = model.meanSpectra(lw, t, x).map((s, m) => ({ a: full(s), n: nb, ppm, c: col(m), name: "predicted: " + D.candidates[m].name, bins: true }));
+    if (y) traces.unshift({ a: full(y, ys), n: nb, ppm, c: cssv("--meas"), name: "measured (simulated)", meas: true, bins: true });
+  }
+  // x axis: one segment for the whole range, or one per multiplet window (high ppm on the left)
+  const W = 900, PH = 120, L = 44, R = 10, T0 = 8, B0 = 46, GAP = 14;
+  const wins = D.fine ? D.fine.windows.map(w => [w[1], w[0]]) : D.peaks.map(p => [p.ppm + 0.1, p.ppm - 0.1]);
+  let segs;
+  if (view.xmode === "zoom") {
+    // only the multiplets where some prediction has signal in this experiment (and the excited one)
+    const tp0 = D.targets_ppm[t], preds = traces.filter(tr => !tr.meas);
+    const peakIn = ([h, l]) => { let mx = 0; for (const tr of preds) for (let i = 0; i < tr.n; i++) { const p = tr.ppm(i); if (p <= h && p >= l) mx = Math.max(mx, Math.abs(tr.a[i])); } return mx; };
+    const pk = wins.map(peakIn), gmax = Math.max(...pk, 1e-12);
+    let shown = wins.filter((w, i) => pk[i] > 0.03 * gmax || (tp0 <= w[0] && tp0 >= w[1]));
+    if (!shown.length) shown = wins;
+    const ws = [...shown].sort((a, b) => b[0] - a[0]), span = ws.reduce((s, w) => s + w[0] - w[1], 0);
+    const px = (W - L - R - GAP * (ws.length - 1)) / span; let xp = L;
+    segs = ws.map(([h, l]) => { const s = { hi: h, lo: l, x0: xp, x1: xp + px * (h - l) }; xp = s.x1 + GAP; return s; });
+  } else segs = [{ hi: D.all_bins_ppm[1] + 0.05, lo: D.all_bins_ppm[0] - 0.05, x0: L, x1: W - R }];
+  const xsOf = s => ppm => s.x0 + (s.x1 - s.x0) * (s.hi - ppm) / (s.hi - s.lo);
+  const inAny = ppm => segs.some(s => ppm <= s.hi && ppm >= s.lo);
+  // y scales: predictions share one scale; the measurement gets its own (its noise can be much larger)
+  const range = tr => { let mx = 0, mn = 0; for (let i = 0; i < tr.n; i++) if (inAny(tr.ppm(i))) { mx = Math.max(mx, tr.a[i]); mn = Math.min(mn, tr.a[i]); } return [mn, mx]; };
+  const pr = traces.filter(tr => !tr.meas).map(range);
+  const pmax = Math.max(0.05, ...pr.map(r => r[1])) * 1.08, pmin = Math.min(0, ...pr.map(r => r[0])) * 1.08;
+  traces.forEach(tr => { if (tr.meas) { const [mn, mx] = range(tr); tr.ymax = Math.max(0.05, mx) * 1.08; tr.ymin = Math.min(0, mn) * 1.08; } else { tr.ymax = pmax; tr.ymin = pmin; } });
+  const H = T0 + PH * traces.length + B0;
+  let g = "";
+  // selective pulse: shade its FWHM on the excited multiplet
+  const tp = D.targets_ppm[t], hb = (D.sel_bw_Hz || 30) / 2 / (D.hz_per_ppm || 600);
+  segs.forEach(s => {
+    const xs = xsOf(s), a = Math.min(s.hi, tp + hb), b = Math.max(s.lo, tp - hb);
+    if (a > b) g += `<rect x="${xs(a)}" width="${xs(b) - xs(a)}" y="${T0}" height="${H - B0 - T0}" fill="var(--hl)" opacity=".10"/>`;
+    if (tp <= s.hi && tp >= s.lo) g += `<line x1="${xs(tp)}" x2="${xs(tp)}" y1="${T0}" y2="${H - B0}" stroke="var(--hl)" stroke-dasharray="2 3" opacity=".7"/>`;
+  });
+  traces.forEach((tr, k) => {
+    const top = T0 + k * PH, ys = v => (top + 16 + (PH - 26) * (tr.ymax - v) / (tr.ymax - tr.ymin)).toFixed(1);
+    const yl = tr.ymax / 1.08;
+    g += `<text x="${L + 6}" y="${top + 12}" style="fill:${tr.c}">${tr.name}</text>`;
+    g += `<text x="${L - 6}" y="${+ys(yl) + 4}" text-anchor="end">${yl.toFixed(yl < 1 ? 2 : 1)}</text><text x="${L - 6}" y="${+ys(0) + 4}" text-anchor="end">0</text>`;
+    segs.forEach(s => {
+      const xs = xsOf(s);
+      g += `<line x1="${s.x0}" x2="${s.x1}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--line)"/>`;
+      const line = a => { let d = ""; for (let i = tr.n - 1; i >= 0; i--) { const p = tr.ppm(i); if (p > s.hi || p < s.lo) continue; d += (d ? "L" : "M") + `${xs(p).toFixed(1)},${ys(a[i])}`; } return d; };
+      for (const o of tr.others || []) g += `<path d="${line(o.a)}" fill="none" stroke="${tr.c}" stroke-width="0.8" opacity="${(0.08 + 0.3 * o.w).toFixed(2)}"/>`;
+      let d = "";
+      if (tr.bins) {
+        for (let b = tr.n - 1; b >= 0; b--) {   // high ppm (left) to low ppm (right)
+          const c = tr.ppm(b), ph = Math.min(s.hi, c + step / 2), pl = Math.max(s.lo, c - step / 2);
+          if (ph <= pl) continue; const yy = ys(tr.a[b]);
+          d += (d ? "L" : "M") + `${xs(ph).toFixed(1)},${yy}L${xs(pl).toFixed(1)},${yy}`;
+        }
+      } else d = line(tr.a);
+      g += `<path d="${d}" fill="none" stroke="${tr.c}" stroke-width="${tr.meas ? 0.8 : 1.3}" stroke-linejoin="round"/>`;
+    });
+  });
+  // x ticks and multiplet labels
+  segs.forEach((s, i) => {
+    const xs = xsOf(s), zoom = view.xmode === "zoom", narrow = zoom && s.x1 - s.x0 < 150;
+    const dt = zoom ? (narrow ? 0.1 : 0.05) : 0.5;
+    const edge = view.xmode === "zoom" ? 0.02 : 0;   // keep labels off the axis breaks
+    for (let v = Math.ceil((s.lo + edge) / dt - 1e-9) * dt; v <= s.hi - edge + 1e-9; v += dt)
+      g += `<line x1="${xs(v)}" x2="${xs(v)}" y1="${H - B0}" y2="${H - B0 + 4}" stroke="var(--muted)"/><text x="${xs(v)}" y="${H - B0 + 17}" text-anchor="middle">${v.toFixed(view.xmode === "zoom" ? 2 : 1)}</text>`;
+    if (i) g += `<text x="${s.x0 - GAP / 2}" y="${H - B0 + 4}" text-anchor="middle" style="font-size:13px">//</text>`;
+  });
+  g += `<text x="${W - R}" y="${H - 5}" text-anchor="end">1H (ppm)</text>`;
+  $("spec").innerHTML = svgEl(W, H, g);
+  const res = D.fine ? (D.fine.d_ppm * (D.hz_per_ppm || 600)).toFixed(2) : "";
+  $("specleg").innerHTML = `<span style="--c:var(--hl)">excited multiplet (shaded: selective pulse FWHM)</span><span>` +
+    (fine ? `y axis: protons per 0.01 ppm, full-resolution Spynach spectra (${res} Hz per point, ${D.fine.zf}× zero-filled). The measured trace has the same 0.01 ppm bin sums as the data the odds were updated with.`
+          : `y axis: protons per 0.01 ppm bin. These bins are the data the Bayesian update uses.`) +
+    (fine ? ` Predictions: the candidate's most probable parameter draw (solid) and its next most probable draws (faint, darker = more probable).`
+          : ` Predictions are the particle-weighted mean for each candidate.`) + ` The measurement has its own y scale.</span>`;
+}
+
+function renderLog() {
+  $("log").querySelector("tbody").innerHTML = st.steps.map((s, i) => `<tr><td>${i + 1}</td><td>${D.targets_ppm[s.t].toFixed(2)} ppm</td><td>${D.mix_ms[s.x]} ms</td><td>${s.ns}</td>
+    <td>${s.time.toFixed(0)} s</td><td>${s.eig.toFixed(3)}</td><td>${s.rate.toFixed(3)}</td><td>${s.p[0].toFixed(4)}</td><td>${(s.total / 60).toFixed(1)} min</td></tr>`).join("");
+}
+
+init();
+</script>
+</body>
+</html>

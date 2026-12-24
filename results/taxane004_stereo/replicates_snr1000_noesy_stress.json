@@ -1,0 +1,29 @@
+{
+ "snr": 1000.0,
+ "kinds": [
+  "noesy"
+ ],
+ "stress": true,
+ "replicates": 40,
+ "decided": 28,
+ "decided_correct": 27,
+ "top_correct": 37,
+ "mean_posterior_of_top": 0.9722627240681838,
+ "median_time_min": 0.8333333333333334,
+ "max_time_min": 7.620000000000001,
+ "confirmation": {
+  "agrees": {
+   "right": 0,
+   "wrong": 0
+  },
+  "disagrees": {
+   "right": 0,
+   "wrong": 0
+  },
+  "undecided": {
+   "right": 37,
+   "wrong": 3
+  },
+  "median_extra_min": 0.0
+ }
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root { --bg:#f6f7f8; --card:#fff; --ink:#1d1f23; --muted:#5f6670; --line:#dfe2e5; --accent:#0B5E8A; --hl:#F3E3A3; --good:#2f7d4e; --bad:#b3372b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15171a; --card:#1e2125; --ink:#e8e9ea; --muted:#a2a8b0; --line:#363b41; --accent:#5aa9d6; --hl:#5a5128; --good:#6cc48c; --bad:#ef8a7e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.wrap { max-width:1180px; margin:0 auto; padding:18px 16px 48px; display:grid; gap:14px; }
+h1 { font-size:22px; margin:2px 0; } h2 { font-size:15px; margin:0 0 8px; } p { margin:4px 0; } a { color:var(--accent); }
+.mut { color:var(--muted); font-size:13px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+.cands { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+.cand { border:1px solid var(--line); border-radius:8px; padding:10px; min-width:0; }
+.cand .mol { background:#fff; border-radius:6px; height:170px; display:flex; justify-content:center; } .mol svg { width:100%; height:100%; }
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; } .top b { font-size:17px; }
+.bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:3px 0 6px; } .bar div { height:100%; transition:width .3s; }
+.iso { display:grid; grid-template-columns:auto 1fr 52px; gap:6px; align-items:center; font-size:13px; } .iso .bar { margin:0; height:5px; }
+.num { font-variant-numeric:tabular-nums; }
+.ctl { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+label { display:grid; gap:3px; font-size:13px; color:var(--muted); }
+select,input,button { font:inherit; font-size:14px; padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--ink); } input { width:80px; }
+button { cursor:pointer; } button:disabled { opacity:.5; cursor:default; } button.go { background:#0B5E8A; border-color:#0B5E8A; color:#fff; font-weight:600; min-width:230px; }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#status { flex-basis:100%; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; } .chip { font-size:13px; text-align:left; line-height:1.35; } .chip.on { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; } @media (max-width:860px) { .two { grid-template-columns:minmax(0,1fr); } }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; } th,td { padding:4px 8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; } th { color:var(--muted); font-weight:600; }
+.hm td { padding:0; border:2px solid var(--card); } .hm button { width:100%; border:2px solid transparent; border-radius:4px; padding:4px 8px; font-size:13px; } .hm button.sel { border-color:var(--ink); }
+svg.plot { width:100%; height:auto; display:block; } svg.plot text { font:12px system-ui,sans-serif; fill:var(--muted); }
+details summary { cursor:pointer; font-weight:600; } li { margin:4px 0; }
+.good { color:var(--good); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="index.html" class="mut">All examples</a>
+    <h1 id="h1"></h1>
+    <p id="intro"></p>
+    <p class="mut"><b>The follow-up spectra are simulated.</b> The 1D peak list is experimental, and the candidates and votes come from ChefNMR2.</p>
+  </header>
+  <section class="card"><h2 id="candh">Which structure?</h2><div class="cands" id="cands"></div></section>
+  <section class="card ctl">
+    <label>Run<select id="mode"></select></label>
+    <label class="live">True structure<select id="truth"></select></label>
+    <label class="live">Signal-to-noise<select id="snr"><option>1000</option><option>300</option><option>100</option><option>30</option></select></label>
+    <label class="live">Noise seed<input id="seed" type="number" value="1" min="1"></label>
+    <button class="go" id="next"></button><button id="all">Run to the end</button><button id="reset">Start over</button>
+    <div id="status" aria-live="polite"></div>
+  </section>
+  <section class="card"><h2>Steps</h2><div class="chips" id="chips"></div><div id="story" style="margin-top:10px"></div></section>
+  <div class="two">
+    <section class="card"><h2 id="rankh">Which experiment tells most per minute?</h2><div id="rank" class="scroll"></div></section>
+    <section class="card"><h2>How the odds moved</h2><div id="odds"></div></section>
+  </div>
+  <section class="card" id="specbox"><h2 id="spech">Spectra</h2><div id="spec"></div></section>
+  <section class="card" id="intbox"><h2>The integrals that update the odds</h2><div id="ints"></div></section>
+  <section class="card"><details><summary>Input: 1D peak list given to ChefNMR2</summary><div id="input" class="mut"></div></details></section>
+  <section class="card" id="perf"></section>
+  <section class="card"><details><summary>How it works, and what is assumed</summary><ul>
+    <li><b>Predictions.</b> Spynach simulated the TOCSY transfer (exact, for the nine spins closest to the excited one; the whole spin system for taxane-004). NOESY uses the full relaxation matrix. Each hypothesis has 1,000 or more parameter draws, all stored in this page.</li>
+    <li><b>TOCSY first.</b> The vicinal couplings are treated as unknown, so TOCSY can decide between connectivities but never between stereoisomers. NOESY then decides the stereochemistry from distances.</li>
+    <li><b>Choice.</b> Expected information gain in bits, divided by the experiment time including delays and dummy scans. It is computed here, in your browser, with 150 simulated outcomes per experiment.</li>
+    <li><b>Data.</b> The integrals over the regions of the 1D multiplets, with noise and a model error. Signal-to-noise is that of a one-proton singlet in one scan.</li>
+    <li><b>Stop.</b> At 0.99 for one structure, after one hour, or when no experiment promises more than 0.005 bits.</li>
+    <li><b>Assumed.</b> The <sup>1</sup>H assignment is known, the right structure is among the candidates, and the samples come from the same model as the predictions. Pulses are ideal, without artefacts or impurities. Real samples will be harder.</li>
+  </ul></details></section>
+</div>
+<script>/*__ENGINE__*/</script>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent), $ = i => document.getElementById(i);
+const KIND = { T: "TOCSY", N: "NOESY" }, M = D.cands.length, prior = D.cands.map(c => c.prior), hasIso = M > D.cons.length;
+const col = i => D.cons[D.cands[i].cls].color, ccol = k => D.cons[k].color, f2 = v => v > .9995 ? "&gt;0.999" : v > .99 ? v.toFixed(3) : v > 0 && v < .0005 ? "&lt;0.001" : v.toFixed(v < .01 && v > 0 ? 3 : 2);
+const ppm = v => v.toFixed(2), mins = s => s < 100 ? s.toFixed(0) + " s" : (s / 60).toFixed(1) + " min", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let S, run, stored, truth, snr, rand, choice = null, ranking = null, view = null, busy = false, done = "", token = 0, note = "";
+
+function reset() {
+  token++; busy = false; const m = $("mode").value; stored = m === "live" ? null : D.runs[+m]; document.querySelectorAll(".live").forEach(e => e.style.display = stored ? "none" : "");
+  truth = stored ? D.truth : +$("truth").value; snr = stored ? stored.snr : +$("snr").value; rand = mulberry32(+$("seed").value || 1);
+  run = new Run(D, S.T, S.N, prior); choice = ranking = view = null; done = note = ""; render();
+}
+const storedStep = () => stored && stored.steps[run.steps.length];
+async function rank() {                                           // ranks the present stage; moves on to NOESY or finishes when the stage is over
+  const tk = token; note = "";
+  for (;;) {
+    if (stored) { const s = storedStep(); if (!s) { finish(); return; } if (s.stage !== run.stage) { run.toNoesy(); note = moved(); } }
+    else { const h = run.halt(); if (h && run.stage === "N") { finish(h); return; } if (h) { run.toNoesy(); note = moved(); continue; } }
+    busy = true; const rows = [], n = run.left.length, r = stored ? mulberry32(run.steps.length + 1) : rand; let t = performance.now(); renderCtl();
+    for (const x of run.S[run.stage].rank(run.w, snr, run.left, r)) { rows.push(x); if (performance.now() - t > 40) { $("status").textContent = `Ranking the ${KIND[run.stage]} experiments: ${rows.length} of ${n}`; await new Promise(q => setTimeout(q)); if (tk !== token) return; t = performance.now(); } }
+    busy = false; rows.sort((a, b) => b.rate - a.rate);
+    if (!stored && rows[0].bits < MIN_BITS) { if (run.stage === "T") { run.toNoesy(); note = moved(); continue; } finish("uninformative"); return; }
+    ranking = rows; choice = stored ? { ...(rows.find(q => q.e === storedStep().e)), ns: storedStep().ns, time: run.S[run.stage].time(storedStep().e, storedStep().ns) } : rows[0]; view = null; render(); return;
+  }
+}
+const moved = () => "TOCSY has done what it can. NOESY now tests the stereochemistry, and the connectivity again.";
+function record() {
+  const s = storedStep(), y = s ? s.y : run.measure(choice.e, choice.ns, truth, snr, rand);
+  run.record(choice.e, choice.ns, y, snr, ranking); view = run.steps.length - 1; choice = ranking = null; note = "";
+  if (stored ? !storedStep() : run.stage === "N" && run.halt()) finish(); else render();
+}
+function finish(why) {
+  const p = run.p, q = run.byCons(p), k = q.indexOf(Math.max(...q)), i = p.indexOf(Math.max(...p)), okC = k === D.cands[truth].cls, w = why === "uninformative" ? " No remaining experiment would tell more." : why === "time" ? " The hour is used up." : "";
+  const full = p[i] >= STOP, cls = v => v ? "good" : "bad";
+  done = q[k] < STOP ? `Undecided after ${mins(run.clock)}.${w}` :
+    `<span class="${cls(okC && (!full || i === truth))}">${full && hasIso ? D.cands[i].name : D.cons[k].name} at ${f2(full ? p[i] : q[k])}</span> after ${run.steps.length} experiment${run.steps.length > 1 ? "s" : ""} and ${mins(run.clock)}. ${okC ? (full ? (i === truth ? "This is the true structure." : "The connectivity is right, the stereochemistry is wrong.") : "The connectivity is right, the stereochemistry stays open.") : "This is the wrong structure."}${full ? "" : w}`;
+  choice = ranking = null; if (run.steps.length) view = run.steps.length - 1; render();
+}
+async function next() { if (busy || done) return; if (choice) record(); else await rank(); }
+async function all() { const tk = token; while (!done && tk === token) { await next(); await new Promise(q => setTimeout(q, 250)); } }
+
+// ------------------------------------------------------------------ drawing
+function render() { renderCands(); renderCtl(); renderChips(); renderRank(); renderOdds(); renderSpec(); }
+function shown() { return view != null ? run.steps[view] : choice ? { stage: run.stage, e: choice.e, ns: choice.ns, before: run.p, wBefore: run.w, rank: ranking, time: choice.time } : null; }
+function renderCands() {
+  const p = view != null ? run.steps[view].p : run.p, q = run.byCons(p);
+  $("candh").textContent = view != null ? `Which structure? Odds after step ${view + 1}` : run.steps.length ? "Which structure? Odds now" : "Which structure? ChefNMR2's votes";
+  $("cands").innerHTML = D.cons.map((c, k) => { const iso = D.cands.map((x, i) => [x, i]).filter(([x]) => x.cls === k);
+    return `<div class="cand" ${k === D.cands[truth].cls ? `style="border-color:${c.color}"` : ""}><div class="top"><span><b style="color:${c.color}">${c.name}</b> <span class="mut">${c.votes} of ${D.n_valid} votes${k === D.cands[D.truth].cls ? ", reported" : ""}</span></span><b class="num">${f2(q[k])}</b></div>
+      <div class="bar"><div style="width:${100 * q[k]}%;background:${c.color}"></div></div><div class="mol" role="img" aria-label="${esc(c.smiles)}">${c.svg}</div>
+      ${iso.length > 1 ? iso.map(([x, i]) => `<div class="iso"><span>${x.name}${i === truth ? " (true)" : ""}</span><div class="bar"><div style="width:${100 * p[i]}%;background:${c.color}"></div></div><span class="num">${f2(p[i])}</span></div>`).join("") : k === D.cands[truth].cls ? `<div class="mut">true structure in this run</div>` : ""}
+      ${iso.length > 1 ? `<details class="mut"><summary>stereoisomers</summary>${iso.map(([x]) => `<div>${x.name}<div class="mol" style="height:130px">${x.svg}</div></div>`).join("")}</details>` : ""}</div>`; }).join("");
+}
+function renderCtl() {
+  $("next").textContent = busy ? "Working" : done ? "Finished" : choice ? `Record it and update the odds` : run.steps.length ? "Choose the next experiment" : "Choose the first experiment";
+  $("next").disabled = busy || !!done; $("all").disabled = busy || !!done; if (!busy) $("status").innerHTML = done || (choice ? `${note} Next: ${expName(run.stage, choice.e)}, ${choice.ns} scans, ${mins(choice.time)}.` : note || (run.steps.length ? "" : "Press the blue button to go through the run step by step."));
+}
+const expName = (st, e) => { const x = (st === "T" ? D.T : D.N)[e]; return `selective ${KIND[st]} from ${ppm(x.ppm)} ppm, ${x.ms} ms`; };
+function renderChips() {
+  $("chips").innerHTML = `<button class="chip${view == null && !run.steps.length ? " on" : ""}" data-i="-1">Start<br>votes</button>` + run.steps.map((s, i) => { const x = (s.stage === "T" ? D.T : D.N)[s.e], q = run.byCons(s.p), k = q.indexOf(Math.max(...q)); return `<button class="chip${view === i ? " on" : ""}" data-i="${i}"><b>${i + 1}</b> ${KIND[s.stage]} ${ppm(x.ppm)} ppm<br><span style="color:${ccol(k)}">${D.cons[k].name} ${f2(q[k])}</span></button>`; }).join("");
+  $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { const i = +b.dataset.i; view = i < 0 ? null : i; render(); });
+  const s = view != null ? run.steps[view] : null; let h = "";
+  if (s) {
+    const a = run.byCons(s.before), b = run.byCons(s.p), list = q => q.map((v, k) => `<span style="color:${ccol(k)}">${D.cons[k].name} ${f2(v)}</span>`).join(", "), i = s.p.indexOf(Math.max(...s.p));
+    const top = s.rank && s.rank[0], pick = top && (top.e === s.e ? "It had the highest expected information per minute." : stored ? `The Python run ranked it first. The ranking repeated here puts it at ${s.rank.findIndex(r => r.e === s.e) + 1}, because the ranking is a random estimate and the best experiments are close.` : "You picked it by hand.");
+    h = `<p><b>Step ${view + 1}: ${expName(s.stage, s.e)}</b>, ${s.ns} scans in ${mins(s.time)}. ${pick || ""}</p><p>Before: ${list(a)}. After: ${list(b)}.${s.stage === "N" && hasIso ? ` Best stereoisomer: <span style="color:${col(i)}">${D.cands[i].name} ${f2(s.p[i])}</span>.` : ""}</p>`;
+  } else if (choice) h = `<p>Chosen: <b>${expName(run.stage, choice.e)}</b>. The spectra below are what each candidate predicts for it. ${stored ? "" : "Click another cell of the table to run that one instead."}</p>`;
+  else if (!run.steps.length) h = `<p>ChefNMR2's votes are the starting odds${hasIso ? ", split equally between the stereoisomers of each structure" : ""}.</p>`;
+  $("story").innerHTML = h;
+}
+function renderRank() {
+  const s = shown(), R = s && s.rank; if (!R) { $("rank").innerHTML = `<p class="mut">The table appears when an experiment has been chosen.</p>`; $("rankh").textContent = "Which experiment tells most per minute?"; return; }
+  const X = s.stage === "T" ? D.T : D.N, pp = [...new Set(X.map(x => x.ppm))].sort((a, b) => b - a), ms = [...new Set(X.map(x => x.ms))].sort((a, b) => a - b), mx = Math.max(...R.map(r => r.rate), 1e-9), can = !stored && choice && view == null;
+  $("rankh").textContent = `Which ${KIND[s.stage]} tells most per minute?`;
+  $("rank").innerHTML = `<table class="hm"><tr><th>excite</th>${ms.map(m => `<th>${m} ms</th>`).join("")}</tr>${pp.map(p => `<tr><th>${ppm(p)} ppm</th>${ms.map(m => { const e = X.findIndex(x => x.ppm === p && x.ms === m), r = R.find(q => q.e === e); if (!r) return `<td class="mut" style="text-align:center">${e < 0 ? "" : "done"}</td>`; const a = r.rate / mx;
+    return `<td><button ${can ? "" : "disabled"} style="opacity:1;background:color-mix(in srgb,#0B5E8A ${Math.round(85 * a)}%,var(--card));color:${a > .5 ? "#fff" : "var(--ink)"}" class="${e === s.e ? "sel" : ""}" data-e="${e}" title="${r.bits.toFixed(3)} bits in ${mins(r.time)}, ${r.ns} scans">${r.rate < .01 ? "0" : r.rate < 1 ? r.rate.toFixed(2) : r.rate.toFixed(1)}</button></td>`; }).join("")}</tr>`).join("")}</table><p class="mut">Expected bits per minute at the best number of scans. Columns: mixing time. Outlined: the experiment that is run.</p>`;
+  if (can) $("rank").querySelectorAll("button").forEach(b => b.onclick = () => { choice = ranking.find(r => r.e === +b.dataset.e); render(); });
+}
+function renderOdds() {
+  const W = 520, H = 250, L = 38, R = 56, T = 12, B = 34, P = [prior, ...run.steps.map(s => s.p)], n = Math.max(P.length - 1, 1), x = i => L + (W - L - R) * i / n, y = p => T + (H - T - B) * (1 - p); let g = "";
+  for (const v of [0, .5, 1]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(.99)}" y2="${y(.99)}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  P.forEach((_, i) => { if (i === 0 || P.length < 9 || i % 2 === 0) g += `<text x="${x(i)}" y="${H - 16}" text-anchor="middle">${i ? KIND[run.steps[i - 1].stage][0] + i : "votes"}</text>`; }); if (P.length > 1) g += `<text x="${W - R}" y="${H - 1}" text-anchor="end">${mins(run.clock)} in all</text>`;
+  const Q = P.map(p => run.byCons(p)), last = [], ln = (v, c, d) => { g += `<polyline points="${v.map((p, i) => `${x(i)},${y(p)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2.2" ${d ? 'stroke-dasharray="5 3"' : ""}/>` + v.map((p, i) => `<circle cx="${x(i)}" cy="${y(p)}" r="3" fill="${d ? "var(--card)" : c}" stroke="${c}"/>`).join(""); };
+  D.cons.forEach((c, k) => { ln(Q.map(q => q[k]), c.color); last.push([Q.at(-1)[k], c.name, c.color]); });
+  if (D.cands.filter(c => c.cls === D.cands[truth].cls).length > 1) { ln(P.map(p => p[truth]), col(truth), 1); last.push([P.at(-1)[truth], D.cands[truth].name, col(truth)]); }
+  last.sort((a, b) => b[0] - a[0]); let py = -99; const pos = last.map(l => py = Math.max(y(l[0]) + 4, py + 14)), over = pos.at(-1) - (H - B + 6); if (over > 0) for (let i = pos.length - 1, m = H - B + 6; i >= 0; i--, m -= 14) pos[i] = Math.min(pos[i], m);
+  last.forEach((l, i) => g += `<text x="${W - R + 8}" y="${pos[i]}" style="fill:${l[2]};font-weight:600">${l[1]}</text>`);
+  $("odds").innerHTML = `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Probability after every experiment">${g}</svg><p class="mut">Solid: connectivity. ${hasIso ? "Dashed: the true stereoisomer. " : ""}T: TOCSY, N: NOESY. Dotted line: 0.99.</p>`;
+}
+const cache = new Map();
+async function specs() { for (const k of ["sample", "T", "N"]) for (const s of D.spec[k]) { s.a = (await unpack(s.y)).a; } }
+function spectrum(s, e) {                                           // sum of the multiplets of one draw, scaled by the amplitudes of experiment e
+  const y = new Float64Array(D.axis[2]); let o = 0; s.len.forEach((n, g) => { const a = s.amp[e][g]; if (a) for (let i = 0; i < n; i++) y[s.i0[g] + i] += a * s.a[o + i]; o += n; }); return y;
+}
+function measured(y0, s, sn) {                                      // adds white noise with the same integrals as the data that updated the odds
+  const g = mulberry32(99 + s.e), y = Float64Array.from(y0), hz = D.axis[1] * D.hz, sig = Math.abs(hz) * 2 / (Math.PI * 1.5) / sn / Math.sqrt(s.ns), off = s.stage === "T" ? 0 : D.T.length, idx = p => Math.round((p - D.axis[0]) / D.axis[1]);
+  for (let i = 0; i < y.length; i++) y[i] += sig * normal(g);
+  D.regions.forEach(([a, b], r) => { const i0 = Math.min(idx(a), idx(b)), i1 = Math.max(idx(a), idx(b)); let c = 0; for (let i = i0; i <= i1; i++) c += y[i] - y0[i]; const d = (s.y[r] - D.samples[truth][off + s.e][r] - c) / (i1 - i0 + 1); for (let i = i0; i <= i1; i++) y[i] += d; });
+  return y;
+}
+function hyps(s) {
+  if (s.stage === "T") return D.cons.map((c, k) => ({ h: k, name: c.name, color: c.color, spec: D.spec.T[k] }));
+  let id = D.cands.map((_, i) => i).filter(i => s.before[i] > .005).sort((a, b) => s.before[b] - s.before[a]).slice(0, 6); if (!id.includes(truth)) id = [...id.slice(0, 5), truth]; return id.sort((a, b) => a - b).map(i => ({ h: i, name: D.cands[i].name, color: col(i), spec: D.spec.N[i] }));
+}
+function quant(st, h, e, r, w, q) {                                 // weighted quantiles of the predicted integral
+  const o = ((h * st.E + e) * st.R + r) * st.K, v = Array.from({ length: st.K }, (_, k) => [st.mu[o + k], w[h * st.K + k]]); let m = -Infinity; for (const a of v) m = Math.max(m, a[1]); let t = 0; for (const a of v) t += a[1] = Math.exp(a[1] - m);
+  v.sort((a, b) => a[0] - b[0]); let c = 0, i = 0; return q.map(x => { while (i < v.length - 1 && c + v[i][1] < x * t) c += v[i++][1]; return v[i][0]; });
+}
+function renderSpec() {
+  const s = shown(); $("specbox").style.display = $("intbox").style.display = s ? "" : "none"; if (!s) return;
+  const st = S[s.stage], X = st.exps[s.e], hy = hyps(s), rows = hy.map(h => ({ ...h, y: spectrum(h.spec, s.e) })), meas = s.y; if (meas) rows.unshift({ name: "sample", color: "var(--ink)", y: measured(spectrum(D.spec.sample[truth], (s.stage === "T" ? 0 : D.T.length) + s.e), s, s.snr) });
+  const Qs = hy.map(h => D.regions.map((_, r) => quant(st, h.h, s.e, r, s.wBefore, [.1, .5, .9]))), spread = D.regions.map((_, r) => r === X.region ? -1 : Math.max(...Qs.map(q => q[r][1])) - Math.min(...Qs.map(q => q[r][1])));
+  let sh = D.regions.map((_, r) => r).sort((a, b) => spread[b] - spread[a]).slice(0, 6).filter(r => spread[r] > .02 * Math.max(...spread)); sh = [...new Set([X.region, ...sh])].filter(r => r != null);
+  let win = sh.map(r => [D.regions[r][0] - .03, D.regions[r][1] + .03]).sort((a, b) => a[0] - b[0]); win = win.reduce((o, w) => { if (o.length && w[0] < o.at(-1)[1]) o.at(-1)[1] = Math.max(w[1], o.at(-1)[1]); else o.push([...w]); return o; }, []).reverse();
+  const W = 1100, L = 84, G = 16, RH = 74, span = win.reduce((a, w) => a + w[1] - w[0], 0), k = (W - L - 8 - G * (win.length - 1)) / span, H = rows.length * RH + 34, own = D.regions[X.region], isOwn = w => own[0] >= w[0] && own[1] <= w[1]; let x0 = L, g = "";
+  const ix = p => Math.max(0, Math.min(D.axis[2] - 1, Math.round((p - D.axis[0]) / D.axis[1]))), rng = (y, w) => { let a = 0, b = 0; for (let i = Math.min(ix(w[0]), ix(w[1])); i <= Math.max(ix(w[0]), ix(w[1])); i++) { a = Math.min(a, y[i]); b = Math.max(b, y[i]); } return [a, b]; };
+  const oth = win.filter(w => !isOwn(w)), lim = ws => ws.length ? rows.flatMap(r => ws.map(w => rng(r.y, w))).reduce((a, b) => [Math.min(a[0], b[0]), Math.max(a[1], b[1])]) : null, LO = lim(oth), LS = lim(win.filter(isOwn));
+  win.forEach(w => {
+    const wd = k * (w[1] - w[0]), o = isOwn(w), l = (o ? LS : LO) || LS, sx = p => x0 + (w[1] - p) * k, h = l[1] - l[0] || 1;
+    D.regions.forEach(q => { if (q[1] > w[0] && q[0] < w[1]) g += `<rect x="${sx(Math.min(q[1], w[1]))}" width="${k * (Math.min(q[1], w[1]) - Math.max(q[0], w[0]))}" y="4" height="${rows.length * RH}" fill="var(--hl)" opacity="${o && q === own ? .9 : .4}"/>`; });
+    rows.forEach((r, j) => { const sy = v => 4 + j * RH + 8 + (RH - 14) * (l[1] - v) / h, i0 = Math.min(ix(w[0]), ix(w[1])), i1 = Math.max(ix(w[0]), ix(w[1])); let d = ""; for (let i = i0; i <= i1; i++) d += `${d ? "L" : "M"}${sx(D.axis[0] + i * D.axis[1]).toFixed(1)},${sy(r.y[i]).toFixed(1)}`; g += `<path d="${d}" fill="none" stroke="${r.color}" stroke-width="1.2"/>`; });
+    g += `<line x1="${x0}" x2="${x0 + wd}" y1="${rows.length * RH + 6}" y2="${rows.length * RH + 6}" stroke="var(--muted)"/><text x="${x0 + wd / 2}" y="${rows.length * RH + 22}" text-anchor="middle">${ppm((w[0] + w[1]) / 2)}${o ? " excited" : ""}</text>`; x0 += wd + G;
+  });
+  rows.forEach((r, j) => g += `<text x="${L - 10}" y="${4 + j * RH + RH * .6}" text-anchor="end" style="fill:${r.color};font-weight:600">${r.name}</text>`);
+  $("spech").textContent = `${meas ? "Sample and predicted" : "Predicted"} spectra: ${expName(s.stage, s.e)}`;
+  $("spec").innerHTML = `<div class="scroll"><svg class="plot" style="min-width:640px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spectra">${g}</svg></div><p class="mut">¹H in ppm. Only the regions where the candidates differ most are shown. The excited signal has its own vertical scale. Each prediction is one typical draw, so its line shapes can differ from those of the sample. The bars below show the full range.${s.stage === "N" && hy.length < M ? " Candidates that are already unlikely are left out." : ""}</p>`;
+  // integrals
+  const reg = D.regions.map((_, r) => r).reverse(), W2 = 1100, H2 = 240, L2 = 48, cw = (W2 - L2) / reg.length, val = r => [...Qs.flatMap(q => [q[r][0], q[r][2]]), ...(meas ? [s.y[r]] : [])], ot = reg.filter(r => r !== X.region).flatMap(val), hi = Math.max(...ot, .02), lo = Math.min(...ot, 0), sy = v => 10 + (H2 - 60) * (hi - v) / (hi - lo), bw = Math.min(9, (cw - 14) / hy.length); let q = "";
+  for (const v of [lo, 0, hi]) if (v === 0 || Math.abs(v) > .12 * (hi - lo)) q += `<line x1="${L2}" x2="${W2}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L2 - 6}" y="${sy(v) + 4}" text-anchor="end">${v.toFixed(hi - lo < .1 ? 3 : 2)}</text>`;
+  reg.forEach((r, j) => {
+    const c = L2 + (j + .5) * cw, own = r === X.region; if (own) q += `<rect x="${c - cw / 2 + 2}" width="${cw - 4}" y="4" height="${H2 - 46}" fill="var(--hl)" opacity=".6"/><text x="${c}" y="${(H2 - 40) / 2}" text-anchor="middle">excited${meas ? `</text><text x="${c}" y="${(H2 - 40) / 2 + 16}" text-anchor="middle">${s.y[r].toFixed(2)}` : ""}</text>`;
+    else { hy.forEach((h, i) => { const [a, m, b] = Qs[i][r], x = c + (i - (hy.length - 1) / 2) * bw; q += `<line x1="${x}" x2="${x}" y1="${sy(b)}" y2="${sy(a)}" stroke="${h.color}" stroke-width="${Math.max(2, bw - 3)}" opacity=".45"/><line x1="${x - bw / 2 + .5}" x2="${x + bw / 2 - .5}" y1="${sy(m)}" y2="${sy(m)}" stroke="${h.color}" stroke-width="2"/>`; }); if (meas) q += `<line x1="${c - cw / 2 + 5}" x2="${c + cw / 2 - 5}" y1="${sy(s.y[r])}" y2="${sy(s.y[r])}" stroke="var(--ink)" stroke-width="1.6"/>`; }
+    q += `<text x="${c}" y="${H2 - 22}" text-anchor="middle">${ppm((D.regions[r][0] + D.regions[r][1]) / 2)}</text>`; });
+  q += `<text x="${(W2 + L2) / 2}" y="${H2 - 4}" text-anchor="middle">region (ppm)</text>`;
+  $("ints").innerHTML = `<div class="scroll"><svg class="plot" style="min-width:640px" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Integrals">${q}</svg></div><p class="mut">In protons. ${meas ? "Black line: the simulated sample. " : ""}Bars: what each candidate predicts (10 to 90 % of its draws, tick at the median), in the order ${hy.map(h => `<b style="color:${h.color}">${h.name}</b>`).join(", ")}.</p>`;
+}
+function statics() {
+  document.title = D.id + " step by step"; $("h1").textContent = `${D.id}: ${D.title}`; const t = [...D.cons].map(c => c.votes);
+  $("intro").textContent = `ChefNMR2 proposes ${D.cons.length} structures for this ${D.formula.replace(/(\d+)/g, "$1")} peak list without a clear winner (${t.join(", ")} of ${D.n_valid} votes). Go through the experiments that decide between them.`;
+  $("mode").innerHTML = D.runs.map((r, i) => `<option value="${i}">Stored run, signal-to-noise ${r.snr}</option>`).join("") + `<option value="live">New run, computed live</option>`;
+  $("truth").innerHTML = D.cands.map((c, i) => `<option value="${i}" ${i === D.truth ? "selected" : ""}>${c.name}${i === D.truth ? " (reported)" : ""}</option>`).join("");
+  $("input").innerHTML = `<p>${esc(D.formula)}</p><p>¹H (ppm): ${D.h.map(h => `${(+h[0]).toFixed(2)}${h[1] ? ` (${h[1]}H${h[2] ? ", " + esc(h[2]) : ""})` : ""}`).join("; ")}</p>${D.c.length ? `<p>¹³C (ppm): ${D.c.map(c => (+c).toFixed(1)).join(", ")}</p>` : ""}`;
+  const m = D.summary; $("perf").innerHTML = `<h2>How often it is right</h2>` + (m ? `<div class="scroll"><table><tr><th>signal-to-noise</th><th>¹H assignment</th><th>samples</th><th>right</th><th>wrong</th><th>undecided</th><th>stereochemistry right too</th><th>median time</th></tr>${Object.entries(m).map(([k, v]) => { const [a, b] = k.split("|"); return `<tr><td>${b}</td><td>${{ known: "known", unaware: "wrong, unnoticed", aware: "uncertain, averaged over" }[a]}</td><td>${v.n}</td><td>${v.right}</td><td>${v.wrong}</td><td>${v.undecided}</td><td>${v.full_right}</td><td>${mins(60 * v.median_min)}</td></tr>`; }).join("")}</table></div><p class="mut">Simulated samples of every candidate in turn, from the Python runs. This page uses the case "known".</p>` : `<p class="mut">See README_selective_library.md for the tests with many simulated samples.</p>`) + `<p><a href="${D.figure}">Figure of this case</a></p>`;
+}
+(async () => {
+  statics(); S = { T: new Stage(await unpack(D.muT), D.T, D), N: new Stage(await unpack(D.muN), D.N, D) }; await specs();
+  ["mode", "truth", "snr", "seed"].forEach(i => $(i).addEventListener("change", reset)); $("next").onclick = next; $("all").onclick = all; $("reset").onclick = reset; reset();
+})();
+</script>
+</body>
+</html>

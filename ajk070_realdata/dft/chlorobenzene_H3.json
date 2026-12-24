@@ -1,0 +1,13 @@
+{
+ "name": "chlorobenzene_H3",
+ "nao": 243,
+ "converged": true,
+ "J": {
+  "C1 (C-C-Cl), 3 bonds": 11.11,
+  "C2 (C-C-H), 2 bonds": 3.93,
+  "C3 (C-C-H), 1 bonds": 169.31,
+  "C4 (C-C-H), 2 bonds": 2.73,
+  "C5 (C-C-H), 3 bonds": 8.71,
+  "C6 (C-C-H), 4 bonds": -1.32
+ }
+}

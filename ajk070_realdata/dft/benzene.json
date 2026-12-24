@@ -1,0 +1,13 @@
+{
+ "name": "benzene",
+ "nao": 222,
+ "converged": true,
+ "J": {
+  "C0 (C-C-H), 1 bonds": 164.74,
+  "C1 (C-C-H), 2 bonds": 2.94,
+  "C2 (C-C-H), 3 bonds": 8.0,
+  "C3 (C-C-H), 4 bonds": -1.29,
+  "C4 (C-C-H), 3 bonds": 8.0,
+  "C5 (C-C-H), 2 bonds": 2.94
+ }
+}

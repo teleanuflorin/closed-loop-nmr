@@ -1,0 +1,235 @@
+{
+  "name": "SpecTeach-059, C6H12O2: ethyl butanoate vs propyl propanoate",
+  "source": "Measured peak list modelled on ChefNMR2 test set data/specteach.jsonl, id SpecTeach-059 (reported structure: ethyl butanoate). Peak centres re-referenced to typical CDCl3 values; multiplicities treated as unresolved 'm', as in a crowded or poorly resolved 1D.",
+  "prior_note": "ASSUMPTION: priors are illustrative ChefNMR2-style vote fractions, not the output of an actual ChefNMR2 run. Replace them with out['candidates'][i]['vote_fraction'] from ChefNMR2.elucidate().",
+  "field_T": 14.1,
+  "measured_peaks": [
+    {
+      "ppm": 4.12,
+      "nH": 2,
+      "mult": "m"
+    },
+    {
+      "ppm": 2.28,
+      "nH": 2,
+      "mult": "m"
+    },
+    {
+      "ppm": 1.66,
+      "nH": 2,
+      "mult": "m"
+    },
+    {
+      "ppm": 1.25,
+      "nH": 3,
+      "mult": "m"
+    },
+    {
+      "ppm": 0.95,
+      "nH": 3,
+      "mult": "m"
+    }
+  ],
+  "uncertainty": {
+    "shift_ppm": 0.004,
+    "J_Hz": 0.5,
+    "note": "Shifts are tied to the measured multiplet centres (assignment by candidate), so only a small jitter is needed. J couplings are predicted (typical vicinal values) and carry most of the uncertainty."
+  },
+  "candidates": [
+    {
+      "name": "ethyl butanoate",
+      "smiles": "CCCC(=O)OCC",
+      "prior": 0.53,
+      "fragments": [
+        {
+          "groups": [
+            {
+              "label": "OCH2",
+              "n": 2,
+              "peak": 0
+            },
+            {
+              "label": "OCH2CH3",
+              "n": 3,
+              "peak": 3
+            }
+          ],
+          "J": [
+            [
+              0,
+              1,
+              7.1
+            ]
+          ]
+        },
+        {
+          "groups": [
+            {
+              "label": "CH2C=O",
+              "n": 2,
+              "peak": 1
+            },
+            {
+              "label": "CH2",
+              "n": 2,
+              "peak": 2
+            },
+            {
+              "label": "CH3",
+              "n": 3,
+              "peak": 4
+            }
+          ],
+          "J": [
+            [
+              0,
+              1,
+              7.4
+            ],
+            [
+              1,
+              2,
+              7.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "propyl propanoate",
+      "smiles": "CCC(=O)OCCC",
+      "prior": 0.47,
+      "fragments": [
+        {
+          "groups": [
+            {
+              "label": "OCH2",
+              "n": 2,
+              "peak": 0
+            },
+            {
+              "label": "OCH2CH2",
+              "n": 2,
+              "peak": 2
+            },
+            {
+              "label": "CH3",
+              "n": 3,
+              "peak": 4
+            }
+          ],
+          "J": [
+            [
+              0,
+              1,
+              6.7
+            ],
+            [
+              1,
+              2,
+              7.4
+            ]
+          ]
+        },
+        {
+          "groups": [
+            {
+              "label": "CH2C=O",
+              "n": 2,
+              "peak": 1
+            },
+            {
+              "label": "C(=O)CH2CH3",
+              "n": 3,
+              "peak": 3
+            }
+          ],
+          "J": [
+            [
+              0,
+              1,
+              7.6
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "truth": {
+    "candidate": 0,
+    "note": "Synthetic ground truth used to simulate the 'measured' selective spectra. Shifts are the measured centres; J values are 'true' values that differ slightly from the predictions.",
+    "J": [
+      [
+        7.13
+      ],
+      [
+        7.45,
+        7.33
+      ]
+    ],
+    "shift_ppm_offsets": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "acquisition": {
+    "offset_ppm": 2.6,
+    "sweep_Hz": 3000.0,
+    "npoints": 4096,
+    "linewidth_Hz": 1.5,
+    "bin_ppm": [
+      0.75,
+      4.35,
+      0.01
+    ]
+  },
+  "experiments": {
+    "type": "z-filtered selective 1D TOCSY (ideal Gaussian selective 90, ideal isotropic mixing, ideal zero-quantum suppression); mix 0 ms = selective excitation only",
+    "targets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mix_ms": [
+      0,
+      20,
+      40,
+      80,
+      160
+    ],
+    "ns": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "selective_bw_Hz": 30.0,
+    "selective_pulse_ms": 60.0,
+    "d1_s": 1.5,
+    "dummy_scans": 2
+  },
+  "noise": {
+    "snr_1H_singlet_per_scan": 2.0,
+    "model_error_per_bin": 0.002,
+    "note": "ASSUMPTION: mass-limited sample. SNR is the peak height of a one-proton singlet (1.5 Hz line) over the RMS noise in one scan. Noise is treated as white and independent per 0.01 ppm bin. model_error_per_bin is extra Gaussian variance for simulation-vs-reality mismatch, in units of one proton's integral."
+  },
+  "design": {
+    "particles_per_candidate": 48,
+    "eig_outer_samples": 600,
+    "stop_posterior": 0.99,
+    "time_budget_s": 1800
+  },
+  "short": "SpecTeach-059: ethyl butanoate vs propyl propanoate (assumed priors)",
+  "prior_source": "Priors are ASSUMED (0.53 / 0.47) to make the example interesting. A real ChefNMR2 run on this peak list (100 samples, seed 0) returns ethyl butanoate with vote fraction 1.0, so in practice no follow-up experiment would be needed."
+}
