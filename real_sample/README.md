@@ -66,12 +66,13 @@ Replays of the spectra of 59 finished samples at 1000 (`test_failures.py`):
 | every spectrum referenced 0.06 ppm off | 57 | 2 | 0 |
 
 The replays reuse the spectra that the loop chose while the right structure was still a candidate, and end with the last of them. A loop without the right
-structure would choose other experiments and could go on, so these are not rates for real use. Files: `test_results/` (one line per sample).
+structure would choose other experiments and could go on, so these are not rates for real use. A later test lets the loop choose its own experiments without the right
+structure: a wrong structure was accepted in 82 of 151 runs, and in 30 of 151 with a stricter rule (`../ten_case_extra_tests/`, test 2). Files: `test_results/` (one line per sample).
 
 Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7). The Bruker reader agrees with nmrglue on every point.
 
 ## Limits
-- **A missing right structure often goes unnoticed**, see the table. A decision means "best of the candidates given", not "proven". Look at the
+- **A missing right structure often goes unnoticed**, see the table. The stricter rule of `../ten_case_extra_tests/` lowers the rate but does not remove it. A decision means "best of the candidates given", not "proven". Look at the
   integrals, and keep all candidates ChefNMR2 proposes.
 - The right 1H assignment may be missing from the 40. In the tests it was always among them.
 - The test samples come from the same physical model as the predictions. Artefacts, impurities and exchange were not tested.
