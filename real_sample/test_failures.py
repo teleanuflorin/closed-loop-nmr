@@ -31,7 +31,7 @@ def read(S, x, src, offset):
     """As real_sample.add."""
     I, s, info = spectra.load(src, S["regions"], S["skip"], offset); r = x["region"]
     u = np.array([not np.isnan(v) and i not in S["mask"] for i, v in enumerate(I)]) if x["kind"] == "tocsy" else np.arange(len(I)) == r; one = I[u].sum()
-    if abs(one) < 5 * np.sqrt((s[u] ** 2).sum()): return None
+    if abs(one) < 5 * np.sqrt((s[u] ** 2).sum()) or info.get("outside", 0) > R.OUTSIDE: return None
     j = lambda v: [None if np.isnan(q) else float(q) for q in v]; return {**x, "y": j(I * np.sign(one)), "sigma": j(s)}
 
 

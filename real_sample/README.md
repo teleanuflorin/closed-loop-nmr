@@ -1,6 +1,8 @@
 # TOCSY then NOESY on a real sample
 
 `real_sample.py` names the next selective 1D experiment, reads the spectrum you recorded, integrates it, and updates the odds of the ChefNMR2 candidates.
+**Since 2026-12-25 the NOESY predictions use a larger set of 3D shapes by default.** To go back, see "3D shapes" below.
+
 Every spectrum and its integrals stay in the session, so the evidence behind a decision can be followed line by line.
 
 **Tested on synthetic Bruker spectra only.** No measured selective 1D spectrum was available. Treat the first real sample, best a known one, as a test.
@@ -27,6 +29,16 @@ Every spectrum and its integrals stay in the session, so the evidence behind a d
 
 Needs Python 3.11 with spynach, rdkit, scipy, lightgbm, and the folder `../chefnmr2_ten_cases/code`.
 
+## 3D shapes
+A badly predicted ring shape can favour a wrong stereoisomer. `make_case.py` therefore adds, for every candidate, all energy minima below 60 kJ/mol from a
+longer search and 80 distorted shapes between them (`ring_shapes.py`). Half of the NOESY draws use the predicted conformers, a quarter each a minimum or a
+distorted shape, 4000 draws instead of 1600. In simulations with a true shape that was not predicted, this lowered the wrong stereoisomers from 11.0 to 4.5 %
+(signal-to-noise 1000) and from 7.5 to 4.2 % (100). The price is more undecided samples. Details: `../ring_shape_test/README.md`.
+
+- **Old set for one session:** `real_sample.py init my_session case.json ... --shapes old`. The same case file works for both.
+- **Old set in the case file:** `make_case.py sample.json case.json --shapes old`. This is also faster.
+- Case files and sessions made before the change keep the old set and give the same odds as before. `init` prints which set is used.
+
 ## Spectra
 - Bruker experiment folder with a processed spectrum (`pdata/1/1r`; `--procno` for another), or a two-column text export (ppm, intensity), or a table
   `ppm, integral, sigma` with one row per region. Text and tables carry no scan number, so they do not refine the signal-to-noise.
@@ -38,44 +50,59 @@ Needs Python 3.11 with spynach, rdkit, scipy, lightgbm, and the folder `../chefn
 
 ## What a real spectrum needs beyond the simulated study
 - **Scale.** Receiver gain and losses are unknown, so one free factor per spectrum is averaged over (lognormal, sigma 1).
-- **Noise** comes from integrals over signal-free windows, so what is left of the baseline counts as noise.
+- **Noise** comes from integrals over signal-free windows, so what is left of the baseline counts as noise. The error of bridging the baseline under signals is added.
 - **Outliers.** Every spectrum has a 5 % chance to mislead. One spectrum alone can therefore hardly settle the question.
 - **Misfit.** `fit` is the share of simulated spectra as unlikely as the measured one. At 0.005 or below it prints `MISFIT`, and the odds should not be used.
 
 ## Test results
 `test_real_sample.py` writes samples of known structure as Bruker folders (random gain, sign, baseline roll, noise, reference error of
-0.002 ppm, unknown assignment) and lets the loop run, up to 12 experiments.
+0.002 ppm, unknown assignment) and lets the loop run, up to 12 experiments. The ten ambiguous ChefNMR2 cases, true structure rotated through the candidates.
+SNR = signal-to-noise of one H in one scan. "Structure" counts the constitution; stereochemistry in brackets.
 
-The ten ambiguous ChefNMR2 cases, true structure rotated through the candidates. "Structure" counts the constitution; stereochemistry in brackets.
+| program | SNR | samples | right | undecided or stopped | wrong |
+|---|---|---|---|---|---|
+| **present** (new baseline fit, larger shape set) | 1000 | 58 | 56 (56) | 2 (2) | 0 (0) |
+| **present** | 100 | 38 | 35 (28) | 3 (10) | 0 (0) |
+| old baseline fit, larger shape set | 1000 | 55 | 48 (45) | 7 (10) | 0 (0) |
+| old baseline fit, larger shape set | 100 | 37 | 30 (23) | 7 (14) | 0 (0) |
+| old baseline fit, old shape set | 1000 | 58 | 50 (43) | 7 (14) | 1 (1) |
+| old baseline fit, old shape set | 100 | 38 | 33 (28) | 5 (10) | 0 (0) |
 
-| signal-to-noise, one H in one scan | samples | right | undecided or stopped | wrong |
-|---|---|---|---|---|
-| 1000 | 58 | 50 (43) | 7 (14) | 1 (1) |
-| 100 | 38 | 33 (28) | 5 (10) | 0 (0) |
+The rest up to 60 and 40 could not be finished, because the sample had no C-H proton at a peak the loop selected. No false `MISFIT` in 564 spectra with the present program.
 
-Two more samples per row could not be tested, because the sample had no C-H proton at a peak the loop selected. The wrong one is NMRShiftDB2-247, decided at 0.994
-between two structures with the same spin systems. One of 681 spectra gave a false `MISFIT`. At signal-to-noise 1000 the threshold was 0.01 during the
-run, and three samples were stopped by it; at the present 0.005 they would have continued.
+**Baseline fit, corrected 2026-12-25.** The old fit (a cubic) left a curved rest. In a crowded region without signal-free points, for example 1 to 2.5 ppm of
+caryophyllene, it moved all integrals the same way, by about 0.025 protons, which is as large as many NOEs. This caused false `MISFIT` warnings and undecided samples.
+The new fit chooses the polynomial order that best bridges such regions, and adds the error of the bridge to the noise. Caryophyllene, 20 simulated runs with
+the right structure listed: 12 false warnings in the rehearsal with the old fit, 3 with the new one, all at SNR 100. Stereochemistry was wrong in 2 of the 20 (old shape set).
 
-Replays of the spectra of 59 finished samples at 1000 (`test_failures.py`):
+Replays of the spectra of 59 finished samples at SNR 1000 (`test_failures.py`), present program:
 
 | what is wrong | noticed | no decision | not noticed |
 |---|---|---|---|
-| right structure missing, eight cases with 3 or 4 structures | 14 | 10 | 23 of 47: a wrong structure was decided |
-| right structure missing, two cases with 2 structures | 7 | - | 5 of 12: no misfit, but only one structure was left, so nothing was decided |
-| every spectrum referenced 0.06 ppm off | 57 | 2 | 0 |
+| right structure missing, eight cases with 3 or 4 structures | 18 | 8 | 21 of 47: a wrong structure was decided (old fit: 23 of 47) |
+| right structure missing, two cases with 2 structures | 6 | - | 6 of 12: no misfit, but only one structure was left, so nothing was decided |
+| every spectrum referenced 0.06 ppm off | 59 | 0 | 0 |
+
+The last row relies on a new check: a spectrum with more than 30 % of its signal just outside the regions is refused. Without it, the new fit let 7 of 59 pass.
 
 The replays reuse the spectra that the loop chose while the right structure was still a candidate, and end with the last of them. A loop without the right
-structure would choose other experiments and could go on, so these are not rates for real use. A later test lets the loop choose its own experiments without the right
-structure: a wrong structure was accepted in 82 of 151 runs, and in 30 of 151 with a stricter rule (`../ten_case_extra_tests/`, test 2). Files: `test_results/` (one line per sample).
+structure would choose other experiments and could go on, so these are not rates for real use. A test where the loop chooses its own experiments without the right
+structure accepted a wrong one in 85 of 152 runs, and in 38 of 152 with the stricter rule (`../none_of_these_new_baseline/`, and `../ten_case_extra_tests/` test 2). Files: `test_results/new_baseline_fit/` (present),
+`test_results/larger_shape_set/` and `test_results/` (earlier programs), one line per sample.
 
 Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7). The Bruker reader agrees with nmrglue on every point.
 
 ## Limits
 - **A missing right structure often goes unnoticed**, see the table. The stricter rule of `../ten_case_extra_tests/` lowers the rate but does not remove it. A decision means "best of the candidates given", not "proven". Look at the
   integrals, and keep all candidates ChefNMR2 proposes.
+- **Baselines were simulated** as smooth curves of three kinds. Sharper distortions, for example near the solvent, were not tested. Correct the baseline first.
+- Predictions put the whole intensity of a peak into its region. Wide multiplets lose 2 to 7 % of it to the neighbourhood, which is not modelled.
 - The right 1H assignment may be missing from the 40. In the tests it was always among them.
 - The test samples come from the same physical model as the predictions. Artefacts, impurities and exchange were not tested.
 - The choice of the next experiment assumes a known scale, so the expected information is slightly optimistic.
+
+## Rehearsals before a real measurement
+- `four_compound_rehearsal/` humulene, caryophyllene, limonin and isopimpinellin, with the present program.
+- `zerumbone_rehearsal/` the first one, provisional: older baseline fit and older shape set.
 
 Shift table: nmrshiftdb2 (nmrshiftdb2 Database License).

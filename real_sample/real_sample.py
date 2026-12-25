@@ -11,6 +11,7 @@ assignments of each candidate. What a real spectrum needs on top:
   outliers  every spectrum has a chance EPS to mislead, which limits how far a single one can move the odds
   misfit    a spectrum that no candidate explains is reported, instead of just favouring the least bad candidate
   masks     regions that may hold OH or NH are left out, because exchange is not modelled
+  shapes    NOESY predictions use a larger set of 3D shapes (ring_shapes.py), because a badly predicted ring shape can favour a wrong stereoisomer
 """
 import argparse, json, os, sys
 import multiprocessing as mp
@@ -24,7 +25,9 @@ import spectra
 from scipy.special import logsumexp
 D = En.D
 EPS, STOP, MAX_TOCSY, MIN_GAIN, BAD = .05, .99, 4, .005, .005
+OUTSIDE = .3                                                                         # a spectrum with a larger share of its signal just outside the regions is refused
 KT, KN = 4000, 1600
+KN_MORE, P_MINIMA, P_DISTORTED = 4000, .25, .25                                    # with the larger shape set: draws, share of extra minima, of distorted shapes
 Z = np.linspace(-3, 3, 61); LZ = -.5 * Z ** 2 - np.log(np.exp(-.5 * Z ** 2).sum())         # free scale: lognormal, sigma 1, around the first guess
 
 
@@ -37,13 +40,15 @@ def load(d):
     if not os.path.exists(path(d, "session.json")): raise SystemExit(f"{d} is not a session. Start with: real_sample.py init")
     S = json.load(open(path(d, "session.json"))); S["dir"] = d; c = json.load(open(path(d, "case.json")))
     S["case"], S["cons"], S["alts"] = c["case"], c["constitutions"], c["alternatives"]
+    S.setdefault("shapes", "old")                                                   # sessions made before the larger set existed go on as they were
+    if S["shapes"] == "more": S["more"] = c["shapes"]; S["draws"] = (KT, KN_MORE)
     S["cls"] = np.array([h["constitution"] for h in S["case"]["candidates"]]); p = np.array([h["prior"] for h in S["case"]["candidates"]], float); S["prior"] = p / p.sum()
     S["lib"] = {k: selexp.Library(D.sub(S["case"], k)) for k in ("tocsy", "noesy")}; S["regions"] = S["lib"]["tocsy"].regions
     return S
 
 
 def save(S):
-    keep = {k: S[k] for k in ("snr", "offset", "mask", "skip", "spectra")}
+    keep = {k: S[k] for k in ("snr", "offset", "mask", "skip", "shapes", "spectra")}
     json.dump(keep, open(path(S["dir"], "session.json.tmp"), "w"), indent=1); os.replace(path(S["dir"], "session.json.tmp"), path(S["dir"], "session.json"))
 
 
@@ -61,11 +66,23 @@ def exchangeable(case, cons, regions, region_of):
 
 # ------------------------------------------------------------------ predictions
 
+def noesy_job(a):
+    """engine.job for NOESY with the larger shape set: half of the draws use the predicted conformers, a quarter each a minimum or a distorted shape."""
+    case, cons, more, ci, seeds = a; cand = case["candidates"][ci]; lib = selexp.Library(D.sub(case, "noesy")); out = []
+    for s in seeds:
+        r = np.random.default_rng([42, ci, s]); c = En.pick(cons[cand["constitution"]], cand, r, 1); u = r.random(); q = more["minima"] if u < P_MINIMA else more["distorted"] if u < P_MINIMA + P_DISTORTED else []
+        if q: c = {**c, "conformers": [q[r.integers(len(q))]]}
+        out.append(En.predict(lib, selexp.sample(case, En.strip(c), r)))
+    return np.array(out, np.float32)
+
+
 def simulate(S, kind, workers, case=None):
     """Predicted integrals of every experiment in the menu: (classes or hypotheses, draws, experiments, regions)."""
     case = case or S["case"]; ids = [int(np.flatnonzero(S["cls"] == k)[0]) for k in range(S["cls"].max() + 1)] if kind == "tocsy" else range(len(S["cls"]))
     N = S.get("draws", (KT, KN))[kind == "noesy"]; J = [(kind, case, S["cons"], S["alts"], i, list(range(a, min(N, a + 25))), 1) for i in ids for a in range(0, N, 25)]
-    with mp.get_context("fork").Pool(workers) as p: r = p.map(En.job, J, chunksize=1)
+    f = En.job
+    if kind == "noesy" and S["shapes"] == "more": f = noesy_job; J = [(case, S["cons"], S["more"][j[4]], j[4], j[5]) for j in J]
+    with mp.get_context("fork").Pool(workers) as p: r = p.map(f, J, chunksize=1)
     k = len(J) // len(ids); return np.array([np.concatenate(r[i:i + k]) for i in range(0, len(r), k)], float)
 
 
@@ -173,7 +190,7 @@ def init(a):
     for m in k["experiment_menu"].values(): m["selective_bw_Hz"] = a.bw
     k["truth"] = None                                                               # a real sample has none
     json.dump(c, open(path(a.session, "case.json"), "w")); skip = [[x - .05, x + .05] for x in a.skip]
-    S = {"dir": a.session, "snr": a.snr, "offset": a.offset, "mask": [], "skip": skip, "spectra": []}; save(S); S = load(a.session); L = S["lib"]["tocsy"]
+    S = {"dir": a.session, "snr": a.snr, "offset": a.offset, "mask": [], "skip": skip, "shapes": "more" if a.shapes == "more" and "shapes" in c else "old", "spectra": []}; save(S); S = load(a.session); L = S["lib"]["tocsy"]
     S["mask"] = sorted(set([] if a.keep_exchangeable else exchangeable(k, S["cons"], S["regions"], L.region_of)) | {i for i, (p, q) in enumerate(S["regions"]) for x in a.mask + a.skip if p <= x <= q})
     if a.h1:
         I, sg, info = spectra.load(a.h1, S["regions"], skip, a.offset); nH = np.array([sum(p["nH"] for i, p in enumerate(k["measured_peaks"]) if L.region_of[i] == r) for r in range(len(S["regions"]))])
@@ -182,6 +199,8 @@ def init(a):
         if S["snr"] is None: S["snr"] = snr_of(S, info.get("thermal", sg), one, info["ns"])
     if S["snr"] is None: os.remove(path(a.session, "session.json")); raise SystemExit("give the 1H spectrum (--h1) or the signal-to-noise of one proton in one scan (--snr)")
     save(S); print(f"candidates {', '.join(h['name'] for h in k['candidates'])}; SNR of one proton in one scan {S['snr']:.0f}; field {a.mhz:g} MHz")
+    print("3D shapes: " + ("larger set" if S["shapes"] == "more" else "old set" + ("" if a.shapes == "old" else ", because the case file has no larger one. Make it again with make_case.py to use it")))
+    if a.h1 and info.get("outside", 0) > OUTSIDE: print(f"WARNING: {info['outside']:.0%} of the 1H signal lies just outside the regions of the peak list. Check the chemical shift reference and give --offset")
     if S["mask"]: print("left out (may hold OH, NH or solvent): " + ", ".join(f"{np.mean(S['regions'][i]):.2f} ppm" for i in S["mask"]))
 
 
@@ -201,6 +220,7 @@ def add(a):
     one, err = I[use].sum(), np.sqrt((s[use] ** 2).sum())                           # TOCSY can empty the selected peak, so there the sum counts
     if one < 0: I, one = -I, -one                                                   # phased upside down
     if one < 5 * err: raise SystemExit(f"no signal above the noise after selecting {a.ppm:g} ppm. Check the chemical shift reference (init --offset) and the phase")
+    if info.get("outside", 0) > OUTSIDE: raise SystemExit(f"{info['outside']:.0%} of the signal lies just outside the integration regions. Check the chemical shift reference (init --offset)")
     j = lambda v: [None if np.isnan(q) else float(q) for q in v]
     S["spectra"].append({"kind": a.kind, "target": t, "mix": a.mix, "region": r, "y": j(I), "sigma": j(s), "ns": info["ns"], "source": os.path.abspath(a.spectrum), "pulprog": info["pulprog"]})
     print(f"{a.kind.upper()} from {pk[t]['ppm']:g} ppm, {a.mix:g} ms: integrals, " + ("sum = 1" if a.kind == "tocsy" else "selected peak = 1"))
@@ -246,7 +266,7 @@ def main(argv=None):
             s.add_argument("--mhz", type=float, default=600.0, help="1H frequency"); s.add_argument("--bw", type=float, default=30.0, help="selective pulse, full width at half height, Hz")
             s.add_argument("--offset", type=float, default=0.0, help="ppm added to the axis of every spectrum"); s.add_argument("--half-width", type=float, help="half width of an integration region, ppm")
             s.add_argument("--mask", type=float, nargs="*", default=[], help="ppm of regions to leave out"); s.add_argument("--skip", type=float, nargs="*", default=[], help="ppm of solvent or impurity lines")
-            s.add_argument("--keep-exchangeable", action="store_true")
+            s.add_argument("--keep-exchangeable", action="store_true"); s.add_argument("--shapes", choices=("more", "old"), default="more", help="3D shapes for the NOESY predictions; old: the set used before 2026-12-25")
         if n == "add":
             s.add_argument("spectrum"); s.add_argument("--kind", choices=("tocsy", "noesy"), required=True); s.add_argument("--ppm", type=float, required=True); s.add_argument("--mix", type=float, required=True, help="mixing time, ms")
             s.add_argument("--noise", type=float, help="noise of an integral, for a table without sigma"); s.add_argument("--procno")

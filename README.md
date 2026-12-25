@@ -41,8 +41,10 @@ The stored run is an example with the most common outcome of its case, not an av
 | The same, assignment wrong and unnoticed | simulated, 1000, 100, 30 | 63 / 33 %, 59 / 34 %, 56 / 30 % | same |
 | Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.3 and 4.0 %, instead of 0.3 and 0.4 % | `ten_case_extra_tests/` |
 | Chosen experiments or random ones with typical scan numbers | simulated, 1000, 100, 30 | right 98, 94, 86 % against 98, 85, 73 %. Median time 0.65, 2.0, 6.9 min against 1.4, 4.8, 9.4 min | same |
-| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 82 of 151 runs (54 %). With a stricter rule 30 of 151 (20 %) | same |
-| Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20 | `real_sample/zerumbone_rehearsal/` |
+| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 85 of 152 runs (56 %). With a stricter rule 38 of 152 (25 %) | `none_of_these_new_baseline/` |
+| More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 4.5 and 4.2 %, against 11.0 and 7.5 % | `ring_shape_test/` |
+| Rehearsal on four compounds that could be bought | simulated, 1000 and 100 | right in 6 to 10 of 10 runs per compound and noise level, except isopimpinellin at 100, which decides nothing | `real_sample/four_compound_rehearsal/` |
+| Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20. Provisional: run with the older baseline fit and the older shape set | `real_sample/zerumbone_rehearsal/` |
 | Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000 | `results/taxane004_stereo_protocol/`, `summary_figure/` |
 | Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `j053_realdata/` |
 | AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `ajk070_realdata/` |
@@ -52,9 +54,9 @@ The percentages are means over the ten cases and count the connectivity. The res
 **Main limits.**
 
 - The simulated samples come from the same model as the predictions, so real error rates will be higher. The stress test changes couplings, conformers and distances, but not artefacts, impurities or wrong peak lists.
-- **The right structure must be among the candidates.** With it left out from the start, the present rule (0.99) accepted a wrong structure in 82 of 151 runs (54 %, eight cases that keep at least two candidates). A stricter rule asks for 0.999 after three more NOESY scans and adds a "none of these" candidate. It still accepted a wrong one in 30 of 151 (20 %), and it accepts the right structure less often when that is listed (61 % instead of 83 %). The stricter rule is a test and is not the default in `real_sample/`.
-- An earlier and smaller test in `real_sample/README.md` gives 23 of 47. It reused spectra chosen with the right structure listed, so the two counts are not the same test.
-- Stereochemistry is the weak point when the true ring shape is missing from the predictions: 11.0 % wrong configurations at signal-to-noise 1000 and 7.5 % at 100, against 0.3 %.
+- **The right structure must be among the candidates.** With it left out from the start, the present rule (0.99) accepted a wrong structure in 85 of 152 runs (56 %, eight cases that keep at least two candidates). A stricter rule asks for 0.999 after three more NOESY scans and adds a "none of these" candidate. It still accepted a wrong one in 38 of 152 (25 %), and it accepts the right structure less often when that is listed (76 % instead of 88 %). The stricter rule is a test and is not the default in `real_sample/`. The same rehearsal on four other compounds gives the same picture.
+- An earlier and smaller test in `real_sample/README.md` gives 21 of 47. It reused spectra chosen with the right structure listed, so the two counts are not the same test.
+- Stereochemistry is weak when the true ring shape is missing from the predictions. With more shapes per candidate, the default since 2026-12-25, the configuration is wrong in 4.5 % of samples at signal-to-noise 1000 and 4.2 % at 100, against 11.0 and 7.5 % before, and the price is more undecided samples (`ring_shape_test/`).
 - Automatic ¹H assignment is right for only 64 % of proton groups. A wrong assignment that goes unnoticed gives about a third wrong structures at every signal-to-noise, so the loop averages over plausible assignments.
 
 ## Run it
@@ -83,8 +85,10 @@ cp -r chefnmr2_ten_cases/cases/SpecTeach-190 my_case && python chefnmr2_ten_case
 | `design_loop.py`, `design_multi.py`, `design_tocsy_noesy.py` | choice of experiment, Bayesian update, default protocol |
 | `chefnmr2_ten_cases/` | the ten cases: inputs, votes, all runs, figures, two-page summary, code |
 | `ten_case_extra_tests/` | four more tests on the ten cases: stress, right structure missing, choice of experiments, assignment. Rules, code, every run |
+| `none_of_these_new_baseline/` | the test with the right structure missing, repeated with the corrected baseline fit |
+| `ring_shape_test/` | more 3D shapes per candidate, and what that is worth for stereochemistry |
 | `chefnmr2_runs/` | ChefNMR2 runs behind the first examples |
-| `real_sample/` | the loop for measured spectra, with a rehearsal on zerumbone |
+| `real_sample/` | the loop for measured spectra, with rehearsals on zerumbone and on four compounds |
 | `j053_realdata/`, `ajk070_realdata/` | tests on published measured spectra |
 | `results/`, `summary_figure/` | outputs of the first examples and taxane-004 |
 | `web/` | source of the pages |

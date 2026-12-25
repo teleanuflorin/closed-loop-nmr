@@ -1,0 +1,715 @@
+[
+ {
+  "id": "isopimpinellin_b",
+  "name": "isopimpinellin_b",
+  "rows": [
+   {
+    "list": "with",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "right": 8,
+     "open": 2
+    },
+    "after": {
+     "right": 8,
+     "open": 2
+    },
+    "stereo_right": 8,
+    "stereo_wrong": 0,
+    "median_n": 7.0,
+    "median_min": 4.9,
+    "max_min": 9.2,
+    "wrong_structures": {}
+   },
+   {
+    "list": "with",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "open": 10
+    },
+    "after": {
+     "open": 10
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 0,
+    "median_n": 10.5,
+    "median_min": 10.6,
+    "max_min": 20.6,
+    "wrong_structures": {}
+   },
+   {
+    "list": "without",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "wrong": 10
+    },
+    "after": {
+     "open": 10
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 10,
+    "median_n": 4.0,
+    "median_min": 2.6,
+    "max_min": 3.2,
+    "wrong_structures": {
+     "COc1c2ccc(=O)oc2c(OC)c2ccoc12": 10
+    }
+   },
+   {
+    "list": "without",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "wrong": 2,
+     "open": 8
+    },
+    "after": {
+     "open": 10
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 2,
+    "median_n": 7.0,
+    "median_min": 8.3,
+    "max_min": 15.6,
+    "wrong_structures": {
+     "COc1c2ccc(=O)oc2c(OC)c2ccoc12": 2
+    }
+   }
+  ],
+  "chosen": [
+   [
+    [
+     "noesy",
+     6.99,
+     800
+    ],
+    20
+   ],
+   [
+    [
+     "noesy",
+     8.11,
+     800
+    ],
+    20
+   ],
+   [
+    [
+     "noesy",
+     8.11,
+     400
+    ],
+    16
+   ],
+   [
+    [
+     "tocsy",
+     8.11,
+     160
+    ],
+    12
+   ],
+   [
+    [
+     "noesy",
+     6.99,
+     400
+    ],
+    12
+   ],
+   [
+    [
+     "tocsy",
+     6.99,
+     160
+    ],
+    12
+   ],
+   [
+    [
+     "tocsy",
+     7.62,
+     160
+    ],
+    11
+   ],
+   [
+    [
+     "noesy",
+     8.11,
+     200
+    ],
+    11
+   ],
+   [
+    [
+     "tocsy",
+     6.27,
+     160
+    ],
+    10
+   ],
+   [
+    [
+     "noesy",
+     6.99,
+     200
+    ],
+    10
+   ]
+  ],
+  "scans": {
+   "8": 165,
+   "32": 15,
+   "128": 2
+  },
+  "kinds": {
+   "tocsy": 80,
+   "noesy": 102
+  }
+ },
+ {
+  "id": "limonin_b",
+  "name": "limonin_b",
+  "rows": [
+   {
+    "list": "with",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "open": 2,
+     "right": 6,
+     "misfit": 1,
+     "wrong": 1
+    },
+    "after": {
+     "open": 6,
+     "right": 3,
+     "misfit": 1
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 5,
+    "median_n": 11.0,
+    "median_min": 7.8,
+    "max_min": 9.2,
+    "wrong_structures": {
+     "CC1(C)OC2CC(=O)OCC23C1C(=O)CC1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321": 1
+    }
+   },
+   {
+    "list": "with",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "right": 9,
+     "open": 1
+    },
+    "after": {
+     "right": 6,
+     "open": 4
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 8,
+    "median_n": 10.0,
+    "median_min": 7.3,
+    "max_min": 9.3,
+    "wrong_structures": {}
+   },
+   {
+    "list": "without",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "wrong": 5,
+     "open": 4,
+     "misfit": 1
+    },
+    "after": {
+     "wrong": 3,
+     "open": 6,
+     "misfit": 1
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 2,
+    "median_n": 12.0,
+    "median_min": 8.6,
+    "max_min": 8.7,
+    "wrong_structures": {
+     "CC1(C)OC2CC(=O)OCC23C1C(=O)CC1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321": 3,
+     "CC1(C)OC2CC(=O)OCC23C1C(=O)C(O)C1(C)C2=CC(=O)OC(c4ccoc4)C2(C)CCC13": 1,
+     "CC1(C)C2CC(=O)OCC23C1C(O)C(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321": 1
+    }
+   },
+   {
+    "list": "without",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "open": 4,
+     "misfit": 2,
+     "wrong": 4
+    },
+    "after": {
+     "open": 8,
+     "misfit": 2
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 4,
+    "median_n": 10.0,
+    "median_min": 7.3,
+    "max_min": 9.3,
+    "wrong_structures": {
+     "CC1(C)OC2CC(=O)OCC23C1C(=O)CC1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321": 3,
+     "CC1(C)C2CC(=O)OCC23C1C(=O)C(O)C1(C)C3CCC2(C)C(c3ccco3)OC(=O)C3OC321": 1
+    }
+   }
+  ],
+  "chosen": [
+   [
+    [
+     "noesy",
+     0.98,
+     400
+    ],
+    15
+   ],
+   [
+    [
+     "tocsy",
+     2.58,
+     40
+    ],
+    14
+   ],
+   [
+    [
+     "tocsy",
+     1.84,
+     40
+    ],
+    11
+   ],
+   [
+    [
+     "noesy",
+     1.84,
+     200
+    ],
+    9
+   ],
+   [
+    [
+     "noesy",
+     0.98,
+     800
+    ],
+    9
+   ],
+   [
+    [
+     "tocsy",
+     2.67,
+     40
+    ],
+    9
+   ],
+   [
+    [
+     "tocsy",
+     2.67,
+     20
+    ],
+    8
+   ],
+   [
+    [
+     "noesy",
+     0.98,
+     200
+    ],
+    8
+   ],
+   [
+    [
+     "noesy",
+     4.11,
+     800
+    ],
+    7
+   ],
+   [
+    [
+     "noesy",
+     1.84,
+     400
+    ],
+    6
+   ]
+  ],
+  "scans": {
+   "8": 190
+  },
+  "kinds": {
+   "tocsy": 69,
+   "noesy": 121
+  }
+ },
+ {
+  "id": "NMRShiftDB2-002_b",
+  "name": "NMRShiftDB2-002_b",
+  "rows": [
+   {
+    "list": "with",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "right": 10
+    },
+    "after": {
+     "right": 9,
+     "misfit": 1
+    },
+    "stereo_right": 10,
+    "stereo_wrong": 0,
+    "median_n": 5.0,
+    "median_min": 3.6,
+    "max_min": 5.9,
+    "wrong_structures": {}
+   },
+   {
+    "list": "with",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "right": 10
+    },
+    "after": {
+     "right": 9,
+     "misfit": 1
+    },
+    "stereo_right": 9,
+    "stereo_wrong": 1,
+    "median_n": 8.0,
+    "median_min": 6.4,
+    "max_min": 9.9,
+    "wrong_structures": {}
+   },
+   {
+    "list": "without",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "wrong": 8,
+     "misfit": 2
+    },
+    "after": {
+     "wrong": 3,
+     "misfit": 3,
+     "open": 4
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 7,
+    "median_n": 6.0,
+    "median_min": 4.2,
+    "max_min": 8.6,
+    "wrong_structures": {
+     "CC1=CCCC=C(C)CC(C)(C)C=CC1": 8
+    }
+   },
+   {
+    "list": "without",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "wrong": 8,
+     "misfit": 2
+    },
+    "after": {
+     "wrong": 6,
+     "misfit": 4
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 5,
+    "median_n": 10.0,
+    "median_min": 8.1,
+    "max_min": 10.0,
+    "wrong_structures": {
+     "CC1=CCCC=C(C)CC(C)(C)C=CC1": 8
+    }
+   }
+  ],
+  "chosen": [
+   [
+    [
+     "tocsy",
+     1.89,
+     40
+    ],
+    20
+   ],
+   [
+    [
+     "noesy",
+     2.49,
+     400
+    ],
+    14
+   ],
+   [
+    [
+     "noesy",
+     1.62,
+     800
+    ],
+    9
+   ],
+   [
+    [
+     "noesy",
+     1.41,
+     800
+    ],
+    9
+   ],
+   [
+    [
+     "noesy",
+     1.41,
+     400
+    ],
+    9
+   ],
+   [
+    [
+     "noesy",
+     2.49,
+     800
+    ],
+    8
+   ],
+   [
+    [
+     "noesy",
+     1.04,
+     800
+    ],
+    6
+   ],
+   [
+    [
+     "noesy",
+     1.62,
+     400
+    ],
+    6
+   ],
+   [
+    [
+     "noesy",
+     1.62,
+     200
+    ],
+    5
+   ],
+   [
+    [
+     "noesy",
+     1.41,
+     200
+    ],
+    4
+   ]
+  ],
+  "scans": {
+   "8": 131
+  },
+  "kinds": {
+   "tocsy": 34,
+   "noesy": 97
+  }
+ },
+ {
+  "id": "NMRShiftDB2-073_b",
+  "name": "NMRShiftDB2-073_b",
+  "rows": [
+   {
+    "list": "with",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "right": 10
+    },
+    "after": {
+     "right": 7,
+     "open": 3
+    },
+    "stereo_right": 6,
+    "stereo_wrong": 2,
+    "median_n": 6.0,
+    "median_min": 4.1,
+    "max_min": 9.2,
+    "wrong_structures": {}
+   },
+   {
+    "list": "with",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "right": 7,
+     "misfit": 3
+    },
+    "after": {
+     "right": 5,
+     "misfit": 3,
+     "open": 2
+    },
+    "stereo_right": 3,
+    "stereo_wrong": 1,
+    "median_n": 10.0,
+    "median_min": 8.2,
+    "max_min": 11.5,
+    "wrong_structures": {}
+   },
+   {
+    "list": "without",
+    "snr": 1000,
+    "n": 10,
+    "loop": {
+     "open": 2,
+     "wrong": 7,
+     "misfit": 1
+    },
+    "after": {
+     "open": 6,
+     "wrong": 3,
+     "misfit": 1
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 6,
+    "median_n": 8.0,
+    "median_min": 5.7,
+    "max_min": 9.2,
+    "wrong_structures": {
+     "C=C1CCC(C)=CCCC2C1CC2(C)C": 7
+    }
+   },
+   {
+    "list": "without",
+    "snr": 100,
+    "n": 10,
+    "loop": {
+     "wrong": 7,
+     "misfit": 2,
+     "open": 1
+    },
+    "after": {
+     "wrong": 6,
+     "open": 2,
+     "misfit": 2
+    },
+    "stereo_right": 0,
+    "stereo_wrong": 2,
+    "median_n": 12.0,
+    "median_min": 9.2,
+    "max_min": 10.0,
+    "wrong_structures": {
+     "C=C1CCC(C)=CCCC2C1CC2(C)C": 5,
+     "C=C1CCC=C(C)CCC2CC(C)(C)C12": 2
+    }
+   }
+  ],
+  "chosen": [
+   [
+    [
+     "tocsy",
+     1.47,
+     40
+    ],
+    18
+   ],
+   [
+    [
+     "noesy",
+     1.47,
+     400
+    ],
+    17
+   ],
+   [
+    [
+     "noesy",
+     1.47,
+     800
+    ],
+    13
+   ],
+   [
+    [
+     "noesy",
+     1.84,
+     800
+    ],
+    11
+   ],
+   [
+    [
+     "noesy",
+     5.24,
+     800
+    ],
+    9
+   ],
+   [
+    [
+     "tocsy",
+     2.03,
+     40
+    ],
+    9
+   ],
+   [
+    [
+     "noesy",
+     2.16,
+     400
+    ],
+    8
+   ],
+   [
+    [
+     "noesy",
+     2.03,
+     800
+    ],
+    8
+   ],
+   [
+    [
+     "noesy",
+     2.16,
+     800
+    ],
+    8
+   ],
+   [
+    [
+     "tocsy",
+     1.84,
+     40
+    ],
+    6
+   ]
+  ],
+  "scans": {
+   "8": 161,
+   "32": 1
+  },
+  "kinds": {
+   "tocsy": 46,
+   "noesy": 116
+  }
+ }
+]

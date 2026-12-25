@@ -41,9 +41,12 @@ def one(lib, x):
 
 
 def prepare(cid, cases, out):
-    """A session with the predictions already computed for the ten-case study (same draws)."""
+    """A session with the predictions already computed for the ten-case study (same draws). For the larger shape set the NOESY part is computed here."""
     s = f"{out}/{cid}/base"; shutil.rmtree(s, ignore_errors=True); R.main(["init", s, f"{cases}/{cid}/case.json", "--snr", "1000", "--mhz", "599.86"])
-    z = np.load(f"{cases}/{cid}/library.npz"); np.save(f"{s}/library_tocsy.npy", z["T1"].astype(np.float32)); np.save(f"{s}/library_noesy.npy", z["N1"].astype(np.float32)); return s
+    z = np.load(f"{cases}/{cid}/library.npz"); np.save(f"{s}/library_tocsy.npy", z["T1"].astype(np.float32)); S = R.load(s)
+    if S["shapes"] == "old": np.save(f"{s}/library_noesy.npy", z["N1"].astype(np.float32))
+    else: R.library(S, "noesy", 4)                                                   # case files with the larger shape set
+    return s
 
 
 def run(a):

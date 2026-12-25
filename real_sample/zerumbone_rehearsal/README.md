@@ -1,4 +1,8 @@
 # Zerumbone rehearsal, all spectra simulated
+
+**Provisional (2026-12-25).** These runs used the older baseline fit and the older set of 3D shapes. Both have since changed
+(`../README.md`), and the numbers below have not been produced again. The rehearsal on four other compounds,
+`../four_compound_rehearsal/`, uses the present program.
 - Input: published peak list and the six ChefNMR2 structures with at least 2 of 73 valid votes (`sample_rehearsal.json`), 600 MHz, up to 4 stereoisomers each.
 - Sample: always zerumbone (E,E,E). 10 samples x SNR 1000 and 100 (one proton, one scan) x two candidate lists: with zerumbone (`b6`) and without (`b5`).
 - `base.py` prepares the sessions, `reh.py` runs the loop (at most 12 spectra), `conf.py` adds three fixed NOESY scans to every decided run without MISFIT.

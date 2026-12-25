@@ -1,6 +1,6 @@
 """Peak list and ChefNMR2 candidates of a real sample -> case.json for real_sample.py.
 
-    python make_case.py <sample.json> <case.json> [--max-iso 4]
+    python make_case.py <sample.json> <case.json> [--max-iso 4] [--shapes old]
 
 sample.json (see example_sample.json):
     {"id": "my sample",
@@ -8,6 +8,7 @@ sample.json (see example_sample.json):
      "c": [ppm, ...],
      "candidates": [["SMILES", ChefNMR2 votes], ...]}
 Stereochemistry in the candidate SMILES is ignored: all diastereomers are built and the --max-iso lowest in energy are kept.
+The case holds a larger set of 3D shapes per candidate (ring_shapes.py). --shapes old leaves it out.
 """
 import argparse, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +17,7 @@ sys.path[:0] = [os.environ.get("TEN", os.path.join(HERE, "..", "chefnmr2_ten_cas
 import gencase as G
 
 
-def make(s, max_iso=4):
+def make(s, max_iso=4, shapes="more", workers=4):
     votes = {}
     for smi, v in s["candidates"]:
         if G.Chem.MolFromSmiles(smi) is None: raise SystemExit(f"cannot read the SMILES {smi}")
@@ -29,10 +30,14 @@ def make(s, max_iso=4):
         print(t); n = re.search(r"(\d+) stereo, (\d+) possible, kept (\d+)", t)
         if n and int(n[2]) > int(n[3]): print(f"    WARNING: {int(n[2]) - int(n[3])} possible diastereomers left out. If one of them could be the sample, raise --max-iso")
     case, con, alts = G.build(s.get("id", "sample"), {"h": s["h"], "c": s.get("c", [])}, c, c[0][0], max_iso=max_iso, log=log); case["truth"] = None
-    return {"case": case, "constitutions": con, "alternatives": alts}
+    c = {"case": case, "constitutions": con, "alternatives": alts}
+    if shapes == "more":
+        import ring_shapes; ring_shapes.add(c, workers); print("shapes per candidate: " + ", ".join(f"{h['name']} {len(q['minima'])} minima + {len(q['distorted'])} distorted" for h, q in zip(case["candidates"], c["shapes"])))
+    return c
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("sample"); p.add_argument("case"); p.add_argument("--max-iso", type=int, default=4); a = p.parse_args()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("sample"); p.add_argument("case"); p.add_argument("--max-iso", type=int, default=4)
+    p.add_argument("--shapes", choices=("more", "old"), default="more", help="old: only the shapes used before 2026-12-25"); p.add_argument("--workers", type=int, default=os.cpu_count() or 4); a = p.parse_args()
     import rdkit.Chem.rdMolDescriptors
-    json.dump(make(json.load(open(a.sample)), a.max_iso), open(a.case, "w"), default=lambda o: o.item() if hasattr(o, "item") else str(o)); print("written", a.case)
+    json.dump(make(json.load(open(a.sample)), a.max_iso, a.shapes, a.workers), open(a.case, "w"), default=lambda o: o.item() if hasattr(o, "item") else str(o)); print("written", a.case)
