@@ -1,0 +1,118 @@
+{
+ "snr2346_candidate": {
+  "kinds": {
+   "noesy": {
+    "best_rate": 3.097,
+    "best_rate_bits": 1.29,
+    "best_rate_label": "sel-NOESY 1H 3.394 ppm, 400 ms",
+    "most_bits": 1.35,
+    "most_bits_min": 0.46,
+    "most_bits_label": "sel-NOESY 1H 3.394 ppm, 800 ms"
+   },
+   "hsqc": {
+    "best_rate": 3.055,
+    "best_rate_bits": 1.0,
+    "best_rate_label": "sel-HSQC 1H 4.266 ppm, 3.45 ms, t1 0 ms",
+    "most_bits": 1.0,
+    "most_bits_min": 0.33,
+    "most_bits_label": "sel-HSQC 1H 1.879 ppm, 3.45 ms, t1 0.5 ms"
+   },
+   "hmbc": {
+    "best_rate": 2.984,
+    "best_rate_bits": 0.999,
+    "best_rate_label": "sel-HMBC 1H 5.983 ppm, 40 ms, t1 0 ms",
+    "most_bits": 1.001,
+    "most_bits_min": 0.34,
+    "most_bits_label": "sel-HMBC 1H 4.266 ppm, 80 ms, t1 0.12 ms"
+   },
+   "hsqc_ct": {
+    "best_rate": 3.055,
+    "best_rate_bits": 1.0,
+    "best_rate_label": "sel-HSQC+13C 1H 4.266 ppm, 3.45 ms, 1 x 80 us",
+    "most_bits": 1.044,
+    "most_bits_min": 5.24,
+    "most_bits_label": "sel-HSQC+13C 1H 3.394 ppm, 3.45 ms, 16 x 80 us (SW 12 kHz)"
+   },
+   "hmbc_ct": {
+    "best_rate": 2.991,
+    "best_rate_bits": 1.001,
+    "best_rate_label": "sel-HMBC+13C 1H 1.291 ppm, 40 ms, 1 x 80 us",
+    "most_bits": 1.873,
+    "most_bits_min": 5.48,
+    "most_bits_label": "sel-HMBC+13C 1H 2.013 ppm, 80 ms, 16 x 80 us (SW 12 kHz)"
+   }
+  },
+  "per_n_t1": {
+   "1": {
+    "bits_per_min": 3.055,
+    "most_bits": 1.001,
+    "minutes": 0.33,
+    "label": "sel-HMBC+13C 1H 1.291 ppm, 40 ms, 1 x 80 us"
+   },
+   "16": {
+    "bits_per_min": 0.344,
+    "most_bits": 1.873,
+    "minutes": 5.48,
+    "label": "sel-HMBC+13C 1H 2.013 ppm, 80 ms, 16 x 80 us (SW 12 kHz)"
+   }
+  }
+ },
+ "snr2346_constitution": {
+  "kinds": {
+   "noesy": {
+    "best_rate": 2.521,
+    "best_rate_bits": 1.0,
+    "best_rate_label": "sel-NOESY 1H 5.983 ppm, 200 ms",
+    "most_bits": 1.0,
+    "most_bits_min": 0.42,
+    "most_bits_label": "sel-NOESY 1H 5.983 ppm, 400 ms"
+   },
+   "hsqc": {
+    "best_rate": 3.055,
+    "best_rate_bits": 1.0,
+    "best_rate_label": "sel-HSQC 1H 4.266 ppm, 3.45 ms, t1 0 ms",
+    "most_bits": 1.0,
+    "most_bits_min": 0.33,
+    "most_bits_label": "sel-HSQC 1H 1.879 ppm, 3.45 ms, t1 0.5 ms"
+   },
+   "hmbc": {
+    "best_rate": 2.983,
+    "best_rate_bits": 0.998,
+    "best_rate_label": "sel-HMBC 1H 5.983 ppm, 40 ms, t1 0 ms",
+    "most_bits": 0.999,
+    "most_bits_min": 0.34,
+    "most_bits_label": "sel-HMBC 1H 4.266 ppm, 80 ms, t1 0 ms"
+   },
+   "hsqc_ct": {
+    "best_rate": 3.055,
+    "best_rate_bits": 1.0,
+    "best_rate_label": "sel-HSQC+13C 1H 4.266 ppm, 3.45 ms, 1 x 80 us",
+    "most_bits": 1.0,
+    "most_bits_min": 5.24,
+    "most_bits_label": "sel-HSQC+13C 1H 1.291 ppm, 3.45 ms, 16 x 80 us (SW 12 kHz)"
+   },
+   "hmbc_ct": {
+    "best_rate": 2.985,
+    "best_rate_bits": 0.999,
+    "best_rate_label": "sel-HMBC+13C 1H 1.291 ppm, 40 ms, 1 x 80 us",
+    "most_bits": 1.0,
+    "most_bits_min": 5.36,
+    "most_bits_label": "sel-HMBC+13C 1H 1.291 ppm, 40 ms, 16 x 80 us (SW 12 kHz)"
+   }
+  },
+  "per_n_t1": {
+   "1": {
+    "bits_per_min": 3.055,
+    "most_bits": 1.0,
+    "minutes": 0.33,
+    "label": "sel-HSQC+13C 1H 4.266 ppm, 3.45 ms, 1 x 80 us"
+   },
+   "16": {
+    "bits_per_min": 0.191,
+    "most_bits": 1.0,
+    "minutes": 5.24,
+    "label": "sel-HSQC+13C 1H 1.291 ppm, 3.45 ms, 16 x 80 us (SW 12 kHz)"
+   }
+  }
+ }
+}

@@ -14,3 +14,17 @@ Only the files the scripts need were copied from the last source. Recovered view
 
 The nmrshiftdb2 licence is a share-alike database licence. Its text is in `licenses/`. Before making this repository public, check that the shift table and the shift model are offered under it.
 The ChefNMR2 checkpoints were trained partly on CC BY-NC data (NPAtlas, NP-MRD), which matters for commercial use.
+
+| Measured spectra of the *Virgilia oroboides* alkaloids | `nmrxiv_virgilia/run/` (one derived row, sessions and logs; the deposited spectra themselves are not stored) | nmrXiv project P124, https://s3.uni-jena.de/nmrxiv-public/archive/ | CC BY-NC 4.0 |
+| Ailsa's own answers for those cases | quoted in `nmrxiv_virgilia/README.md` | https://github.com/steinbeck/ailsa-benchmark | CC BY 4.0 |
+
+## What the MIT licence of this repository does and does not cover
+
+The code is under the MIT licence (`LICENSE`). It does not cover the data of others listed above, which keep the licences of this table:
+
+- `real_sample/shift_table_1H.pkl`, `chefnmr2_ten_cases/code/shift_model.txt` and `shift_sigma.txt` are derived from nmrshiftdb2 and stay under the **nmrshiftdb2 Database License**, which is share-alike. Anything derived from them must be offered under the same terms.
+- The case files, peak lists and candidate votes carry **CC BY 4.0** or **CDLA-Sharing-1.0** through the ChefNMR2 repository, so they must be attributed and, for CDLA-Sharing, passed on under the same terms.
+- The material under `nmrxiv_virgilia/` comes from a **CC BY-NC 4.0** deposit, so that folder is **not for commercial use**.
+- The ChefNMR2 checkpoints used to produce the candidate lists were trained partly on CC BY-NC data.
+
+Before this repository is made public, check that these terms are still met and keep this section with it.
