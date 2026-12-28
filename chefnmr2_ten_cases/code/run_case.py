@@ -5,6 +5,7 @@
 By default the 1H assignment is uncertain: predictions average over the plausible assignments of each candidate ("aware").
 This is the default for real samples. Add --all for the comparison of the ten-case summary: assignment known (three SNR),
 wrong and unnoticed, and averaged (SNR 100). The figure scripts need runs made with --all.
+The loop may add scans to an experiment it has already measured. Add --once to forbid that, as in the stored runs.
 """
 import os, sys, json, time
 import multiprocessing as mp
@@ -53,4 +54,5 @@ def main(d, workers=4, KT=1000, KN=1600, per=50, KTA=4000, modes=("aware",)):
 
 
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if x != "--all"]; main(a[0], *map(int, a[1:]), modes=tuple(MODES) if "--all" in sys.argv else ("aware",))
+    a = [x for x in sys.argv[1:] if x not in ("--all", "--once")]; En.D.ADD_SCANS = "--once" not in sys.argv
+    main(a[0], *map(int, a[1:]), modes=tuple(MODES) if "--all" in sys.argv else ("aware",))

@@ -28,6 +28,7 @@ import seltocsy
 P_ALT = 0.25       # share of NOESY particles that use any other ring shape, from the file case["alternative_conformers"]
 EIG_K = 300        # particles per hypothesis used to rank experiments (the update uses all)
 MAX_TOCSY, BUDGET_S, STOP = 4, 3600.0, 0.99
+ADD_SCANS = True   # the loop may go back to an experiment and add scans to it. False: every experiment at most once, as in all stored results
 
 
 def sub(case, kind):
@@ -131,27 +132,39 @@ def post(logW):
 
 
 def stage(lib, mu, p0, truth, snr, rng, clock, stop, nmax, first):
-    """Sequential design with one kind; hypotheses = rows of mu. Returns [(e, ns, y, posterior, clock)], fresh particles."""
+    """Sequential design with one kind; hypotheses = rows of mu. Returns [(e, ns, y, posterior, clock)], fresh particles.
+    With ADD_SCANS an experiment can be measured again: y is then the average of the new scans alone, and "added" is set."""
     M, K, E, R = mu.shape
     logW = np.log(np.maximum(np.repeat(np.asarray(p0)[:, None], K, 1), 1e-300) / K)
     s1, left, out = lib.noise_1scan(snr), list(range(E)), []
+    seen = {}
     while left and len(out) < nmax and clock < BUDGET_S and post(logW).max() < stop:
         key = (snr, len(out)) if not out else None
         if key in first:                                    # the first choice does not depend on the sample
             e, ns, g = first[key]
         else:
-            _, g, _, e, ns = dm.table(lib, mu[:, :EIG_K], logW[:, :EIG_K], snr, left, rng)[0]
+            _, g, _, e, ns = dm.table(lib, mu[:, :EIG_K], logW[:, :EIG_K], snr, left, rng, *([seen] if seen else []))[0]
             if key is not None:
                 first[key] = (e, ns, g)
         if g < 0.005:
             break
         sn = s1[e] / np.sqrt(ns)
         y = truth[e] + sn * rng.standard_normal(R)
-        logW = logW + loglik(y, mu, lib, e, sn)
+        y0, n0, v1 = seen.get(e, (0.0, 0, s1[e] ** 2))
+        if n0:
+            f, v = dm.next_average(mu[:, :, e].reshape(-1, R), lib.model_abs[e], lib.model_rel[e], v1, y0, n0)
+            logW = logW + dm.loglik_var(y[None], f, v + sn ** 2).reshape(M, K)
+        else:
+            logW = logW + loglik(y, mu, lib, e, sn)
         logW -= logW.max()
         clock += lib.time_s(e, ns)
-        left.remove(e)
+        if ADD_SCANS:
+            seen[e] = (n0 * y0 + ns * y) / (n0 + ns), n0 + ns, v1
+        else:
+            left.remove(e)
         out.append({"experiment": lib.exps[e].label(), "ns": int(ns), "y": y.tolist(), "p": post(logW).tolist(), "time_s": clock})
+        if n0:
+            out[-1]["added"] = True
     return out, clock
 
 
@@ -159,6 +172,8 @@ _G = {}
 
 
 def _init(d):
+    global ADD_SCANS
+    ADD_SCANS = d.get("add_scans", ADD_SCANS)            # worker processes started by spawn do not see a change made in the parent
     _G.update(d)
     c = json.loads(json.dumps(_G["case"]))
     c["design"]["eig_outer_samples"] = 150
@@ -236,6 +251,7 @@ def main():
     ap.add_argument("--samples", default="as predicted,J off,other conformer,NOE off,ring flipped", help="how the synthetic samples differ from the predictions")
     ap.add_argument("--p-alt", type=float, default=P_ALT, help="0 = trust the predicted conformers")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--once", action="store_true", help="every experiment at most once, as in the stored results")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     case = seltocsy.load_case(a.case)
@@ -263,7 +279,7 @@ def main():
         np.savez_compressed(cache, muT=muT, muN=muN, muB=muB, tr=tr, key=key)
         print(f"library in {time.time() - t0:.0f} s; classes {cls.tolist()}", flush=True)
     prior = np.array([c["prior"] for c in case["candidates"]])
-    g = {"case": case, "cls": cls, "prior": prior / prior.sum(), "muT": muT, "muN": muN, "muB": muB}
+    g = {"case": case, "cls": cls, "prior": prior / prior.sum(), "muT": muT, "muN": muN, "muB": muB, "add_scans": not a.once}
     names = [c["name"] for c in case["candidates"]]
     with ctx.Pool(a.workers, initializer=_init, initargs=(g,)) as pool:
         for snr in map(float, a.snr.split(",")):

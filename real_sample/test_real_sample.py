@@ -1,6 +1,8 @@
 """Closed-loop test: spectra of known samples are written as Bruker folders and go through real_sample.py like measured ones.
 
-    python test_real_sample.py <cases dir> <out dir> [samples per case] [snr]
+    python test_real_sample.py <cases dir> <out dir> [samples per case] [snr] [case,case] [--once]
+
+--once forbids adding scans to a recorded experiment, as in the stored test results.
 
 Each sample has its own assignment (one of the 40), couplings, conformers, tumbling time, gain, sign, baseline roll and reference error.
 """
@@ -13,6 +15,7 @@ from make_case_figure import spectrum
 
 
 STEPS = 12
+ONCE = ["--no-add-scans"] if "--once" in sys.argv else []
 
 
 def write_bruker(d, ppm, y, ns, sf=600.0, pulprog="selmlgp"):
@@ -42,7 +45,7 @@ def one(lib, x):
 
 def prepare(cid, cases, out):
     """A session with the predictions already computed for the ten-case study (same draws). For the larger shape set the NOESY part is computed here."""
-    s = f"{out}/{cid}/base"; shutil.rmtree(s, ignore_errors=True); R.main(["init", s, f"{cases}/{cid}/case.json", "--snr", "1000", "--mhz", "599.86"])
+    s = f"{out}/{cid}/base"; shutil.rmtree(s, ignore_errors=True); R.main(["init", s, f"{cases}/{cid}/case.json", "--snr", "1000", "--mhz", "599.86", *ONCE])
     z = np.load(f"{cases}/{cid}/library.npz"); np.save(f"{s}/library_tocsy.npy", z["T1"].astype(np.float32)); S = R.load(s)
     if S["shapes"] == "old": np.save(f"{s}/library_noesy.npy", z["N1"].astype(np.float32))
     else: R.library(S, "noesy", 4)                                                   # case files with the larger shape set
@@ -62,7 +65,7 @@ def run(a):
     sim = seltocsy.Simulator({**case, "experiments": {"selective_bw_Hz": 30.0}})
     with contextlib.redirect_stdout(log):
         record(case, d, S["lib"]["tocsy"], None, 8, snr, rng, f"{s}/h1", sim, True); os.remove(f"{s}/session.json"); L = [f"{s}/library_{k}.npy" for k in ("tocsy", "noesy")]
-        R.main(["init", s, f"{s}/case.json", "--h1", f"{s}/h1", "--mhz", "599.86"]); snr0 = R.load(s)["snr"]; kind = "?"
+        R.main(["init", s, f"{s}/case.json", "--h1", f"{s}/h1", "--mhz", "599.86", *ONCE]); snr0 = R.load(s)["snr"]; kind = "?"
         for step in range(STEPS):
             S = R.load(s); res = R.update(S, 1); bad = any(x["fit"] <= R.BAD for x in S["spectra"])
             if bad: break
@@ -73,11 +76,11 @@ def run(a):
             except SystemExit as err: print("STOP", err); bad = str(err); break
         S = R.load(s); P, c, *_ = R.update(S, 1)
     open(f"{s}/log.txt", "w").write(log.getvalue()); k = S["cls"][ci]
-    return {"case": cid, "sample": i, "truth": ci, "structure": "right" if c[k] >= .99 else "wrong" if c.max() >= .99 else "open", "full": "right" if P[ci] >= .99 else "wrong" if P.max() >= .99 else "open", "misfit": bad, "n": len(S["spectra"]), "fits": [x["fit"] for x in S["spectra"]], "snr": round(snr0), "end": kind, "empty_peaks": lost}
+    return {"case": cid, "sample": i, "truth": ci, "structure": "right" if c[k] >= .99 else "wrong" if c.max() >= .99 else "open", "full": "right" if P[ci] >= .99 else "wrong" if P.max() >= .99 else "open", "misfit": bad, "n": sum(len(R.recordings(x)) for x in S["spectra"]), "fits": [x["fit"] for x in S["spectra"]], "snr": round(snr0), "end": kind, "empty_peaks": lost}
 
 
 if __name__ == "__main__":
-    cases, out = sys.argv[1:3]; per = int(sys.argv[3]) if len(sys.argv) > 3 else 6; snr = float(sys.argv[4]) if len(sys.argv) > 4 else 1000.0; J = []
+    sys.argv = [x for x in sys.argv if x != "--once"]; cases, out = sys.argv[1:3]; per = int(sys.argv[3]) if len(sys.argv) > 3 else 6; snr = float(sys.argv[4]) if len(sys.argv) > 4 else 1000.0; J = []
     done = {(r["case"], r["sample"]) for r in map(json.loads, open(f"{out}/results.jsonl"))} if os.path.exists(f"{out}/results.jsonl") else set()      # an interrupted test goes on where it stopped
     for cid in (sys.argv[5].split(",") if len(sys.argv) > 5 else sorted(x for x in os.listdir(cases) if os.path.exists(f"{cases}/{x}/library.npz"))):
         with contextlib.redirect_stdout(io.StringIO()): b = f"{out}/{cid}/base" if os.path.exists(f"{out}/{cid}/base/library_noesy.npy") else prepare(cid, cases, out)

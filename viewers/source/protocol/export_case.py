@@ -129,6 +129,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("case"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
     with mp.get_context("fork").Pool(a.workers) as pool:
         cfg, info, cls, T, N, tr, seeds, runs, names, ma = load_taxane(pool, a.workers) if a.case == "taxane004" else load_ten(Path(a.case).resolve(), pool, a.workers)
+        if any("added" in s for q in runs for s in q["steps"]): raise SystemExit("the pages measure every experiment at most once. Export a run made with --once")
         case = cfg["case"]; Lt, Ln = (selexp.Library(D.sub(case, k)) for k in ("tocsy", "noesy")); M, K = len(cls), int(cls.max()) + 1; k0 = [int(np.flatnonzero(cls == k)[0]) for k in range(K)]
         jobs = [(cfg, ("tocsy", "noesy"), "sample", i, seeds[i]) for i in range(M)] + [(cfg, ("tocsy",), "tocsy", k0[k], typical(T[k])) for k in range(K)] + [(cfg, ("noesy",), "noesy", i, typical(N[i])) for i in range(M)]
         r = pool.map(job, jobs, chunksize=1)

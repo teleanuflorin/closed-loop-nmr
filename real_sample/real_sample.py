@@ -11,6 +11,7 @@ assignments of each candidate. What a real spectrum needs on top:
   outliers  every spectrum has a chance EPS to mislead, which limits how far a single one can move the odds
   misfit    a spectrum that no candidate explains is reported, instead of just favouring the least bad candidate
   masks     regions that may hold OH or NH are left out, because exchange is not modelled
+  scans     the same experiment can be recorded again: the recordings are averaged and count as one spectrum
   shapes    NOESY predictions use a larger set of 3D shapes (ring_shapes.py), because a badly predicted ring shape can favour a wrong stereoisomer
 """
 import argparse, json, os, sys
@@ -41,6 +42,7 @@ def load(d):
     S = json.load(open(path(d, "session.json"))); S["dir"] = d; c = json.load(open(path(d, "case.json")))
     S["case"], S["cons"], S["alts"] = c["case"], c["constitutions"], c["alternatives"]
     S.setdefault("shapes", "old")                                                   # sessions made before the larger set existed go on as they were
+    S.setdefault("add_scans", False)                                                # the same for sessions made before scans could be added
     if S["shapes"] == "more": S["more"] = c["shapes"]; S["draws"] = (KT, KN_MORE)
     S["cls"] = np.array([h["constitution"] for h in S["case"]["candidates"]]); p = np.array([h["prior"] for h in S["case"]["candidates"]], float); S["prior"] = p / p.sum()
     S["lib"] = {k: selexp.Library(D.sub(S["case"], k)) for k in ("tocsy", "noesy")}; S["regions"] = S["lib"]["tocsy"].regions
@@ -48,7 +50,7 @@ def load(d):
 
 
 def save(S):
-    keep = {k: S[k] for k in ("snr", "offset", "mask", "skip", "shapes", "spectra")}
+    keep = {k: S[k] for k in ("snr", "offset", "mask", "skip", "shapes", "add_scans", "spectra")}
     json.dump(keep, open(path(S["dir"], "session.json.tmp"), "w"), indent=1); os.replace(path(S["dir"], "session.json.tmp"), path(S["dir"], "session.json"))
 
 
@@ -157,23 +159,58 @@ def fit(y, s, mu, lw, q, ma, mr, ref, lnscale, seen, n=200, K=1200, seed=5):
     return round(float((c + 1) / (n + 1)), 3)
 
 
+# ------------------------------------------------------------------ several recordings of one experiment
+
+def recordings(x): return x.get("parts", [x])
+
+
+def combine(parts):
+    """Average of several recordings of one experiment, weighted by scans (by the noise if a scan number is missing). A factor between two recordings does not
+    bias the average, because the scale of a spectrum is free. It is taken out when it is large, so that no recording drowns the others, or when they cover
+    different regions. The thermal noise averages, what is left of the baseline may be the same every time and does not."""
+    a = lambda k: np.array([[np.nan if v is None else v for v in p.get(k, p["sigma"])] for p in parts]); Y, S, H = a("y"), a("sigma"), a("thermal")
+    H = np.minimum(H, S); ok = ~np.isnan(Y); both = ok.all(0); f = np.ones(len(parts))
+    if both.any():
+        f = Y[:, both] @ Y[0, both] / (Y[0, both] ** 2).sum()
+        if not (f > 0).all(): raise SystemExit("this recording does not resemble the earlier one of the same experiment. Check that it is the same experiment, and the phase")
+        if (ok == ok[0]).all() and f.max() / f.min() < 1.25: f[:] = 1.0
+    elif len(parts) > 1: raise SystemExit("the recordings of this experiment have no region in common")
+    Y, S, H = Y / f[:, None], S / f[:, None], H / f[:, None]; n = [p["ns"] for p in parts]
+    w = (np.array(n, float) if all(n) else 1 / np.nanmedian(S[:, both], axis=1) ** 2)[:, None] * ok; t = w.sum(0); w = w / np.where(t > 0, t, 1)
+    s = lambda q: np.where(ok, q, 0.0); th = (w * s(H)) ** 2; rest = w * np.sqrt(s(S) ** 2 - s(H) ** 2); sg = np.sqrt(th.sum(0) + rest.sum(0) ** 2)
+    j = lambda v: [float(q) if k else None for q, k in zip(v, t > 0)]
+    return {"y": j((w * s(Y)).sum(0)), "sigma": j(sg), "thermal": j(np.sqrt(th.sum(0))), "ns": int(sum(n)) if all(n) else None}, f
+
+
+def merged(parts):
+    """One entry of the session for all recordings of an experiment."""
+    if len(parts) == 1: return parts[0]
+    return {**{k: parts[-1][k] for k in ("kind", "target", "mix", "region", "source", "pulprog")}, **combine(parts)[0], "parts": parts}
+
+
 # ------------------------------------------------------------------ choice of the next experiment
 
 def suggest(S, P, W, workers, seed=0):
-    """(stage, rows): the best experiments not recorded yet. rows = (bits/min, bits, seconds, experiment index, scans)."""
-    c = np.array([P[S["cls"] == k].sum() for k in range(S["cls"].max() + 1)]); done = {(x["kind"], x["target"], x["mix"]) for x in S["spectra"]}; r = np.random.default_rng(seed)
+    """(stage, rows): the best experiments, new ones or more scans of a recorded one (add_scans). rows = (bits/min, bits, seconds, experiment index, scans)."""
+    c = np.array([P[S["cls"] == k].sum() for k in range(S["cls"].max() + 1)]); done = {(x["kind"], x["target"], x["mix"]): x for x in S["spectra"]}; r = np.random.default_rng(seed)
     if P.max() >= STOP: return "done", []
     for kind in ("tocsy", "noesy"):
-        if kind == "tocsy" and (c.max() >= STOP or sum(x["kind"] == "tocsy" for x in S["spectra"]) >= MAX_TOCSY): continue
+        if kind == "tocsy" and (c.max() >= STOP or sum(len(recordings(x)) for x in S["spectra"] if x["kind"] == "tocsy") >= MAX_TOCSY): continue
         L = S["lib"][kind]; L.case["design"]["eig_outer_samples"] = 150; mu = library(S, kind, workers); h = c if kind == "tocsy" else P
-        left = [e for e, x in enumerate(L.exps) if (kind, x.target, x.delay_s * 1000) not in done and L.region_of[x.target] not in S["mask"]]
+        left = [e for e, x in enumerate(L.exps) if (S["add_scans"] or (kind, x.target, x.delay_s * 1000) not in done) and L.region_of[x.target] not in S["mask"]]
         if not left: continue
         K = max(60, min(300, 1200 // len(h))); m = []
         for a in range(len(h)):                                                      # draws that agree with the spectra so far
             w = np.exp(W[kind][a] - logsumexp(W[kind][a])); m.append(np.asarray(mu[a])[np.sort(r.choice(len(w), K, p=w / w.sum()))])
         m = np.array(m, float); m[..., S["mask"]] = 0.0
         L.model_abs = np.array([model_error(S, kind, x.delay_s * 1000)[0] for x in L.exps])
-        rows = [q for q in dm.table(L, m, np.log(np.maximum(np.repeat(h[:, None], K, 1), 1e-300) / K), S["snr"], left, r) if q[1] >= MIN_GAIN]
+        seen = {}
+        for e in left:                                                               # recorded already: more scans average its noise, not the model error
+            x = done.get((kind, L.exps[e].target, L.exps[e].delay_s * 1000))
+            if x is None: continue
+            use = np.array([v is not None and i not in S["mask"] for i, v in enumerate(x["y"])]); g = np.exp(x["scale"])
+            seen[e] = np.array([(v or 0.0) / g for v in x["y"]]) * use, 1, np.where(use, np.array([(v or 0.0) / g for v in x["sigma"]]) ** 2, 1e9)
+        rows = [q for q in dm.table(L, m, np.log(np.maximum(np.repeat(h[:, None], K, 1), 1e-300) / K), S["snr"], left, r, seen) if q[1] >= MIN_GAIN]
         if rows: return kind, rows
     return "exhausted", []
 
@@ -190,7 +227,7 @@ def init(a):
     for m in k["experiment_menu"].values(): m["selective_bw_Hz"] = a.bw
     k["truth"] = None                                                               # a real sample has none
     json.dump(c, open(path(a.session, "case.json"), "w")); skip = [[x - .05, x + .05] for x in a.skip]
-    S = {"dir": a.session, "snr": a.snr, "offset": a.offset, "mask": [], "skip": skip, "shapes": "more" if a.shapes == "more" and "shapes" in c else "old", "spectra": []}; save(S); S = load(a.session); L = S["lib"]["tocsy"]
+    S = {"dir": a.session, "snr": a.snr, "offset": a.offset, "mask": [], "skip": skip, "shapes": "more" if a.shapes == "more" and "shapes" in c else "old", "add_scans": not a.no_add_scans, "spectra": []}; save(S); S = load(a.session); L = S["lib"]["tocsy"]
     S["mask"] = sorted(set([] if a.keep_exchangeable else exchangeable(k, S["cons"], S["regions"], L.region_of)) | {i for i, (p, q) in enumerate(S["regions"]) for x in a.mask + a.skip if p <= x <= q})
     if a.h1:
         I, sg, info = spectra.load(a.h1, S["regions"], skip, a.offset); nH = np.array([sum(p["nH"] for i, p in enumerate(k["measured_peaks"]) if L.region_of[i] == r) for r in range(len(S["regions"]))])
@@ -212,7 +249,9 @@ def snr_of(S, sigma, one, ns):
 def add(a):
     S = load(a.session); L = S["lib"][a.kind]; pk = S["case"]["measured_peaks"]; t = min(range(len(pk)), key=lambda i: abs(pk[i]["ppm"] - a.ppm))
     if abs(pk[t]["ppm"] - a.ppm) > .03: raise SystemExit(f"no measured 1H peak within 0.03 ppm of {a.ppm:g}. Peaks: " + ", ".join(f"{p['ppm']:g}" for p in pk))
-    if any((x["kind"], x["target"], x["mix"]) == (a.kind, t, a.mix) for x in S["spectra"]): raise SystemExit("this experiment is already in the session. Use undo to take the last spectrum out")
+    old = next((i for i, x in enumerate(S["spectra"]) if (x["kind"], x["target"], x["mix"]) == (a.kind, t, a.mix)), None)
+    if old is not None and not S["add_scans"]: raise SystemExit("this experiment is already in the session. Use undo to take the last spectrum out")
+    if old is not None and any(p["source"] == os.path.abspath(a.spectrum) for p in recordings(S["spectra"][old])): raise SystemExit("this spectrum is already in the session. More scans must be recorded as a new experiment")
     I, s, info = spectra.load(a.spectrum, S["regions"], S["skip"], S["offset"], a.noise, a.procno); r = L.region_of[t]
     if r in S["mask"]: raise SystemExit("the selected peak is in a region that is left out (OH, NH or solvent)")
     if np.isnan(I[r]): raise SystemExit("the selected peak is outside the spectrum, or missing from the table")
@@ -222,12 +261,17 @@ def add(a):
     if one < 5 * err: raise SystemExit(f"no signal above the noise after selecting {a.ppm:g} ppm. Check the chemical shift reference (init --offset) and the phase")
     if info.get("outside", 0) > OUTSIDE: raise SystemExit(f"{info['outside']:.0%} of the signal lies just outside the integration regions. Check the chemical shift reference (init --offset)")
     j = lambda v: [None if np.isnan(q) else float(q) for q in v]
-    S["spectra"].append({"kind": a.kind, "target": t, "mix": a.mix, "region": r, "y": j(I), "sigma": j(s), "ns": info["ns"], "source": os.path.abspath(a.spectrum), "pulprog": info["pulprog"]})
+    new = {"kind": a.kind, "target": t, "mix": a.mix, "region": r, "y": j(I), "sigma": j(s), "thermal": j(info.get("thermal", s)), "ns": info["ns"], "source": os.path.abspath(a.spectrum), "pulprog": info["pulprog"]}
+    parts = [new] if old is None else recordings(S["spectra"][old]) + [{**new, "place": old}]; f = combine(parts)[1][-1]
+    if old is not None: S["spectra"].pop(old)
+    S["spectra"].append(merged(parts))                                               # the average goes to the end, undo puts the earlier recordings back in their place
     print(f"{a.kind.upper()} from {pk[t]['ppm']:g} ppm, {a.mix:g} ms: integrals, " + ("sum = 1" if a.kind == "tocsy" else "selected peak = 1"))
     for i, (p, q) in enumerate(S["regions"]):
         if not np.isnan(I[i]): print(f"  {np.mean((p, q)):5.2f} ppm  {I[i] / one:7.3f} +- {s[i] / one:.3f}" + ("   selected" if i == r else "   left out" if i in S["mask"] else ""))
-    res = update(S, a.workers); x = S["spectra"][-1]
-    if info["ns"]: S["snr"] = snr_of(S, info["thermal"], np.exp(x["scale"]), info["ns"])
+    x = S["spectra"][-1]
+    if old is not None: print(f"averaged with the earlier recording{'s' * (len(parts) > 2)} of this experiment" + (f", {x['ns']} scans in all" if x["ns"] else ""))
+    res = update(S, a.workers)
+    if info["ns"]: S["snr"] = snr_of(S, info["thermal"], np.exp(x["scale"]) * f, info["ns"])
     save(S); report(S, res)
 
 
@@ -247,14 +291,18 @@ def nxt(a):
     kind, rows = suggest(S, res[0], res[2], a.workers)
     if kind == "exhausted": print("No experiment in the menu is expected to help any more.")
     if not rows: return
+    n = {(x["kind"], x["target"], x["mix"]): x["ns"] or "earlier" for x in S["spectra"]}
     print("\nrecord next (selective 1D, zero-quantum filter, best first):"); print("  kind    select      mixing    scans   time      expected information")
     for g, b, t, e, ns in rows[:3]:
-        x = S["lib"][kind].exps[e]; print(f"  {kind.upper():6}  {x.ppm:5.2f} ppm  {x.delay_s * 1000:4.0f} ms   {ns:5d}   {t / 60:4.1f} min  {b:.2f} bit")
+        x = S["lib"][kind].exps[e]; print(f"  {kind.upper():6}  {x.ppm:5.2f} ppm  {x.delay_s * 1000:4.0f} ms   {ns:5d}   {t / 60:4.1f} min  {b:.2f} bit" + (f"   added to the {n[k]} scans recorded" if (k := (kind, x.target, x.delay_s * 1000)) in n else ""))
 
 
 def undo(a):
     S = load(a.session)
-    if S["spectra"]: x = S["spectra"].pop(); save(S); print(f"removed {x['kind'].upper()} {x['mix']:g} ms, {x['source']}")
+    if not S["spectra"]: return
+    x = S["spectra"].pop(); *rest, last = recordings(x)
+    if rest: S["spectra"].insert(last["place"], merged(rest))
+    save(S); print(f"removed {x['kind'].upper()} {x['mix']:g} ms, {last['source']}" + (", the earlier scans of this experiment stay" if rest else ""))
 
 
 def main(argv=None):
@@ -267,6 +315,7 @@ def main(argv=None):
             s.add_argument("--offset", type=float, default=0.0, help="ppm added to the axis of every spectrum"); s.add_argument("--half-width", type=float, help="half width of an integration region, ppm")
             s.add_argument("--mask", type=float, nargs="*", default=[], help="ppm of regions to leave out"); s.add_argument("--skip", type=float, nargs="*", default=[], help="ppm of solvent or impurity lines")
             s.add_argument("--keep-exchangeable", action="store_true"); s.add_argument("--shapes", choices=("more", "old"), default="more", help="3D shapes for the NOESY predictions; old: the set used before 2026-12-25")
+            s.add_argument("--no-add-scans", action="store_true", help="record every experiment at most once, the rule before scans could be added")
         if n == "add":
             s.add_argument("spectrum"); s.add_argument("--kind", choices=("tocsy", "noesy"), required=True); s.add_argument("--ppm", type=float, required=True); s.add_argument("--mix", type=float, required=True, help="mixing time, ms")
             s.add_argument("--noise", type=float, help="noise of an integral, for a table without sigma"); s.add_argument("--procno")

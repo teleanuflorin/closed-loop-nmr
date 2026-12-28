@@ -10,6 +10,8 @@ unless told otherwise: every prediction averages over the plausible assignments 
     python code/run_case.py <case dir>            # default: assignment uncertain, SNR 1000, 100 and 30
     python code/run_case.py <case dir> 4 1000 1600 50 --all    # the comparison in the summary: known, wrong and unnoticed, averaged
 
+- The loop may add scans to an experiment it has already measured. The stored runs were made before that. Add `--once` to work as they did, for
+  the figure scripts and the viewers too.
 - The results, figures and summary in this folder come from `--all` runs and are unchanged. The figure scripts need `--all` runs.
 - A repeated run can pick a different, equally good first experiment, so single runs may differ while the counts agree.
 - `run_case.py` still works on simulated samples only. For measured spectra use `../real_sample/`.

@@ -135,6 +135,8 @@ cd ..
 cp -r chefnmr2_ten_cases/cases/SpecTeach-190 my_case && python chefnmr2_ten_cases/code/run_case.py my_case    # one ChefNMR2 case
 ```
 
+The loop may add scans to an experiment it has already measured. All stored results were made before that, with every experiment measured at most once: add `--once` to repeat them (`loop/README.md`).
+
 `run_case.py` overwrites `runs.json` in the folder it is given, so work on a copy.
 
 - **Your own molecule:** `real_sample/README.md` goes from a peak list and ChefNMR2 candidates to the next experiment, and reads Bruker spectra. It has only been tested on synthetic files.

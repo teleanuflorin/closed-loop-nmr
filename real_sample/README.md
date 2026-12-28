@@ -25,6 +25,10 @@ Every spectrum and its integrals stay in the session, so the evidence behind a d
 
    You need not record what `next` proposes. Any selected peak of the list and any mixing time work, those outside the menu take a little longer.
    `status` prints the odds again, `undo` takes the last spectrum out.
+
+   `next` can also ask for more scans of an experiment you have already recorded, and says so. Record them as a new experiment and `add` it with the
+   same `--kind`, `--ppm` and `--mix`. The recordings are averaged by their scans and count as one spectrum, `undo` takes only the last one out.
+   A different receiver gain does not matter. `init ... --no-add-scans` gives the earlier rule, each experiment once, and sessions made before keep it.
 4. **Stop** when it prints `Decided` (0.99), or `MISFIT`, or that no experiment helps any more.
 
 Needs Python 3.11 with spynach, rdkit, scipy, lightgbm, and the folder `../chefnmr2_ten_cases/code`.
@@ -55,6 +59,9 @@ distorted shape, 4000 draws instead of 1600. In simulations with a true shape th
 - **Misfit.** `fit` is the share of simulated spectra as unlikely as the measured one. At 0.005 or below it prints `MISFIT`, and the odds should not be used.
 
 ## Test results
+`test_recordings.py` checks the averaging of several recordings and `undo`. The results below were made with each experiment recorded at most once
+(`--once`). Adding scans has only been tried on three samples here, to check that it runs.
+
 `test_real_sample.py` writes samples of known structure as Bruker folders (random gain, sign, baseline roll, noise, reference error of
 0.002 ppm, unknown assignment) and lets the loop run, up to 12 experiments. The ten ambiguous ChefNMR2 cases, true structure rotated through the candidates.
 SNR = signal-to-noise of one H in one scan. "Structure" counts the constitution; stereochemistry in brackets.
@@ -90,7 +97,8 @@ structure would choose other experiments and could go on, so these are not rates
 structure accepted a wrong one in 85 of 152 runs, and in 38 of 152 with the stricter rule (`../checks/right_structure_missing/`, and `../checks/extra_tests/` test 2). Files: `test_results/new_baseline_fit/` (present),
 `test_results/larger_shape_set/` and `test_results/` (earlier programs), one line per sample.
 
-Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7). The Bruker reader agrees with nmrglue on every point.
+Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7, for experiments recorded once. A table does not say how much of its
+noise is left of the baseline, so averaged tables can differ by about 0.01). The Bruker reader agrees with nmrglue on every point.
 
 ## Limits
 - **A missing right structure often goes unnoticed**, see the table. The stricter rule of `../checks/extra_tests/` lowers the rate but does not remove it. A decision means "best of the candidates given", not "proven". Look at the

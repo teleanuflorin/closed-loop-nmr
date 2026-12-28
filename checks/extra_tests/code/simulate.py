@@ -77,6 +77,7 @@ def eig32(logW, mu, sn, ma, mr, idx, z):
 
 
 D.dm.eig = eig32
+D.ADD_SCANS = False                                                                 # the stored results were made when every experiment could be measured only once
 
 
 class Forget(dict):
