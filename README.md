@@ -9,7 +9,7 @@
 
 By default, selective TOCSY decides the connectivity with unknown couplings, then selective NOESY decides the stereochemistry.
 
-**What is measured and what is simulated.** The 1D inputs are experimental. All selective follow-up spectra are simulated. Measured 2D spectra were used in three tests, J-053, AJK-070 and the *Virgilia* alkaloids.
+**What is measured and what is simulated.** The 1D inputs are experimental. All selective follow-up spectra are simulated. Measured 2D spectra were used in two tests, J-053 and AJK-070.
 
 ## In pictures
 
@@ -83,7 +83,6 @@ The stored run is an example with the most common outcome of its case, not an av
 | Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000 | `results/taxane004_stereo_protocol/`, `summary_figure/` |
 | Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `j053_realdata/` |
 | AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `ajk070_realdata/` |
-| *Virgilia* alkaloids, two cases another tool failed | measured 2D NOESY rows | the deposited structure from 0.20 to 0.96 in one case, 0.918 and undecided in the other; five of six other protons tried favour a wrong structure | `nmrxiv_virgilia/` |
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.
 
@@ -128,7 +127,6 @@ cp -r chefnmr2_ten_cases/cases/SpecTeach-190 my_case && python chefnmr2_ten_case
 | `trust/` | calibration, confidence intervals, whole-chain estimate and the noise of the ranking |
 | `twin_control/` | the control in which a candidate is duplicated exactly |
 | `ester_example/` | the worked example of the paper, with its two choices |
-| `nmrxiv_virgilia/` | measured through-space data from nmrXiv, on two cases another tool failed |
 | `figures/` | the figures shown above |
 | `chefnmr2_runs/` | ChefNMR2 runs behind the first examples |
 | `real_sample/` | the loop for measured spectra, with rehearsals on zerumbone and on four compounds |
@@ -141,4 +139,4 @@ More detail: `README_tocsy_only.md` (first version), `README_selective_library.m
 ## Licence
 
 The code is under the MIT licence ([LICENSE](LICENSE)). Data from others keep their own terms, and some of them are
-share-alike or non-commercial: see [DATA_SOURCES.md](DATA_SOURCES.md), which lists every source and the exceptions.
+share-alike: see [DATA_SOURCES.md](DATA_SOURCES.md), which lists every source and the exceptions.
