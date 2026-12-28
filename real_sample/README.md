@@ -33,7 +33,7 @@ Needs Python 3.11 with spynach, rdkit, scipy, lightgbm, and the folder `../chefn
 A badly predicted ring shape can favour a wrong stereoisomer. `make_case.py` therefore adds, for every candidate, all energy minima below 60 kJ/mol from a
 longer search and 80 distorted shapes between them (`ring_shapes.py`). Half of the NOESY draws use the predicted conformers, a quarter each a minimum or a
 distorted shape, 4000 draws instead of 1600. In simulations with a true shape that was not predicted, this lowered the wrong stereoisomers from 11.0 to 4.5 %
-(signal-to-noise 1000) and from 7.5 to 4.2 % (100). The price is more undecided samples. Details: `../ring_shape_test/README.md`.
+(signal-to-noise 1000) and from 7.5 to 4.2 % (100). The price is more undecided samples. Details: `../checks/ring_shapes/README.md`.
 
 - **Old set for one session:** `real_sample.py init my_session case.json ... --shapes old`. The same case file works for both.
 - **Old set in the case file:** `make_case.py sample.json case.json --shapes old`. This is also faster.
@@ -87,13 +87,13 @@ The last row relies on a new check: a spectrum with more than 30 % of its signal
 
 The replays reuse the spectra that the loop chose while the right structure was still a candidate, and end with the last of them. A loop without the right
 structure would choose other experiments and could go on, so these are not rates for real use. A test where the loop chooses its own experiments without the right
-structure accepted a wrong one in 85 of 152 runs, and in 38 of 152 with the stricter rule (`../none_of_these_new_baseline/`, and `../ten_case_extra_tests/` test 2). Files: `test_results/new_baseline_fit/` (present),
+structure accepted a wrong one in 85 of 152 runs, and in 38 of 152 with the stricter rule (`../checks/right_structure_missing/`, and `../checks/extra_tests/` test 2). Files: `test_results/new_baseline_fit/` (present),
 `test_results/larger_shape_set/` and `test_results/` (earlier programs), one line per sample.
 
 Text exports and integral tables give the same odds as the Bruker files (difference below 1e-7). The Bruker reader agrees with nmrglue on every point.
 
 ## Limits
-- **A missing right structure often goes unnoticed**, see the table. The stricter rule of `../ten_case_extra_tests/` lowers the rate but does not remove it. A decision means "best of the candidates given", not "proven". Look at the
+- **A missing right structure often goes unnoticed**, see the table. The stricter rule of `../checks/extra_tests/` lowers the rate but does not remove it. A decision means "best of the candidates given", not "proven". Look at the
   integrals, and keep all candidates ChefNMR2 proposes.
 - **Baselines were simulated** as smooth curves of three kinds. Sharper distortions, for example near the solvent, were not tested. Correct the baseline first.
 - Predictions put the whole intensity of a peak into its region. Wide multiplets lose 2 to 7 % of it to the neighbourhood, which is not modelled.

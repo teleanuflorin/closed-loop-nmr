@@ -11,6 +11,31 @@ By default, selective TOCSY decides the connectivity with unknown couplings, the
 
 **What is measured and what is simulated.** The 1D inputs are experimental. All selective follow-up spectra are simulated. Measured 2D spectra were used in two tests, J-053 and AJK-070.
 
+## Where to start
+
+| you want to | go to |
+|---|---|
+| watch the loop decide between real candidates | download the repository and open `viewers/index.html` |
+| see the results and their limits | [Results](#results) below, then `chefnmr2_ten_cases/` and `checks/` |
+| run an example | [Run it](#run-it) below, then `examples/` |
+| use it on your own sample | `real_sample/` |
+| read or change the method | `loop/` |
+
+## Folders
+
+| | |
+|---|---|
+| `loop/` | the method: spectra predicted for each candidate, choice of experiment, Bayesian update |
+| `examples/` | small cases to run and read first: two esters, SpecTeach-190, taxane-004 |
+| `chefnmr2_ten_cases/` | the main result: ten ambiguous ChefNMR2 cases, with inputs, votes, all runs, figures, code and a two-page summary |
+| `checks/` | how far the results can be trusted: wrong models, missing right structure, ring shapes, confidence, identical twins |
+| `real_sample/` | the loop for measured spectra, with rehearsals on zerumbone and on four compounds |
+| `published_spectra/` | tests on published measured spectra: J-053 and AJK-070 |
+| `viewers/` | step-by-step pages for the browser. Their source is in `viewers/source/` |
+| `figures/`, `licenses/` | the figures shown below, and the licence texts of others |
+
+Every folder except the last two has its own README.
+
 ## In pictures
 
 All results in these figures are from simulated follow-up spectra, except where the caption says measured.
@@ -70,19 +95,19 @@ The stored run is an example with the most common outcome of its case, not an av
 | test | data | outcome | where |
 |---|---|---|---|
 | Ten ambiguous ChefNMR2 cases, ¹H assignment known | simulated follow-up | right / wrong: 98 / 0.2 % at signal-to-noise 1000, 94 / 0.4 % at 100, 86 / 0.2 % at 30 | `chefnmr2_ten_cases/` |
-| The same, assignment uncertain and averaged over | simulated, 1000, 100, 30 | 94 / 1.5 %, 87 / 1.1 %, 79 / 0.3 % | same, `ten_case_extra_tests/` |
+| The same, assignment uncertain and averaged over | simulated, 1000, 100, 30 | 94 / 1.5 %, 87 / 1.1 %, 79 / 0.3 % | same, `checks/extra_tests/` |
 | The same, assignment wrong and unnoticed | simulated, 1000, 100, 30 | 63 / 33 %, 59 / 34 %, 56 / 30 % | same |
-| Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.3 and 4.0 %, instead of 0.3 and 0.4 % | `ten_case_extra_tests/` |
+| Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.3 and 4.0 %, instead of 0.3 and 0.4 % | `checks/extra_tests/` |
 | Chosen experiments or random ones with typical scan numbers | simulated, 1000, 100, 30 | right 98, 94, 86 % against 98, 85, 73 %. Median time 0.65, 2.0, 6.9 min against 1.4, 4.8, 9.4 min | same |
-| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 85 of 152 runs (56 %). With a stricter rule 38 of 152 (25 %) | `none_of_these_new_baseline/` |
-| What a stated probability is worth | simulated, all 14,850 runs | structures accepted at 0.99 were right in 99.8 % of runs with a known assignment, 98.8 % with averaged assignments, 63 % when the assignment uncertainty is ignored | `trust/` |
-| Control in which a candidate is duplicated exactly | simulated, 1000 | neither menu passed 0.99 on a twin, but one reached 0.955, so the rule is not safe by construction | `twin_control/` |
-| More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 4.5 and 4.2 %, against 11.0 and 7.5 % | `ring_shape_test/` |
+| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 85 of 152 runs (56 %). With a stricter rule 38 of 152 (25 %) | `checks/right_structure_missing/` |
+| What a stated probability is worth | simulated, all 14,850 runs | structures accepted at 0.99 were right in 99.8 % of runs with a known assignment, 98.8 % with averaged assignments, 63 % when the assignment uncertainty is ignored | `checks/confidence/` |
+| Control in which a candidate is duplicated exactly | simulated, 1000 | neither menu passed 0.99 on a twin, but one reached 0.955, so the rule is not safe by construction | `checks/twin_control/` |
+| More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 4.5 and 4.2 %, against 11.0 and 7.5 % | `checks/ring_shapes/` |
 | Rehearsal on four compounds that could be bought | simulated, 1000 and 100 | right in 6 to 10 of 10 runs per compound and noise level, except isopimpinellin at 100, which decides nothing | `real_sample/four_compound_rehearsal/` |
 | Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20. Provisional: run with the older baseline fit and the older shape set | `real_sample/zerumbone_rehearsal/` |
-| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000 | `results/taxane004_stereo_protocol/`, `summary_figure/` |
-| Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `j053_realdata/` |
-| AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `ajk070_realdata/` |
+| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
+| Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `published_spectra/j053/` |
+| AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `published_spectra/ajk070/` |
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.
 
@@ -91,9 +116,9 @@ The percentages are means over the ten cases and count the connectivity. The res
 - The simulated samples come from the same model as the predictions, so real error rates will be higher. The stress test changes couplings, conformers and distances, but not artefacts, impurities or wrong peak lists.
 - **The right structure must be among the candidates.** With it left out from the start, the present rule (0.99) accepted a wrong structure in 85 of 152 runs (56 %, eight cases that keep at least two candidates). A stricter rule asks for 0.999 after three more NOESY scans and adds a "none of these" candidate. It still accepted a wrong one in 38 of 152 (25 %), and it accepts the right structure less often when that is listed (76 % instead of 88 %). The stricter rule is a test and is not the default in `real_sample/`. The same rehearsal on four other compounds gives the same picture.
 - An earlier and smaller test in `real_sample/README.md` gives 21 of 47. It reused spectra chosen with the right structure listed, so the two counts are not the same test.
-- Stereochemistry is weak when the true ring shape is missing from the predictions. With more shapes per candidate, the default since 2026-12-25, the configuration is wrong in 4.5 % of samples at signal-to-noise 1000 and 4.2 % at 100, against 11.0 and 7.5 % before, and the price is more undecided samples (`ring_shape_test/`).
-- **Taken as a whole chain**, with the ChefNMR2 list as it comes, the estimate is 65 % right and 15 % wrong structures at 0.99, or 56 % and 6 % under the stricter rule (`trust/`). It is an estimate, not a result: the two rates behind it come from different sets of molecules.
-- The ranking of experiments is itself noisy: in two of three decisions the best experiment leads by less than twice its standard error, so the loop finds the few good experiments rather than the single best one (`trust/ranking_noise/`). The probabilities are not affected.
+- Stereochemistry is weak when the true ring shape is missing from the predictions. With more shapes per candidate, the default since 2026-12-25, the configuration is wrong in 4.5 % of samples at signal-to-noise 1000 and 4.2 % at 100, against 11.0 and 7.5 % before, and the price is more undecided samples (`checks/ring_shapes/`).
+- **Taken as a whole chain**, with the ChefNMR2 list as it comes, the estimate is 65 % right and 15 % wrong structures at 0.99, or 56 % and 6 % under the stricter rule (`checks/confidence/`). It is an estimate, not a result: the two rates behind it come from different sets of molecules.
+- The ranking of experiments is itself noisy: in two of three decisions the best experiment leads by less than twice its standard error, so the loop finds the few good experiments rather than the single best one (`checks/confidence/ranking_noise/`). The probabilities are not affected.
 - Automatic ¹H assignment is right for only 64 % of proton groups. A wrong assignment that goes unnoticed gives about a third wrong structures at every signal-to-noise, so the loop averages over plausible assignments.
 
 ## Run it
@@ -103,38 +128,18 @@ python3.11 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt      # Spynach from the fork used for these runs, github.com/teleanuflorin/spynach
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
-python seltocsy.py                                                            # check of the forward model against Spynach
-python design_multi.py case_taxane004_stereo.json --out results/my_run        # taxane-004, TOCSY then NOESY
+cd examples
+python ../loop/seltocsy.py                                                    # check of the forward model against Spynach
+python ../loop/design_multi.py case_taxane004_stereo.json --out results/my_run        # taxane-004, TOCSY then NOESY
+cd ..
 cp -r chefnmr2_ten_cases/cases/SpecTeach-190 my_case && python chefnmr2_ten_cases/code/run_case.py my_case    # one ChefNMR2 case
 ```
 
 `run_case.py` overwrites `runs.json` in the folder it is given, so work on a copy.
 
 - **Your own molecule:** `real_sample/README.md` goes from a peak list and ChefNMR2 candidates to the next experiment, and reads Bruker spectra. It has only been tested on synthetic files.
-- **Rebuild a page:** `python web/protocol/export_case.py chefnmr2_ten_cases/cases/<id>` (or `taxane004`), then `python web/protocol/make_viewers.py`. This takes up to about 15 minutes per case. `node web/protocol/check_viewers.js` repeats the stored runs with the code inside the pages and compares the odds.
-
-## Folders
-
-| | |
-|---|---|
-| `viewers/` | the step-by-step pages |
-| `seltocsy.py`, `selexp.py`, `structure.py` | forward models: TOCSY, NOESY, HSQC, HMBC, and couplings and distances from a structure |
-| `design_loop.py`, `design_multi.py`, `design_tocsy_noesy.py` | choice of experiment, Bayesian update, default protocol |
-| `chefnmr2_ten_cases/` | the ten cases: inputs, votes, all runs, figures, two-page summary, code |
-| `ten_case_extra_tests/` | four more tests on the ten cases: stress, right structure missing, choice of experiments, assignment. Rules, code, every run |
-| `none_of_these_new_baseline/` | the test with the right structure missing, repeated with the corrected baseline fit |
-| `ring_shape_test/` | more 3D shapes per candidate, and what that is worth for stereochemistry |
-| `trust/` | calibration, confidence intervals, whole-chain estimate and the noise of the ranking |
-| `twin_control/` | the control in which a candidate is duplicated exactly |
-| `ester_example/` | the worked example of the paper, with its two choices |
-| `figures/` | the figures shown above |
-| `chefnmr2_runs/` | ChefNMR2 runs behind the first examples |
-| `real_sample/` | the loop for measured spectra, with rehearsals on zerumbone and on four compounds |
-| `j053_realdata/`, `ajk070_realdata/` | tests on published measured spectra |
-| `results/`, `summary_figure/` | outputs of the first examples and taxane-004 |
-| `web/` | source of the pages |
-
-More detail: `README_tocsy_only.md` (first version), `README_selective_library.md` (all experiments and tests on taxane-004). Large prediction libraries (`library.npz`, `fine.npz`) are not stored, the scripts rebuild them.
+- **Rebuild a page:** `python viewers/source/protocol/export_case.py chefnmr2_ten_cases/cases/<id>` (or `taxane004`), then `python viewers/source/protocol/make_viewers.py`. This takes up to about 15 minutes per case. `node viewers/source/protocol/check_viewers.js` repeats the stored runs with the code inside the pages and compares the odds.
+- **Large files:** the prediction libraries (`library.npz`, `fine.npz`) are not stored. The scripts rebuild them.
 
 ## Licence
 

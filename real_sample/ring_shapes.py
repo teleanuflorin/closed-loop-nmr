@@ -2,7 +2,7 @@
 
 minima      every distinct minimum up to 60 kJ/mol from 240 starts, half of them without the usual torsion preferences
 distorted   shapes between minima: two random atom pairs of a minimum pulled or pushed by up to 25 %, energy below 60 kJ/mol
-Tested in ../ring_shape_test (same method, see its README.md).
+Tested in ../checks/ring_shapes (same method, see its README.md).
 """
 import multiprocessing as mp
 import numpy as np

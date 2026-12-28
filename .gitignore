@@ -4,10 +4,7 @@ __pycache__/
 work/
 # rebuilt by the scripts, see README.md
 viewers/data/
-results/**/library.npz
-results/**/fine.npz
-results/library.npz
-results/fine.npz
-results/web_data.json
-results/**/web_data.json
+examples/results/**/library.npz
+examples/results/**/fine.npz
+examples/results/**/web_data.json
 chefnmr2_ten_cases/cases/*/library.npz
