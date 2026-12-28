@@ -80,7 +80,7 @@ def run(a):
         for j in range(200):                                                         # a sample whose C-H protons fill every peak that can be selected
             Q.append(En.draw("sample", case, cons, alts, ci, 30000 + i + 1000 * j, 1))
             if miss(Q[-1]) == 0: break
-        d = min(Q, key=miss); TT.record(case, d, lib["tocsy"], None, 8, snr, rng, f"{s}/h1", sim, True); R.main(["init", s, f"{base}/case.json", "--h1", f"{s}/h1", "--mhz", "599.86"])
+        d = min(Q, key=miss); TT.record(case, d, lib["tocsy"], None, 8, snr, rng, f"{s}/h1", sim, True); R.main(["init", s, f"{base}/case.json", "--h1", f"{s}/h1", "--mhz", "599.86", "--no-add-scans"])
         def record(kind, x, ns):
             f = f"{s}/exp{len(steps) + 1}"; TT.record(case, d, lib[kind], x, ns, snr, rng, f, sim); steps.append([kind, float(x.ppm), round(x.delay_s * 1000), ns])
             try: R.main(["add", s, f, "--kind", kind, "--ppm", str(x.ppm), "--mix", f"{x.delay_s * 1000:g}", "--workers", "1"]); return None

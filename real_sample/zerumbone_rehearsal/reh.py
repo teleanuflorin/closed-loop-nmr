@@ -19,7 +19,7 @@ def run(a):
     d=Q[-1]; sim=seltocsy.Simulator({**case6,"experiments":{"selective_bw_Hz":30.0}}); log=io.StringIO(); steps=[]; bad=False; kind="?"
     with contextlib.redirect_stdout(log):
         TT.record(case6,d,S6["lib"]["tocsy"],None,8,snr,rng,f"{s}/h1",sim,True)
-        R.main(["init",s,f"run/{'case6' if base=='b6' else 'case5'}.json","--h1",f"{s}/h1","--mhz","599.86"])
+        R.main(["init",s,f"run/{'case6' if base=='b6' else 'case5'}.json","--h1",f"{s}/h1","--mhz", "599.86", "--no-add-scans"])
         for st in range(12):
             S=R.load(s); res=R.update(S,1); bad=any(x["fit"]<=R.BAD for x in S["spectra"])
             if bad: break

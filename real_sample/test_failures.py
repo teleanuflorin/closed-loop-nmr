@@ -28,11 +28,15 @@ def verdict(T): return "none" if not T else "stopped" if T[-1] == "stop" or T[-1
 
 
 def read(S, x, src, offset):
-    """As real_sample.add."""
+    """As real_sample.add. src: one file per recording of the experiment."""
+    P = [read1(S, p, f, offset) for p, f in zip(R.recordings(x), src)]; return None if None in P else R.merged(P)
+
+
+def read1(S, x, src, offset):
     I, s, info = spectra.load(src, S["regions"], S["skip"], offset); r = x["region"]
     u = np.array([not np.isnan(v) and i not in S["mask"] for i, v in enumerate(I)]) if x["kind"] == "tocsy" else np.arange(len(I)) == r; one = I[u].sum()
     if abs(one) < 5 * np.sqrt((s[u] ** 2).sum()) or info.get("outside", 0) > R.OUTSIDE: return None
-    j = lambda v: [None if np.isnan(q) else float(q) for q in v]; return {**x, "y": j(I * np.sign(one)), "sigma": j(s)}
+    j = lambda v: [None if np.isnan(q) else float(q) for q in v]; return {**x, "y": j(I * np.sign(one)), "sigma": j(s), "thermal": j(info.get("thermal", s))}
 
 
 def job(a):
@@ -41,13 +45,15 @@ def job(a):
         S = R.load(s); P0 = R.update(S, 1)[0]; k = S["cls"][ci]; X = [dict(x) for x in S["spectra"]]
         S["prior"] = np.where(S["cls"] == k, 0, S["prior"]); S["prior"] = S["prior"] / S["prior"].sum()
         with np.errstate(divide="ignore"): r["missing"] = replay(S, lambda x: x)
-        S = R.load(s); S["spectra"] = [dict(x) for x in X]; r["shifted"] = replay(S, lambda x: read(S, x, x["source"], .06))
+        S = R.load(s); S["spectra"] = [dict(x) for x in X]; r["shifted"] = replay(S, lambda x: read(S, x, [p["source"] for p in R.recordings(x)], .06))
         S = R.load(s); T = []
         for n, x in enumerate(X):
-            ppm, y, info = spectra.read_bruker(x["source"]); f = f"{s}/replay{n}.txt"
-            if n % 2: I, sg, _ = spectra.load(x["source"], S["regions"]); np.savetxt(f, np.c_[[np.mean(q) for q in S["regions"]], I / 1e3, sg / 1e3], fmt="%.8g", delimiter=",")
-            else: np.savetxt(f, np.c_[ppm, y * 7.0], fmt="%.8g")
-            T.append(read(S, x, f, 0.0))
+            F = []
+            for k, p in enumerate(R.recordings(x)):
+                ppm, y, info = spectra.read_bruker(p["source"]); f = f"{s}/replay{n}_{k}.txt"; F.append(f)
+                if n % 2: I, sg, _ = spectra.load(p["source"], S["regions"]); np.savetxt(f, np.c_[[np.mean(q) for q in S["regions"]], I / 1e3, sg / 1e3], fmt="%.8g", delimiter=",")
+                else: np.savetxt(f, np.c_[ppm, y * 7.0], fmt="%.8g")
+            T.append(read(S, x, F, 0.0))
         S["spectra"] = T; r["text"] = float(np.abs(R.update(S, 1)[0] - P0).max())
     return r
 

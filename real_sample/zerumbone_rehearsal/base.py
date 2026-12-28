@@ -10,7 +10,7 @@ c=json.load(open(ROOT+'/chefnmr2_ten_cases/cases/NMRShiftDB2-257/case.json'))
 s={"id":"zerumbone rehearsal (published CDCl3 peak list)","h":c["input"]["h"],"c":c["input"]["c"],"candidates":cd}
 json.dump(s,open('run/sample_rehearsal.json','w'),indent=1)
 out=M.make(s); json.dump(out,open('run/case6.json','w'),default=lambda o:o.item() if hasattr(o,'item') else str(o))
-R.main(["init","run/b6","run/case6.json","--snr","1000","--mhz","599.86"])
+R.main(["init","run/b6","run/case6.json","--snr","1000","--mhz", "599.86", "--no-add-scans"])
 R.main(["next","run/b6","--workers","4"])
 S=R.load('run/b6'); 
 import os
@@ -22,6 +22,6 @@ o["constitutions"].pop(ti); o["alternatives"]=[o["alternatives"][i] for i in kee
 H=[o["case"]["candidates"][i] for i in keep]
 for h in H: h["constitution"]-=h["constitution"]>ti
 o["case"]["candidates"]=H; json.dump(o,open('run/case5.json','w'))
-R.main(["init","run/b5","run/case5.json","--snr","1000","--mhz","599.86"])
+R.main(["init","run/b5","run/case5.json","--snr","1000","--mhz", "599.86", "--no-add-scans"])
 a=np.load('run/b6/library_tocsy.npy'); np.save('run/b5/library_tocsy.npy',np.delete(a,ti,0))
 a=np.load('run/b6/library_noesy.npy'); np.save('run/b5/library_noesy.npy',a[keep])

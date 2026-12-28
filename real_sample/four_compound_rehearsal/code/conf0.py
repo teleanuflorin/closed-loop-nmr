@@ -13,7 +13,7 @@ for n in ("blind.json", "sample.json"):
     print(n, "uncertainty now", c["uncertainty"], flush=True)
     json.dump(o, open(f"run/{tag}/{n}", "w"))
 shutil.rmtree(f"run/{tag}/with", ignore_errors=True)
-R.main(["init", f"run/{tag}/with", f"run/{tag}/blind.json", "--snr", "1000", "--mhz", "599.86"])
+R.main(["init", f"run/{tag}/with", f"run/{tag}/blind.json", "--snr", "1000", "--mhz", "599.86", "--no-add-scans"])
 S = R.load(f"run/{tag}/with")
 for k in ("tocsy", "noesy"):
     if S["lib"][k].exps: R.library(S, k, 4)

@@ -74,8 +74,38 @@ def eig(logW, mu, sn, ma, mr, idx, z):
     return entropy_bits(p) - entropy_bits(marginal_over_candidates(logW.reshape(1, -1) + ll, M, K)).mean()
 
 
-def table(lib, mu, logW, snr, allowed, rng):
-    """Best number of scans for every allowed experiment: rows (bits/min, bits, seconds, e, ns)."""
+def next_average(mu, ma, mr, v1, y, n):
+    """Prediction for the next average of an experiment that already has n scans with mean y, for every particle: (mean, variance), without the
+    thermal noise of the new scans. v1: thermal variance of one scan. The model error is the same in every scan of an experiment, so the scans
+    taken so far tell part of it, and more scans average the thermal noise but never the model error. n = 0: not measured yet."""
+    m2 = ma ** 2 + (mr * mu) ** 2
+    if not n:
+        return mu, m2
+    v = v1 / n
+    return mu + m2 / (m2 + v) * (y - mu), m2 * v / (m2 + v)
+
+
+def loglik_var(y, mu, v):
+    """selexp.loglik with a variance (N, R) of its own for every particle."""
+    iv = 1 / v
+    return -0.5 * ((y ** 2) @ iv.T - 2 * y @ (mu * iv).T + (mu ** 2 * iv).sum(1) + np.log(v).sum(1))
+
+
+def eig_more(logW, mu, sn, ma, mr, v1, y, n, idx, z):
+    """eig for more scans of an experiment that already has n scans with mean y."""
+    M, K, R = mu.shape
+    f, v = next_average(mu.reshape(M * K, R), ma, mr, v1, y, n)
+    v = v + sn ** 2
+    ll = loglik_var(f[idx] + np.sqrt(v[idx]) * z, f, v)
+    ll[np.arange(len(idx)), idx] = -np.inf
+    p = np.exp(logW - logW.max())
+    p = (p / p.sum()).sum(1)
+    return entropy_bits(p) - entropy_bits(marginal_over_candidates(logW.reshape(1, -1) + ll, M, K)).mean()
+
+
+def table(lib, mu, logW, snr, allowed, rng, seen=None):
+    """Best number of scans for every allowed experiment: rows (bits/min, bits, seconds, e, ns).
+    seen: {e: (mean of the scans so far, their number, thermal variance of one scan)}; those rows are for scans added to them."""
     M, K, E, R = mu.shape
     S = lib.case["design"]["eig_outer_samples"]
     p = np.exp(logW - logW.max())
@@ -88,7 +118,11 @@ def table(lib, mu, logW, snr, allowed, rng):
             t = lib.time_s(e, ns)
             if best and (entropy_bits(np.exp(logW).sum(1) / np.exp(logW).sum()) / t * 60 < best[0]):
                 break                                  # even perfect information would not pay for more scans
-            g = eig(logW, mu[:, :, e], s1[e] / np.sqrt(ns), lib.model_abs[e], lib.model_rel[e], idx, z)
+            if seen and e in seen:
+                y, n, v1 = seen[e]
+                g = eig_more(logW, mu[:, :, e], s1[e] / np.sqrt(ns), lib.model_abs[e], lib.model_rel[e], v1, y, n, idx, z)
+            else:
+                g = eig(logW, mu[:, :, e], s1[e] / np.sqrt(ns), lib.model_abs[e], lib.model_rel[e], idx, z)
             row = (60 * g / t, g, t, e, ns)
             best = row if best is None or row[0] > best[0] else best
         rows.append(best)
@@ -169,10 +203,12 @@ def main():
     ap.add_argument("--protocol", choices=["auto", "tocsy-noesy", "mixed"], default="auto",
                     help="auto: TOCSY then NOESY (design_tocsy_noesy.py) if some candidates differ only in stereochemistry, "
                          "else the mixed menu. --kinds, --replicates and --stress always mean the mixed menu")
+    ap.add_argument("--once", action="store_true", help="TOCSY then NOESY: every experiment at most once, as in the stored results. The mixed menu always works that way")
     a = ap.parse_args()
     case = seltocsy.load_case(a.case)
     if a.protocol != "mixed" and not (a.kinds or a.replicates or a.stress):
         import design_tocsy_noesy as tn
+        tn.ADD_SCANS = not a.once
         if a.protocol == "tocsy-noesy" or tn.has_stereoisomers(case):
             stem = os.path.splitext(os.path.basename(a.case))[0].removeprefix("case_")
             return tn.run_case(case, a.snr or case["noise"]["snr_1H_singlet_per_scan"], a.out or f"results/{stem}_protocol", a.workers)

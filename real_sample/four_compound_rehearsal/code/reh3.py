@@ -24,7 +24,7 @@ def one(a):
         except SystemExit as e: return str(e)[:80]
     with contextlib.redirect_stdout(log):
         TT.record(case, d, LB["tocsy"] if LB["tocsy"].exps else LB["noesy"], None, 8, snr, rng, f"{s}/h1", sim, True)
-        R.main(["init", s, f"run/{i}{TAG}/{'blind' if base == 'with' else 'blind_without'}.json", "--h1", f"{s}/h1", "--mhz", "599.86"])
+        R.main(["init", s, f"run/{i}{TAG}/{'blind' if base == 'with' else 'blind_without'}.json", "--h1", f"{s}/h1", "--mhz", "599.86", "--no-add-scans"])
         for _ in range(12):
             S = R.load(s); res = R.update(S, 1); bad = any(x["fit"] <= R.BAD for x in S["spectra"])
             if bad: break

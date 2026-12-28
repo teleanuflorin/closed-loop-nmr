@@ -9,6 +9,7 @@
 | `design_multi.py` | the loop over the whole menu. It calls the default protocol when candidates differ in stereochemistry |
 | `design_loop.py`, `build_library.py`, `build_fine.py` | the first version, TOCSY only, on full spectra |
 | `test_selexp.py` | every model against direct Spynach simulation |
+| `test_add_scans.py` | scans added in steps give the same odds as one long measurement |
 
 Run the commands below from `../examples/`, where the case files and `results/` are.
 
@@ -114,6 +115,15 @@ A new case should name a file of other ring shapes in `alternative_conformers`, 
   epimers, so TOCSY cannot move the alpha/beta odds. What remains is which protons are connected at all.
 - **NOESY stage.** Its integrals do not depend on J. It uses predicted distances, with a quarter of the draws in a random other
   ring shape (`../examples/alternative_conformers_taxane004.json`, up to 70 kJ/mol).
+
+**Adding scans.** The loop may go back to an experiment it has already measured and add scans to it. The model error is the same in every scan
+of an experiment, so only the thermal noise averages, and 2 + 8 + 32 scans give exactly the same odds as 42 at once (`test_add_scans.py`).
+This is the default of TOCSY then NOESY. `--once` restores the earlier rule, every experiment at most once, and repeats earlier runs exactly.
+**All results stored in this repository were made with the earlier rule**, the table below included. The mixed menu always uses it.
+
+In the ten ChefNMR2 cases (assignment known, 1H relaxation during the TOCSY included, simulated), adding scans raised the share of samples with the
+right constitution from 93.2 to 96.5 % at SNR 100 and from 85.8 to 92.2 % at 30, and with the right configuration from 79.8 to 85.8 % and from 63.4 to
+77.8 %. At SNR 1000 nothing changed. These samples have no error beyond the model's own, so a real gain can be smaller. The code of that run is not in this repository.
 
 200 simulated samples per row (50 per candidate), stop at 0.99, at most 1 h. The predictions are the same in all rows, only the sample changes.
 Cells: right / **wrong** / undecided.

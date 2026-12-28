@@ -42,13 +42,13 @@ if __name__ == "__main__":
     case, con, alt = G.build(i, {"h": rec["h"], "c": rec["c"]}, [(T, 1)], REAL[i], max_iso=1); case["experiment_menu"] = b["case"]["experiment_menu"]
     assert case["candidates"][0]["smiles"] in mir, case["candidates"][0]["smiles"]
     dump({"case": case, "constitutions": con, "alternatives": alt}, f"run/{i}/sample.json")
-    R.main(["init", f"run/{i}/with", f"run/{i}/blind.json", "--snr", "1000", "--mhz", "599.86"]); S = R.load(f"run/{i}/with"); print("menu", {k: [S["case"]["measured_peaks"][t]["ppm"] for t in v["targets"]] for k, v in S["case"]["experiment_menu"].items()}, flush=True)
+    R.main(["init", f"run/{i}/with", f"run/{i}/blind.json", "--snr", "1000", "--mhz", "599.86", "--no-add-scans"]); S = R.load(f"run/{i}/with"); print("menu", {k: [S["case"]["measured_peaks"][t]["ppm"] for t in v["targets"]] for k, v in S["case"]["experiment_menu"].items()}, flush=True)
     for k in ("tocsy", "noesy"):
         if S["lib"][k].exps: R.library(S, k, 4)
     if listed and len(b["constitutions"]) > 2:
         o = json.load(open(f"run/{i}/blind.json")); t = [j for j, x in enumerate(o["constitutions"]) if x["smiles"] == T][0]; keep = [j for j, h in enumerate(o["case"]["candidates"]) if h["constitution"] != t]
         o["constitutions"].pop(t); o["alternatives"] = [o["alternatives"][j] for j in keep]; H = [o["case"]["candidates"][j] for j in keep]
         for h in H: h["constitution"] -= h["constitution"] > t
-        o["case"]["candidates"] = H; dump(o, f"run/{i}/blind_without.json"); R.main(["init", f"run/{i}/without", f"run/{i}/blind_without.json", "--snr", "1000", "--mhz", "599.86"])
+        o["case"]["candidates"] = H; dump(o, f"run/{i}/blind_without.json"); R.main(["init", f"run/{i}/without", f"run/{i}/blind_without.json", "--snr", "1000", "--mhz", "599.86", "--no-add-scans"])
         for k, f in (("tocsy", lambda a: np.delete(a, t, 0)), ("noesy", lambda a: a[keep])):
             if os.path.exists(f"run/{i}/with/library_{k}.npy"): np.save(f"run/{i}/without/library_{k}.npy", f(np.load(f"run/{i}/with/library_{k}.npy")))
