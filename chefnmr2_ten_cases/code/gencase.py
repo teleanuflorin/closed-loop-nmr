@@ -13,7 +13,7 @@ from rdkit.Chem import AllChem
 from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers, StereoEnumerationOptions
 from rdkit.Chem import rdMolTransforms as T
 from scipy.optimize import milp, LinearConstraint, Bounds
-sys.path[:0] = [os.environ.get("SBD", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")), os.path.dirname(os.path.abspath(__file__))]
+sys.path[:0] = [os.path.join(os.environ.get("SBD", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")), "loop"), os.path.dirname(os.path.abspath(__file__))]
 import structure
 from shiftdb import envs
 from shiftml import features

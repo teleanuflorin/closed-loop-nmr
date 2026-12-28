@@ -37,7 +37,7 @@ unless told otherwise: every prediction averages over the plausible assignments 
 ## Model
 - TOCSY: isotropic mixing with the exact Spynach Hamiltonian in the 9 nearest spins (10 for the simulated samples). Vicinal couplings unknown (wide prior).
 - NOESY: full relaxation matrix, unknown correlation time, 25 % weight on other conformers.
-- Data: integrals of multiplet regions, with noise. SNR is that of a one-proton singlet in one scan (`noise_1scan` in `../selexp.py`), as for taxane-004.
+- Data: integrals of multiplet regions, with noise. SNR is that of a one-proton singlet in one scan (`noise_1scan` in `../loop/selexp.py`), as for taxane-004.
 - At most 4 TOCSY, then NOESY. Stops at 0.99 for one stereoisomer; no new experiment is started after 1 h.
 - Up to 4 stereoisomers per structure, votes split equally. The reported one is always included.
 - Three ways to treat the 1H assignment: `known` (correct, the main result), `unaware` (the sample has another plausible assignment and the

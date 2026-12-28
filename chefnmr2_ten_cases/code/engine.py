@@ -8,7 +8,7 @@ import os, sys, json
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1"); os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("SPYNACH_NUMBA", "0")
 import numpy as np
 from scipy.linalg import expm
-sys.path[:0] = [os.environ.get("SBD", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")), os.path.dirname(os.path.abspath(__file__))]
+sys.path[:0] = [os.path.join(os.environ.get("SBD", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")), "loop"), os.path.dirname(os.path.abspath(__file__))]
 import selexp, seltocsy, design_tocsy_noesy as D
 from gencase import KIND, candidate
 NMAX, NMAX_SAMPLE = 9, 10             # spins per cluster: predictions, simulated samples
