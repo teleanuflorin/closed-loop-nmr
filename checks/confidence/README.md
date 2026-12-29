@@ -1,5 +1,8 @@
 # How far the numbers can be trusted
 
+> **Old proton names.** These runs were made before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and were not repeated. The ten-case runs in `chefnmr2_ten_cases/` were, so numbers taken from there no longer match the ones stored here to the last point.
+
+
 The checks added for the paper's section on confidence. All of them reuse the stored runs of `../../chefnmr2_ten_cases/`
 and `../right_structure_missing/`; no new spectra were simulated. Everything here is simulated data.
 

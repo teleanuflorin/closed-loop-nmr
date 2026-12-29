@@ -5,12 +5,12 @@
  ],
  "stress": false,
  "replicates": 40,
- "decided": 38,
- "decided_correct": 38,
+ "decided": 39,
+ "decided_correct": 39,
  "top_correct": 40,
- "mean_posterior_of_top": 0.9982980589802206,
+ "mean_posterior_of_top": 0.9983263561486992,
  "median_time_min": 0.4166666666666667,
- "max_time_min": 3.4533333333333336,
+ "max_time_min": 5.713333333333334,
  "confirmation": {
   "agrees": {
    "right": 0,

@@ -3,6 +3,10 @@
 **What is measured and what is simulated.** The inputs to ChefNMR2 (1H peaks, 13C shifts, formula) are the experimental test sets of the
 ChefNMR2 repository. Every follow-up TOCSY and NOESY here is simulated with Spynach. No follow-up spectrum was recorded.
 
+> **Corrected proton names, 2026-12-29.** `cases/<id>/case.json`, `runs.json` and `log.txt` are the runs repeated after the CH2
+> naming fault of [`LABEL_FIX.md`](../LABEL_FIX.md) was corrected; the runs before it are in the Git history at commit `e060a75`.
+> The figures in `figures/` and `summary_ten_cases.pdf` still show the old runs.
+
 ## Default for real samples: average over the 1H assignment
 The loop treats the 1H assignment as uncertain by default. `code/run_case.py` therefore runs only the `aware` mode
 unless told otherwise: every prediction averages over the plausible assignments of each candidate (`alt` in `case.json`, 40 per candidate).

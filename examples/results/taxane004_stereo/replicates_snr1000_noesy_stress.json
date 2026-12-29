@@ -6,11 +6,11 @@
  "stress": true,
  "replicates": 40,
  "decided": 28,
- "decided_correct": 27,
+ "decided_correct": 26,
  "top_correct": 37,
- "mean_posterior_of_top": 0.9722627240681838,
- "median_time_min": 0.8333333333333334,
- "max_time_min": 7.620000000000001,
+ "mean_posterior_of_top": 0.964432459919578,
+ "median_time_min": 0.8233333333333333,
+ "max_time_min": 8.016666666666667,
  "confirmation": {
   "agrees": {
    "right": 0,

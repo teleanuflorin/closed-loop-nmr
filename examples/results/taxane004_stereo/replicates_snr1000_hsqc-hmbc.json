@@ -9,9 +9,9 @@
  "decided": 40,
  "decided_correct": 40,
  "top_correct": 40,
- "mean_posterior_of_top": 0.9990724311324566,
- "median_time_min": 0.6734583333333333,
- "max_time_min": 1.3548536666666666,
+ "mean_posterior_of_top": 0.9994565790361222,
+ "median_time_min": 0.6734833333333334,
+ "max_time_min": 1.3428536666666668,
  "confirmation": {
   "agrees": {
    "right": 0,

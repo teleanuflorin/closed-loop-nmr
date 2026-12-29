@@ -1,16 +1,11 @@
-library 0: (4, 1000, 16, 10) (7, 1600, 27, 10) 4 s
-library 1: (4, 4000, 16, 10) (7, 1600, 27, 10) 13 s
-samples, known 13 s
-samples, unaware 245 s
-samples, aware 328 s
-cases/NMRShiftDB2-247 418 s
-   known|1000 {'n': 200, 'right': 179, 'wrong': 2, 'undecided': 19, 'full_right': 177, 'full_wrong': 2, 'median_min': 0.94, 'median_experiments': 3.5} 
-      reported {'n': 50, 'right': 39, 'wrong': 0, 'undecided': 11, 'full_right': 38, 'full_wrong': 0, 'median_min': 1.58, 'median_experiments': 6.0}
-   known|100 {'n': 200, 'right': 133, 'wrong': 2, 'undecided': 65, 'full_right': 124, 'full_wrong': 1, 'median_min': 4.43, 'median_experiments': 7.0} 
-      reported {'n': 50, 'right': 20, 'wrong': 1, 'undecided': 29, 'full_right': 19, 'full_wrong': 0, 'median_min': 13.53, 'median_experiments': 12.0}
-   known|30 {'n': 200, 'right': 107, 'wrong': 0, 'undecided': 93, 'full_right': 96, 'full_wrong': 0, 'median_min': 19.09, 'median_experiments': 12.0} 
-      reported {'n': 50, 'right': 6, 'wrong': 0, 'undecided': 44, 'full_right': 6, 'full_wrong': 0, 'median_min': 54.82, 'median_experiments': 18.0}
-   unaware|100 {'n': 200, 'right': 126, 'wrong': 23, 'undecided': 51, 'full_right': 111, 'full_wrong': 32, 'median_min': 4.35, 'median_experiments': 7.0} 
-      reported {'n': 50, 'right': 26, 'wrong': 0, 'undecided': 24, 'full_right': 26, 'full_wrong': 0, 'median_min': 12.0, 'median_experiments': 10.5}
-   aware|100 {'n': 200, 'right': 133, 'wrong': 1, 'undecided': 66, 'full_right': 122, 'full_wrong': 2, 'median_min': 4.86, 'median_experiments': 8.0} 
-      reported {'n': 50, 'right': 21, 'wrong': 0, 'undecided': 29, 'full_right': 21, 'full_wrong': 0, 'median_min': 13.07, 'median_experiments': 11.0}
+Rerun with the corrected CH2 names, 2026-12-29 (see ../LABEL_FIX.md). Lines from the rerun log; library sizes and timings are of that run.
+cases/NMRShiftDB2-247 library 18 s
+NMRShiftDB2-247 known 1000.0 65 s {'n': 200, 'right': 174, 'wrong': 4, 'undecided': 22, 'full_right': 173, 'full_wrong': 4, 'median_min': 0.96, 'median_experiments': 4.0}
+NMRShiftDB2-247 known 100.0 174 s {'n': 200, 'right': 131, 'wrong': 1, 'undecided': 68, 'full_right': 125, 'full_wrong': 1, 'median_min': 4.43, 'median_experiments': 7.0}
+NMRShiftDB2-247 known 30.0 317 s {'n': 200, 'right': 105, 'wrong': 0, 'undecided': 95, 'full_right': 92, 'full_wrong': 0, 'median_min': 19.45, 'median_experiments': 12.5}
+NMRShiftDB2-247 aware 100.0 447 s {'n': 200, 'right': 134, 'wrong': 0, 'undecided': 66, 'full_right': 119, 'full_wrong': 0, 'median_min': 4.58, 'median_experiments': 8.0}
+NMRShiftDB2-247 aware 1000.0 461 s {'n': 200, 'right': 179, 'wrong': 0, 'undecided': 21, 'full_right': 172, 'full_wrong': 0, 'median_min': 1.17, 'median_experiments': 4.0}
+NMRShiftDB2-247 aware 30.0 523 s {'n': 200, 'right': 110, 'wrong': 0, 'undecided': 90, 'full_right': 95, 'full_wrong': 0, 'median_min': 17.7, 'median_experiments': 12.0}
+NMRShiftDB2-247 unaware 100.0 108 s {'n': 200, 'right': 123, 'wrong': 18, 'undecided': 59, 'full_right': 107, 'full_wrong': 29, 'median_min': 4.38, 'median_experiments': 7.0}
+NMRShiftDB2-247 unaware 1000.0 122 s {'n': 200, 'right': 163, 'wrong': 20, 'undecided': 17, 'full_right': 148, 'full_wrong': 32, 'median_min': 0.96, 'median_experiments': 4.0}
+NMRShiftDB2-247 unaware 30.0 181 s {'n': 200, 'right': 91, 'wrong': 20, 'undecided': 89, 'full_right': 70, 'full_wrong': 28, 'median_min': 17.59, 'median_experiments': 11.5}

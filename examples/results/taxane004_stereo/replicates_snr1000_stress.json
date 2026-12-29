@@ -4,24 +4,24 @@
  "stress": true,
  "replicates": 40,
  "decided": 40,
- "decided_correct": 36,
- "top_correct": 36,
- "mean_posterior_of_top": 0.998791620660595,
- "median_time_min": 0.44355555555555554,
- "max_time_min": 0.9004444444444445,
+ "decided_correct": 37,
+ "top_correct": 37,
+ "mean_posterior_of_top": 0.9982320621498879,
+ "median_time_min": 0.4488888888888889,
+ "max_time_min": 0.6773333333333333,
  "confirmation": {
   "agrees": {
    "right": 35,
-   "wrong": 0
+   "wrong": 1
   },
   "disagrees": {
-   "right": 1,
-   "wrong": 4
+   "right": 2,
+   "wrong": 2
   },
   "undecided": {
    "right": 0,
    "wrong": 0
   },
-  "median_extra_min": 0.3347666666666667
+  "median_extra_min": 0.5430750000000001
  }
 }

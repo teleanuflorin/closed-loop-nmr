@@ -1,16 +1,11 @@
-library 0: (4, 1000, 48, 13) (12, 1600, 39, 13) 56 s
-library 1: (4, 4000, 48, 13) (12, 1600, 39, 13) 240 s
-samples, known 240 s
-samples, unaware 541 s
-samples, aware 651 s
-cases/NMRexp-056 761 s
-   known|1000 {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 175, 'full_wrong': 0, 'median_min': 0.86, 'median_experiments': 3.0} 
-      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 45, 'full_wrong': 0, 'median_min': 0.88, 'median_experiments': 3.0}
-   known|100 {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 151, 'full_wrong': 0, 'median_min': 4.61, 'median_experiments': 6.0} 
-      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 40, 'full_wrong': 0, 'median_min': 5.49, 'median_experiments': 7.0}
-   known|30 {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 108, 'full_wrong': 0, 'median_min': 31.11, 'median_experiments': 12.0} 
-      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 24, 'full_wrong': 0, 'median_min': 57.41, 'median_experiments': 12.0}
-   unaware|100 {'n': 200, 'right': 134, 'wrong': 65, 'undecided': 1, 'full_right': 81, 'full_wrong': 45, 'median_min': 6.27, 'median_experiments': 7.0} 
-      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 36, 'full_wrong': 3, 'median_min': 7.8, 'median_experiments': 7.0}
-   aware|100 {'n': 200, 'right': 199, 'wrong': 0, 'undecided': 1, 'full_right': 125, 'full_wrong': 0, 'median_min': 4.24, 'median_experiments': 7.0} 
-      reported {'n': 50, 'right': 50, 'wrong': 0, 'undecided': 0, 'full_right': 31, 'full_wrong': 0, 'median_min': 6.3, 'median_experiments': 8.0}
+Rerun with the corrected CH2 names, 2026-12-29 (see ../LABEL_FIX.md). Lines from the rerun log; library sizes and timings are of that run.
+cases/NMRexp-056 library 323 s
+NMRexp-056 known 1000.0 368 s {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 167, 'full_wrong': 1, 'median_min': 0.9, 'median_experiments': 3.0}
+NMRexp-056 known 100.0 489 s {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 152, 'full_wrong': 2, 'median_min': 4.19, 'median_experiments': 6.0}
+NMRexp-056 known 30.0 747 s {'n': 200, 'right': 200, 'wrong': 0, 'undecided': 0, 'full_right': 102, 'full_wrong': 0, 'median_min': 27.99, 'median_experiments': 12.0}
+NMRexp-056 aware 100.0 885 s {'n': 200, 'right': 198, 'wrong': 0, 'undecided': 2, 'full_right': 114, 'full_wrong': 3, 'median_min': 3.93, 'median_experiments': 7.0}
+NMRexp-056 aware 1000.0 900 s {'n': 200, 'right': 197, 'wrong': 0, 'undecided': 3, 'full_right': 167, 'full_wrong': 0, 'median_min': 1.05, 'median_experiments': 3.0}
+NMRexp-056 aware 30.0 1024 s {'n': 200, 'right': 199, 'wrong': 0, 'undecided': 1, 'full_right': 82, 'full_wrong': 0, 'median_min': 22.18, 'median_experiments': 14.0}
+NMRexp-056 unaware 100.0 148 s {'n': 200, 'right': 134, 'wrong': 64, 'undecided': 2, 'full_right': 84, 'full_wrong': 42, 'median_min': 6.95, 'median_experiments': 7.5}
+NMRexp-056 unaware 1000.0 168 s {'n': 200, 'right': 126, 'wrong': 73, 'undecided': 1, 'full_right': 96, 'full_wrong': 66, 'median_min': 1.05, 'median_experiments': 3.0}
+NMRexp-056 unaware 30.0 300 s {'n': 200, 'right': 129, 'wrong': 64, 'undecided': 7, 'full_right': 56, 'full_wrong': 32, 'median_min': 34.21, 'median_experiments': 13.0}
