@@ -2,7 +2,7 @@
 
 ChefNMR2 ranked OAc-at-C7 and OAc-at-C5 (reported) 0.75 : 0.25 without stereochemistry, so each vote
 fraction is split equally over the two epimers (ASSUMPTION). 13C shifts: ChefNMR2's data/taxanes.jsonl.
-ASSUMED: the assignment of both peak lists, taken as correct.
+ASSUMED: the assignment of both peak lists, taken as correct (Florin, 2026-12-22).
 structure.build_candidate(swaps=, swaps_C=) can put uncertainty back on them.
 """
 import json
@@ -52,13 +52,13 @@ def face(smi, labels, pos):
 
 
 T1 = [0, 0.03, 0.06, 0.12, 0.25, 0.5, 1.0]      # ms; 13C spans about 24 kHz here
-cands = []
+cands, ORDER = [], {}      # minus C15: Me16 / Me17 named as in the best conformer of the reported structure
 for pos, prior in ((7, 0.75), (5, 0.25)):
     for chi in ("@", "@@"):
         smi = SMI[pos] % chi
         name = f"{pos}{face(smi, LAB[pos], pos)}-OAc" + (" (reported)" if (pos, chi) == (5, "@@") else "")
         cands.append(structure.build_candidate(
-            name, smi, prior / 2, LAB[pos], h_peaks(pos), c_peaks(pos)))      # assignments taken as correct: no swaps
+            name, smi, prior / 2, LAB[pos], h_peaks(pos), c_peaks(pos), minus=("C15",), made_order=ORDER.setdefault(name, {})))      # assignments taken as correct: no swaps
         c = cands[-1]
         print(name, "conformers:", [x["E_kJ"] for x in c["conformers"]])
 

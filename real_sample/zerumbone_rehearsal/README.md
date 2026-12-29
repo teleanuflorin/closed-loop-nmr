@@ -1,5 +1,8 @@
 # Zerumbone rehearsal, all spectra simulated
 
+> **Old proton names.** These runs were made before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and were not repeated. The ten-case runs in `chefnmr2_ten_cases/` were, so numbers taken from there no longer match the ones stored here to the last point.
+
+
 **Provisional (2026-12-25).** These runs used the older baseline fit and the older set of 3D shapes. Both have since changed
 (`../README.md`), and the numbers below have not been produced again. The rehearsal on four other compounds,
 `../four_compound_rehearsal/`, uses the present program.

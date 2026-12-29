@@ -20,6 +20,7 @@ from shiftml import features
 RDLogger.DisableLog("rdApp.*")
 SP2, SP3 = Chem.HybridizationType.SP2, Chem.HybridizationType.SP3
 _tab = _ml = None
+FIX_LABELS = os.environ.get("FIX_LABELS", "1") != "0"      # 0 = the names used until 2026-12-29
 
 
 def table():
@@ -192,6 +193,61 @@ def mirror_set(smi):
     return {Chem.MolToSmiles(a), Chem.MolToSmiles(Chem.MolFromSmiles(Chem.MolToSmiles(q)))}
 
 
+def _volume(X, c, h, n1, n2): return float(np.dot(X[h] - X[c], np.cross(X[n1] - X[c], X[n2] - X[c])))
+
+
+def same_names(mh, ids, g, nheavy):
+    """Label fix, 2026-12-29. RDKit's atom index does not say which H of a CH2 (or methyl of a CMe2) is which: embedding places them either way
+    round, so picking them by index and averaging over conformers mixed the two. Here the two are exchanged, conformer by conformer, until the
+    same index is the same prochiral position everywhere. Shapes and energies do not change, only names. Returns the number of exchanges."""
+    H = {a.GetIdx(): sorted(n.GetIdx() for n in a.GetNeighbors() if n.GetAtomicNum() == 1) for a in mh.GetAtoms() if a.GetAtomicNum() == 6}
+    P = []                                                          # [centre, member 1, member 2, neighbour 1, neighbour 2, wanted sign]
+    for a in mh.GetAtoms():
+        c = a.GetIdx()
+        if a.GetAtomicNum() != 6: continue
+        for two in (H[c], sorted(n.GetIdx() for n in a.GetNeighbors() if n.GetAtomicNum() == 6 and len(H[n.GetIdx()]) == 3)):
+            if len(two) != 2: continue
+            nb = sorted(n.GetIdx() for n in a.GetNeighbors() if n.GetIdx() not in two)
+            if len(nb) == 2: P.append([c, *two, *nb, 1])
+            elif len(nb) == 1:                                      # =CH2: cis or trans to the first substituent of the other carbon
+                q = sorted(n.GetIdx() for n in mh.GetAtomWithIdx(nb[0]).GetNeighbors() if n.GetIdx() != c)
+                if q: P.append([c, *two, nb[0], q[0], 0])
+    by = {p[0]: p for p in P if p[1] in H.get(p[0], ())}; X0 = mh.GetConformer(ids[0]).GetPositions(); ri = mh.GetRingInfo().AtomRings()
+
+    def labelled(c, k):                                             # the molecule with a deuterium at member k of centre c, and its mirror image
+        out = []
+        for f in (1, -1):
+            m = Chem.Mol(mh, True); Chem.RemoveStereochemistry(m); cf = Chem.Conformer(m.GetNumAtoms())
+            for i, x in enumerate(X0): cf.SetAtomPosition(i, (f * float(x[0]), float(x[1]), float(x[2])))
+            m.AddConformer(cf); m.GetAtomWithIdx(by[c][k]).SetIsotope(2); Chem.AssignStereochemistryFrom3D(m); out.append(Chem.MolToSmiles(Chem.RemoveHs(m)))
+        return set(out)
+    units = {}
+    for q in g:
+        if q["half"] == "a" and q["C"] in by and by[q["C"]][5]: units.setdefault(q["unit"], []).append(q["C"])
+    for cs in units.values():                                       # equivalent carbons that share a peak: their "a" protons must be the equivalent ones
+        c1 = cs[0]; v1 = _volume(X0, c1, by[c1][1], *by[c1][3:5]) > 0
+        for c2 in cs[1:]:
+            v2 = _volume(X0, c2, by[c2][1], *by[c2][3:5]) > 0; ref = labelled(c1, 1); e1, e2 = bool(ref & labelled(c2, 1)), bool(ref & labelled(c2, 2))
+            if e1 != e2: by[c2][5] = 1 if (v1 == v2) == e1 else -1
+            else:                                                   # all four equivalent: take the pair on the same face of the ring
+                r = next((r for r in ri if c1 in r and c2 in r), None)
+                if r:
+                    d = lambda c: 1 if (r[(r.index(c) - 1) % len(r)], r[(r.index(c) + 1) % len(r)]) == tuple(by[c][3:5]) else -1
+                    by[c2][5] = d(c1) * d(c2)
+    n = 0
+    for k in ids:
+        cf = mh.GetConformer(k); X = cf.GetPositions()
+        for c, a, b, n1, n2, want in P:
+            if want: bad = _volume(X, c, a, n1, n2) * want < 0
+            else:
+                u = X[n1] - X[c]; u = u / np.linalg.norm(u); w = lambda v: v - np.dot(v, u) * u; bad = np.dot(w(X[a] - X[c]), w(X[n2] - X[n1])) < 0
+            if bad:
+                n += 1
+                for i, j in [(a, b)] + (list(zip(H[a], H[b])) if len(H.get(a, ())) == 3 else []):
+                    p, q = cf.GetAtomPosition(i), cf.GetAtomPosition(j); cf.SetAtomPosition(i, q); cf.SetAtomPosition(j, p)
+    return n
+
+
 def conformers(iso, g, J, n_embed=40, window=12.0, max_conf=8, seed=7):
     """(low-energy conformers, other shapes up to 60 kJ/mol) with J(HH) per coupling and group distances."""
     mh = Chem.AddHs(iso); ps = AllChem.ETKDGv3(); ps.randomSeed = seed; ps.numThreads = 1; ps.maxIterations = 30
@@ -203,6 +259,7 @@ def conformers(iso, g, J, n_embed=40, window=12.0, max_conf=8, seed=7):
     for a in iso.GetAtoms():
         hs[a.GetIdx()] = [x.GetIdx() for x in mh.GetAtomWithIdx(a.GetIdx()).GetNeighbors() if x.GetAtomicNum() == 1]
     at = [hs[q["C"]] if not q["half"] else [hs[q["C"]]["ab".index(q["half"])]] for q in g]
+    if FIX_LABELS: same_names(mh, ids, g, iso.GetNumAtoms())
     out, kept = [], []
     for i in od:
         cf = mh.GetConformer(ids[i]); X = cf.GetPositions(); e = float(E[i] - emin)

@@ -5,12 +5,12 @@
  ],
  "stress": false,
  "replicates": 40,
- "decided": 29,
- "decided_correct": 29,
- "top_correct": 38,
- "mean_posterior_of_top": 0.9361211298021839,
- "median_time_min": 23.081666666666667,
- "max_time_min": 223.2866666666667,
+ "decided": 28,
+ "decided_correct": 28,
+ "top_correct": 35,
+ "mean_posterior_of_top": 0.8812876883405426,
+ "median_time_min": 21.573333333333338,
+ "max_time_min": 332.3566666666667,
  "confirmation": {
   "agrees": {
    "right": 0,
@@ -21,8 +21,8 @@
    "wrong": 0
   },
   "undecided": {
-   "right": 38,
-   "wrong": 2
+   "right": 35,
+   "wrong": 5
   },
   "median_extra_min": 0.0
  }

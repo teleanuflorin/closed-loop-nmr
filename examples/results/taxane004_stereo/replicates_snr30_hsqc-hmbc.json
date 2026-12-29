@@ -6,10 +6,10 @@
  ],
  "stress": false,
  "replicates": 40,
- "decided": 7,
- "decided_correct": 7,
- "top_correct": 38,
- "mean_posterior_of_top": 0.9160580657861569,
- "median_time_min": 43.264411333333335,
- "max_time_min": 293.40425
+ "decided": 4,
+ "decided_correct": 4,
+ "top_correct": 35,
+ "mean_posterior_of_top": 0.867371245131228,
+ "median_time_min": 39.581317999999996,
+ "max_time_min": 108.4968426666667
 }

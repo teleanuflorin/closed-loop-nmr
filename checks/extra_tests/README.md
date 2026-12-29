@@ -1,5 +1,8 @@
 # Four extra tests on the ten ChefNMR2 cases
 
+> **Old proton names.** These runs were made before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and were not repeated. The ten-case runs in `chefnmr2_ten_cases/` were, so numbers taken from there no longer match the ones stored here to the last point.
+
+
 All spectra are simulated. The rules were fixed before the runs in `PROTOCOL.md`; two rows added later are marked there and in the tables.
 **Note, 2026-12-25:** test 2 ("none of these") below used a baseline fit that was later corrected. New numbers beside the old ones: `../right_structure_missing/README.md`.
 Tests 1, 3 and 4 use exact integrals and are not affected. The ring shapes of test 1 were also revisited: `../ring_shapes/`.

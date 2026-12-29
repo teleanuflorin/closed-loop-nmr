@@ -98,9 +98,9 @@ Each step also shows **which proton is which**: every candidate is drawn with th
 
 | test | data | outcome | where |
 |---|---|---|---|
-| Ten ambiguous ChefNMR2 cases, ¹H assignment known | simulated follow-up | right / wrong: 98 / 0.2 % at signal-to-noise 1000, 94 / 0.4 % at 100, 86 / 0.2 % at 30 | `chefnmr2_ten_cases/` |
-| The same, assignment uncertain and averaged over | simulated, 1000, 100, 30 | 94 / 1.5 %, 87 / 1.1 %, 79 / 0.3 % | same, `checks/extra_tests/` |
-| The same, assignment wrong and unnoticed | simulated, 1000, 100, 30 | 63 / 33 %, 59 / 34 %, 56 / 30 % | same |
+| Ten ambiguous ChefNMR2 cases, ¹H assignment known | simulated follow-up | right / wrong: 98 / 0.4 % at signal-to-noise 1000, 93 / 0.5 % at 100, 85 / 0.1 % at 30 | `chefnmr2_ten_cases/` |
+| The same, assignment uncertain and averaged over | simulated, 1000, 100, 30 | 93 / 1.6 %, 87 / 1.5 %, 80 / 0.5 % | same, `checks/extra_tests/` |
+| The same, assignment wrong and unnoticed | simulated, 1000, 100, 30 | 63 / 34 %, 60 / 33 %, 56 / 29 % | same |
 | Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.3 and 4.0 %, instead of 0.3 and 0.4 % | `checks/extra_tests/` |
 | Chosen experiments or random ones with typical scan numbers | simulated, 1000, 100, 30 | right 98, 94, 86 % against 98, 85, 73 %. Median time 0.65, 2.0, 6.9 min against 1.4, 4.8, 9.4 min | same |
 | Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 85 of 152 runs (56 %). With a stricter rule 38 of 152 (25 %) | `checks/right_structure_missing/` |
@@ -109,11 +109,17 @@ Each step also shows **which proton is which**: every candidate is drawn with th
 | More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 4.5 and 4.2 %, against 11.0 and 7.5 % | `checks/ring_shapes/` |
 | Rehearsal on four compounds that could be bought | simulated, 1000 and 100 | right in 6 to 10 of 10 runs per compound and noise level, except isopimpinellin at 100, which decides nothing | `real_sample/four_compound_rehearsal/` |
 | Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20. Provisional: run with the older baseline fit and the older shape set | `real_sample/zerumbone_rehearsal/` |
-| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
+| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000. Right in 96, 89 and 56 % of 200 runs at 1000, 100 and 30 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
 | Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `published_spectra/j053/` |
 | AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `published_spectra/ajk070/` |
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.
+
+The ten-case and taxane-004 rows come from runs repeated on 2026-12-29, after a fault in the naming of the two
+protons of a CH₂ was corrected ([`LABEL_FIX.md`](LABEL_FIX.md)). The conclusions are unchanged; the largest
+move is the full structure of taxane-004 at signal-to-noise 30, 64 % to 56 %. The other rows of this table, the
+figures and everything under `checks/` were **not** repeated and still come from runs made with the old names, so
+they no longer agree with the ten-case rows to the last point. `LABEL_FIX.md` lists which ones.
 
 **Main limits.**
 

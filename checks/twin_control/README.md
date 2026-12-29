@@ -1,5 +1,8 @@
 # Identical-twin control: what the stopping rule and the estimator cannot see
 
+> **Old proton names**, see [`LABEL_FIX.md`](../../LABEL_FIX.md). Repeating the control with the corrected names: a twin passed 0.99 in 2 of 100 NOESY runs, against 5 of 100 with the old names. The eight published runs below, highest 0.955, were luck of eight runs.
+
+
 `make_twins.py` duplicates a candidate exactly, so that **no experiment of any kind can tell the twins apart**. The honest
 ceiling is then 0.5 for a single twin, and any run that passes 0.99 on one of them is an artefact.
 

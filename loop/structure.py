@@ -21,6 +21,8 @@ Rules used (typical errors are carried as sigmas, so they enter the Bayesian upd
 from __future__ import annotations
 
 import numpy as np
+
+import labels as _labels
 from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers, StereoEnumerationOptions
@@ -64,7 +66,7 @@ def _hla(conf, ha, ca, cb, hb, mol):
     return float(J)
 
 
-def _conformers(mol, n_embed, window_kJ, max_conf, seed):
+def _conformers(mol, n_embed, window_kJ, max_conf, seed, minus=()):
     ps = AllChem.ETKDGv3()
     ps.randomSeed, ps.numThreads = seed, 0
     ids = list(AllChem.EmbedMultipleConfs(mol, n_embed, ps))
@@ -80,12 +82,16 @@ def _conformers(mol, n_embed, window_kJ, max_conf, seed):
             break
         if all(abs(E[i] - E[j]) > 0.5 or AllChem.AlignMol(heavy, heavy, int(ids[i]), int(ids[j])) > 0.3 for j in keep):
             keep.append(int(i))
+    # Label fix, 2026-12-29: the same atom index must mean the same prochiral position in every conformer.
+    _labels.normalise(mol, [int(ids[i]) for i in keep], minus)
     return [(ids[i], float(E[i])) for i in keep]
 
 
 def build_candidate(name, smiles, prior, labels, h_peaks, c_peaks, swaps=(), n_embed=60, window_kJ=15.0,
-                    max_conf=12, seed=7, sigma_JHH=1.0, swaps_C=None):
-    """labels: one label per heavy atom in SMILES order.
+                    max_conf=12, seed=7, sigma_JHH=1.0, swaps_C=None, minus=(), order=None, made_order=None):
+    """minus: centres whose pair is named the other way round (labels.py). order / made_order: use / return which proton of each CH2 is "a",
+    so that a second conformer list (other ring shapes) gets the same names as the first.
+    labels: one label per heavy atom in SMILES order.
     h_peaks: {carbon label: 1H peak index | [peak, peak] | [[peak, dppm], ...]}. For a CH2 the first entry is
              the proton with the smaller sum of vicinal couplings ("a", usually equatorial), the second "b".
     c_peaks: {carbon label: 13C peak index}.
@@ -94,7 +100,7 @@ def build_candidate(name, smiles, prior, labels, h_peaks, c_peaks, swaps=(), n_e
     heavy = [a for a in mol.GetAtoms() if a.GetAtomicNum() > 1]
     assert len(labels) == len(heavy) and len(set(labels)) == len(labels), "need one unique label per heavy atom"
     idx = {l: i for i, l in enumerate(labels)}
-    confs = _conformers(mol, n_embed, window_kJ, max_conf, seed)
+    confs = _conformers(mol, n_embed, window_kJ, max_conf, seed, [idx[l] for l in minus])
     w = np.exp(-np.array([e for _, e in confs]) / 2.479)
     w /= w.sum()
 
@@ -121,7 +127,8 @@ def build_candidate(name, smiles, prior, labels, h_peaks, c_peaks, swaps=(), n_e
             groups.append((("H" if len(hs) < 3 else "Me") + num, c, hs, *pk[0]))
         else:
             assert len(hs) == 2, lab
-            hs = sorted(hs, key=vicinal)
+            hs = sorted(hs, key=vicinal) if order is None or lab not in order else [hs[i] for i in order[lab]]
+            if made_order is not None: made_order[lab] = [sorted(hs).index(h) for h in hs]
             groups += [("H" + num + s, c, [h], *p) for s, h, p in zip("ab", hs, pk)]
     owner = {h: gi for gi, g in enumerate(groups) for h in g[2]}
     sp2 = Chem.HybridizationType.SP2

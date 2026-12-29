@@ -1,5 +1,9 @@
 # Examples
 
+> **Corrected proton names, 2026-12-29.** The taxane-004 case, its other ring shapes and the runs in `results/taxane004*` were
+> remade after the CH2 naming fault of [`LABEL_FIX.md`](../LABEL_FIX.md) was corrected. The figures in `summary_figure/` still show the old runs.
+
+
 Three small cases that show the loop step by step: two esters, SpecTeach-190 and taxane-004, here with TOCSY only. Run every command
 from this folder. The programs are in `../loop/`.
 

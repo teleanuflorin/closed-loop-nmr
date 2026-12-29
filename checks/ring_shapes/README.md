@@ -1,5 +1,8 @@
 # More ring shapes per candidate: does it prevent wrong stereoisomers?
 
+> **Old proton names.** These runs were made before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and were not repeated. The ten-case runs in `chefnmr2_ten_cases/` were, so numbers taken from there no longer match the ones stored here to the last point.
+
+
 All samples are simulated. Rules fixed before the runs: `PROTOCOL.md`. All tables: `TABLES.md`, per condition `summary.csv`.
 
 ## Answer

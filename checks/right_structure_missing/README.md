@@ -1,5 +1,8 @@
 # "None of these" test, repeated with the corrected baseline fit
 
+> **Old proton names.** These runs were made before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and were not repeated. The ten-case runs in `chefnmr2_ten_cases/` were, so numbers taken from there no longer match the ones stored here to the last point.
+
+
 2026-12-25. Simulated. Same rules (`../extra_tests/PROTOCOL.md`, test 2), samples, seeds, candidates and predictions (old shape set). Only `spectra.py`, which
 corrects the baseline and integrates the spectra, was changed. Before the change, 8 of the old runs were repeated and came out identical.
 The old numbers are those of `../extra_tests` and of the preprint.

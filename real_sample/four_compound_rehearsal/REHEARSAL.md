@@ -1,5 +1,8 @@
 # Rehearsing the closed loop on four compounds
 
+> **Old proton names.** Run before the CH2 naming fault of [`LABEL_FIX.md`](../../LABEL_FIX.md) was corrected on 2026-12-29, and not repeated.
+
+
 What a real run would look like for four compounds, all simulated, before any spectrum is recorded.
 The sessions and the ChefNMR2 output file are not stored here, only the result of every run
 (`run/<id>/runs.jsonl`) and the code. Cost and purchase notes are kept outside this repository.
