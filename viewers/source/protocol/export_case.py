@@ -11,7 +11,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1"); os.environ.setdefault("OMP_N
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / "loop"), str(ROOT / "chefnmr2_ten_cases/code")]
+sys.path[:0] = [str(ROOT / "loop"), str(ROOT / "chefnmr2_ten_cases/code"), str(ROOT / "viewers/source/protocol")]
 import engine as En, selexp, seltocsy, design_tocsy_noesy as D
 import make_case_figure as F
 from rdkit import Chem
@@ -144,6 +144,12 @@ def main():
            "T": exps(Lt, ma), "N": exps(Ln, Ln.model_abs), "muT": pack(np.moveaxis(T, 1, -1), STEP["T"]), "muN": pack(np.moveaxis(N, 1, -1), STEP["N"]), "samples": np.round(S, 6).tolist(),
            "axis": [float(ax[0]), float((ax[-1] - ax[0]) / (len(ax) - 1)), len(ax)], "spec": {"sample": r[:M], "T": r[M:M + K], "N": r[M + K:]},
            "runs": [{"snr": q["snr"], "steps": [{"stage": "T" if "TOCSY" in s["experiment"] else "N", "e": lab[s["experiment"]], "ns": s["ns"], "y": [round(v, 7) for v in s["y"]], "p": s["p"], "time_s": s["time_s"]} for s in q["steps"]]} for q in runs]}
+    import add_assignment as AA                                                        # the proton assignment of every candidate, same fields as add_assignment.py
+    tax = [AA.A.taxane_labels()[0][5 if c["name"].startswith("5") else 7] for c in case["candidates"]] if cfg["taxane"] else None
+    for i, c in enumerate(out["cands"]):
+        c["assign"] = AA.A.per_candidate(case, case["candidates"][i], mols[i], out["regions"], tax=tax[i] if tax else None)
+        c["svg2"], c["xy"] = AA.draw(mols[i]); c["wh"] = [AA.W, AA.H]
+    out["assign_note"] = "The two protons of a CH2 are drawn on their carbon, without saying which is which."
     o = ROOT / "viewers/data"; o.mkdir(parents=True, exist_ok=True); f = o / f"{out['id']}.json"; f.write_text(json.dumps(out, separators=(",", ":"))); print(f.name, round(f.stat().st_size / 1e6, 2), "MB", [(q["snr"], len(q["steps"])) for q in out["runs"]])
 
 
