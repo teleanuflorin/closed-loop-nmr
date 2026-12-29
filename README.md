@@ -90,6 +90,10 @@ GitHub does not display HTML pages. Download the repository (Code, Download ZIP)
 
 The stored run is an example with the most common outcome of its case, not an average. A page replays the stored Python runs, or computes a new run live for any true structure, signal-to-noise and noise seed. Every step shows the ranking of experiments, the spectra, the integrals and the new odds.
 
+Each step also shows **which proton is which**: every candidate is drawn with the irradiated proton filled in and the protons that should answer it ringed, numbered by the region they fall in, and the regions that should stay silent are listed beside it. The two protons of a CH₂ are drawn on their carbon, without saying which is which.
+
+![The assignment panel of a page](figures/viewer_assignment.png)
+
 ## Results
 
 | test | data | outcome | where |
@@ -140,7 +144,7 @@ The loop may add scans to an experiment it has already measured. All stored resu
 `run_case.py` overwrites `runs.json` in the folder it is given, so work on a copy.
 
 - **Your own molecule:** `real_sample/README.md` goes from a peak list and ChefNMR2 candidates to the next experiment, and reads Bruker spectra. It has only been tested on synthetic files.
-- **Rebuild a page:** `python viewers/source/protocol/export_case.py chefnmr2_ten_cases/cases/<id>` (or `taxane004`), then `python viewers/source/protocol/make_viewers.py`. This takes up to about 15 minutes per case. `node viewers/source/protocol/check_viewers.js` repeats the stored runs with the code inside the pages and compares the odds.
+- **Rebuild a page:** `python viewers/source/protocol/export_case.py chefnmr2_ten_cases/cases/<id>` (or `taxane004`), then `python viewers/source/protocol/make_viewers.py`. This takes up to about 15 minutes per case. `node viewers/source/protocol/check_viewers.js` repeats the stored runs with the code inside the pages and compares the odds. A page's data holds the runs of one export, so old and new runs are never mixed in one page; `python viewers/source/protocol/add_assignment.py` adds the assignment to a data file exported before it existed, and a new export writes it already.
 - **Large files:** the prediction libraries (`library.npz`, `fine.npz`) are not stored. The scripts rebuild them.
 
 ## Licence

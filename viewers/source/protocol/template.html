@@ -33,6 +33,12 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:2px soli
 svg.plot { width:100%; height:auto; display:block; } svg.plot text { font:12px system-ui,sans-serif; fill:var(--muted); }
 details summary { cursor:pointer; font-weight:600; } li { margin:4px 0; }
 .good { color:var(--good); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+.amols { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
+.amol { border:1px solid var(--line); border-radius:8px; padding:8px; min-width:0; }
+.amol .pic { position:relative; background:#fff; border-radius:6px; } .amol .pic svg { display:block; width:100%; height:auto; }
+.amol .pic .over { position:absolute; inset:0; } .amol .lab { font-size:13px; margin-top:6px; } .amol .lab b { font-variant-numeric:tabular-nums; }
+.key { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted); align-items:center; }
+.key span { display:flex; gap:5px; align-items:center; } .key svg { overflow:visible; }
 </style>
 </head>
 <body>
@@ -57,6 +63,7 @@ details summary { cursor:pointer; font-weight:600; } li { margin:4px 0; }
     <section class="card"><h2 id="rankh">Which experiment tells most per minute?</h2><div id="rank" class="scroll"></div></section>
     <section class="card"><h2>How the odds moved</h2><div id="odds"></div></section>
   </div>
+  <section class="card" id="assignbox"><h2 id="assignh">Which proton is which</h2><div id="assign"></div></section>
   <section class="card" id="specbox"><h2 id="spech">Spectra</h2><div id="spec"></div></section>
   <section class="card" id="intbox"><h2>The integrals that update the odds</h2><div id="ints"></div></section>
   <section class="card"><details><summary>Input: 1D peak list given to ChefNMR2</summary><div id="input" class="mut"></div></details></section>
@@ -114,7 +121,7 @@ async function next() { if (busy || done) return; if (choice) record(); else awa
 async function all() { const tk = token; while (!done && tk === token) { await next(); await new Promise(q => setTimeout(q, 250)); } }
 
 // ------------------------------------------------------------------ drawing
-function render() { renderCands(); renderCtl(); renderChips(); renderRank(); renderOdds(); renderSpec(); }
+function render() { renderCands(); renderCtl(); renderChips(); renderRank(); renderOdds(); renderSpec(); renderAssign(); }
 function shown() { return view != null ? run.steps[view] : choice ? { stage: run.stage, e: choice.e, ns: choice.ns, before: run.p, wBefore: run.w, rank: ranking, time: choice.time } : null; }
 function renderCands() {
   const p = view != null ? run.steps[view].p : run.p, q = run.byCons(p);
@@ -123,6 +130,7 @@ function renderCands() {
     return `<div class="cand" ${k === D.cands[truth].cls ? `style="border-color:${c.color}"` : ""}><div class="top"><span><b style="color:${c.color}">${c.name}</b> <span class="mut">${c.votes} of ${D.n_valid} votes${k === D.cands[D.truth].cls ? ", reported" : ""}</span></span><b class="num">${f2(q[k])}</b></div>
       <div class="bar"><div style="width:${100 * q[k]}%;background:${c.color}"></div></div><div class="mol" role="img" aria-label="${esc(c.smiles)}">${c.svg}</div>
       ${iso.length > 1 ? iso.map(([x, i]) => `<div class="iso"><span>${x.name}${i === truth ? " (true)" : ""}</span><div class="bar"><div style="width:${100 * p[i]}%;background:${c.color}"></div></div><span class="num">${f2(p[i])}</span></div>`).join("") : k === D.cands[truth].cls ? `<div class="mut">true structure in this run</div>` : ""}
+      ${D.cands[iso[0][1]].assign ? `<details class="mut"><summary>assignment</summary>${D.regions.map((_, r) => ({ r, q: D.cands[iso[0][1]].assign.regions[r] })).filter(x => x.q.nH).map(x => `<div><b>${REGN()[x.r]}</b> ${regPpm(x.r)} ppm: ${x.q.labels.join(", ")} (${x.q.nH} H)</div>`).join("")}</details>` : ""}
       ${iso.length > 1 ? `<details class="mut"><summary>stereoisomers</summary>${iso.map(([x]) => `<div>${x.name}<div class="mol" style="height:130px">${x.svg}</div></div>`).join("")}</details>` : ""}</div>`; }).join("");
 }
 function renderCtl() {
@@ -181,6 +189,44 @@ function quant(st, h, e, r, w, q) {                                 // weighted 
   const o = ((h * st.E + e) * st.R + r) * st.K, v = Array.from({ length: st.K }, (_, k) => [st.mu[o + k], w[h * st.K + k]]); let m = -Infinity; for (const a of v) m = Math.max(m, a[1]); let t = 0; for (const a of v) t += a[1] = Math.exp(a[1] - m);
   v.sort((a, b) => a[0] - b[0]); let c = 0, i = 0; return q.map(x => { while (i < v.length - 1 && c + v[i][1] < x * t) c += v[i++][1]; return v[i][0]; });
 }
+const regNo = () => { const o = D.regions.map((q, r) => [r, (q[0] + q[1]) / 2]).sort((a, b) => b[1] - a[1]); const n = []; o.forEach(([r], j) => n[r] = j + 1); return n; };
+const REGN = () => (window.__regn || (window.__regn = regNo()));
+const regPpm = r => ppm((D.regions[r][0] + D.regions[r][1]) / 2);
+function candOf(h, stage) { return stage === "T" ? D.cands.findIndex(c => c.cls === h) : h; }
+function marks(ci, s, X, meds) {                                    // what this structure says about the present experiment
+  const a = D.cands[ci].assign; if (!a) return null;
+  const hit = D.regions.map((_, r) => r !== X.region && meds[r] >= .02);
+  return { exc: a.regions[X.region] ? a.regions[X.region].carbons : [], answer: D.regions.map((_, r) => hit[r] ? a.regions[r].carbons : []), hit,
+           silent: D.regions.map((_, r) => r).filter(r => r !== X.region && !hit[r] && a.regions[r].nH > 0) };
+}
+function overlay(ci, m) {                                           // circles on the drawing: filled = irradiated, ring = should answer
+  const c = D.cands[ci], [W, H] = c.wh || [340, 240]; let g = "";
+  const at = i => c.xy[i] || [0, 0], n = REGN();
+  (m.exc || []).forEach(i => { const [x, y] = at(i); g += `<circle cx="${x}" cy="${y}" r="8.5" fill="var(--accent)" opacity=".8"/>`; });
+  m.answer.forEach((cs, r) => cs.forEach((i, j) => { const [x, y] = at(i); g += `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="#b3372b" stroke-width="1.8"/>` + (j ? "" : `<text x="${x + 9}" y="${y - 7}" style="font:10px system-ui,sans-serif;fill:#b3372b;font-weight:700">${n[r]}</text>`); }));
+  (m.exc || []).forEach((i, j) => { if (j) return; const [x, y] = at(i); g += `<text x="${x + 9}" y="${y + 15}" style="font:10px system-ui,sans-serif;fill:var(--accent);font-weight:700">${n[X0.region]}</text>`; });
+  return `<svg class="over" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+let X0 = { region: 0 };
+function renderAssign() {
+  const s = shown(), box = $("assignbox"); if (!s || !D.cands[0] || !D.cands[0].assign) { box.style.display = "none"; return; }
+  box.style.display = ""; const st = S[s.stage], X = st.exps[s.e]; X0 = X; const hy = hyps(s), n = REGN();
+  const cards = hy.map(h => {
+    const ci = candOf(h.h, s.stage), a = D.cands[ci].assign, meds = D.regions.map((_, r) => quant(st, h.h, s.e, r, s.wBefore, [.5])[0]), m = marks(ci, s, X, meds);
+    const name = c => c, list = rs => rs.map(r => `<b>${n[r]}</b> ${regPpm(r)} ppm${a.regions[r].carbons.length ? ` (${a.regions[r].labels.join(", ")})` : " (no proton of this structure)"}`).join("; ");
+    const ans = D.regions.map((_, r) => r).filter(r => m.hit[r]), exc = a.regions[X.region];
+    return `<div class="amol" style="border-color:${h.color}"><div class="top"><b style="color:${h.color}">${h.name}</b><span class="mut">${f2(s.before ? (s.stage === "T" ? s.before.reduce((t, v, i) => t + (D.cands[i].cls === h.h ? v : 0), 0) : s.before[h.h]) : 0)}</span></div>
+      <div class="pic">${D.cands[ci].svg2 || D.cands[ci].svg}${overlay(ci, m)}</div>
+      <div class="lab"><div>Irradiated: ${exc && exc.carbons.length ? `${exc.labels.join(", ")} at ${regPpm(X.region)} ppm (region <b>${n[X.region]}</b>)` : `${regPpm(X.region)} ppm, region <b>${n[X.region]}</b>, which has no proton of this structure`}</div>
+      <div>Should answer: ${ans.length ? list(ans) : "nothing above the noise"}</div>
+      ${m.silent.length ? `<div class="mut">Should stay silent: ${m.silent.map(r => `<b>${n[r]}</b> ${regPpm(r)} ppm`).join("; ")}</div>` : ""}</div></div>`;
+  }).join("");
+  $("assignh").textContent = `Which proton is which, and what each structure says you should see: ${expName(s.stage, s.e)}`;
+  $("assign").innerHTML = `<div class="key"><span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="var(--accent)" opacity=".85"/></svg> irradiated proton</span>
+    <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#b3372b" stroke-width="2.4"/></svg> should answer, with the number of its region</span></div>
+    <div class="amols" style="margin-top:10px">${cards}</div>
+    <p class="mut">The numbers are the integration regions of the spectra below, counted from the left (high ppm). A region can hold more than one proton group, and a group of a CH₂ is drawn on its carbon${D.assign_note ? ", without saying which of the two protons it is" : ""}. "Should answer" means that this structure predicts at least 0.02 proton of transferred signal there, the size of the model error. Compare it with the measured spectrum: a region that answers for one structure and stays silent for another is what decides.</p>`;
+}
 function renderSpec() {
   const s = shown(); $("specbox").style.display = $("intbox").style.display = s ? "" : "none"; if (!s) return;
   const st = S[s.stage], X = st.exps[s.e], hy = hyps(s), rows = hy.map(h => ({ ...h, y: spectrum(h.spec, s.e) })), meas = s.y; if (meas) rows.unshift({ name: "sample", color: "var(--ink)", y: measured(spectrum(D.spec.sample[truth], (s.stage === "T" ? 0 : D.T.length) + s.e), s, s.snr) });
@@ -194,7 +240,7 @@ function renderSpec() {
     const wd = k * (w[1] - w[0]), o = isOwn(w), l = (o ? LS : LO) || LS, sx = p => x0 + (w[1] - p) * k, h = l[1] - l[0] || 1;
     D.regions.forEach(q => { if (q[1] > w[0] && q[0] < w[1]) g += `<rect x="${sx(Math.min(q[1], w[1]))}" width="${k * (Math.min(q[1], w[1]) - Math.max(q[0], w[0]))}" y="4" height="${rows.length * RH}" fill="var(--hl)" opacity="${o && q === own ? .9 : .4}"/>`; });
     rows.forEach((r, j) => { const sy = v => 4 + j * RH + 8 + (RH - 14) * (l[1] - v) / h, i0 = Math.min(ix(w[0]), ix(w[1])), i1 = Math.max(ix(w[0]), ix(w[1])); let d = ""; for (let i = i0; i <= i1; i++) d += `${d ? "L" : "M"}${sx(D.axis[0] + i * D.axis[1]).toFixed(1)},${sy(r.y[i]).toFixed(1)}`; g += `<path d="${d}" fill="none" stroke="${r.color}" stroke-width="1.2"/>`; });
-    g += `<line x1="${x0}" x2="${x0 + wd}" y1="${rows.length * RH + 6}" y2="${rows.length * RH + 6}" stroke="var(--muted)"/><text x="${x0 + wd / 2}" y="${rows.length * RH + 22}" text-anchor="middle">${ppm((w[0] + w[1]) / 2)}${o ? " excited" : ""}</text>`; x0 += wd + G;
+    g += `<line x1="${x0}" x2="${x0 + wd}" y1="${rows.length * RH + 6}" y2="${rows.length * RH + 6}" stroke="var(--muted)"/><text x="${x0 + wd / 2}" y="${rows.length * RH + 22}" text-anchor="middle">${ppm((w[0] + w[1]) / 2)}${o ? " excited" : ""}${D.regions.map((q2, r2) => q2[1] > w[0] && q2[0] < w[1] ? REGN()[r2] : null).filter(v => v).length ? ` (${D.regions.map((q2, r2) => q2[1] > w[0] && q2[0] < w[1] ? REGN()[r2] : null).filter(v => v).join(", ")})` : ""}</text>`; x0 += wd + G;
   });
   rows.forEach((r, j) => g += `<text x="${L - 10}" y="${4 + j * RH + RH * .6}" text-anchor="end" style="fill:${r.color};font-weight:600">${r.name}</text>`);
   $("spech").textContent = `${meas ? "Sample and predicted" : "Predicted"} spectra: ${expName(s.stage, s.e)}`;
@@ -205,7 +251,7 @@ function renderSpec() {
   reg.forEach((r, j) => {
     const c = L2 + (j + .5) * cw, own = r === X.region; if (own) q += `<rect x="${c - cw / 2 + 2}" width="${cw - 4}" y="4" height="${H2 - 46}" fill="var(--hl)" opacity=".6"/><text x="${c}" y="${(H2 - 40) / 2}" text-anchor="middle">excited${meas ? `</text><text x="${c}" y="${(H2 - 40) / 2 + 16}" text-anchor="middle">${s.y[r].toFixed(2)}` : ""}</text>`;
     else { hy.forEach((h, i) => { const [a, m, b] = Qs[i][r], x = c + (i - (hy.length - 1) / 2) * bw; q += `<line x1="${x}" x2="${x}" y1="${sy(b)}" y2="${sy(a)}" stroke="${h.color}" stroke-width="${Math.max(2, bw - 3)}" opacity=".45"/><line x1="${x - bw / 2 + .5}" x2="${x + bw / 2 - .5}" y1="${sy(m)}" y2="${sy(m)}" stroke="${h.color}" stroke-width="2"/>`; }); if (meas) q += `<line x1="${c - cw / 2 + 5}" x2="${c + cw / 2 - 5}" y1="${sy(s.y[r])}" y2="${sy(s.y[r])}" stroke="var(--ink)" stroke-width="1.6"/>`; }
-    q += `<text x="${c}" y="${H2 - 22}" text-anchor="middle">${ppm((D.regions[r][0] + D.regions[r][1]) / 2)}</text>`; });
+    q += `<text x="${c}" y="${H2 - 22}" text-anchor="middle">${ppm((D.regions[r][0] + D.regions[r][1]) / 2)}</text><text x="${c}" y="${H2 - 8}" text-anchor="middle" style="font-weight:700">${REGN()[r]}</text>`; });
   q += `<text x="${(W2 + L2) / 2}" y="${H2 - 4}" text-anchor="middle">region (ppm)</text>`;
   $("ints").innerHTML = `<div class="scroll"><svg class="plot" style="min-width:640px" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Integrals">${q}</svg></div><p class="mut">In protons. ${meas ? "Black line: the simulated sample. " : ""}Bars: what each candidate predicts (10 to 90 % of its draws, tick at the median), in the order ${hy.map(h => `<b style="color:${h.color}">${h.name}</b>`).join(", ")}.</p>`;
 }
