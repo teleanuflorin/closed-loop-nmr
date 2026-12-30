@@ -2,6 +2,10 @@
 
 `real_sample.py` names the next selective 1D experiment, reads the spectrum you recorded, integrates it, and updates the odds of the ChefNMR2 candidates.
 **Since 2026-12-25 the NOESY predictions use a larger set of 3D shapes by default.** To go back, see "3D shapes" below.
+**Since 2026-12-30 the two protons of a CH2 group are named by geometry**, as in the rest of the repository ([`../LABEL_FIX.md`](../LABEL_FIX.md)).
+A case file built before that date holds the old names: build it again with `make_case.py` before a real measurement. `make_case.py` stops if it
+finds the old `gencase.py`. What the correction changes is tested in [`../checks/real_sample_names/`](../checks/real_sample_names/README.md): in 200
+simulated samples it made no clear difference, but the old names mix two protons, so use the corrected program.
 
 Every spectrum and its integrals stay in the session, so the evidence behind a decision can be followed line by line.
 
@@ -77,6 +81,10 @@ SNR = signal-to-noise of one H in one scan. "Structure" counts the constitution;
 
 The rest up to 60 and 40 could not be finished, because the sample had no C-H proton at a peak the loop selected. No false `MISFIT` in 564 spectra with the present program.
 
+**CH2 proton names, corrected 2026-12-30.** The table above was made with the old names, in samples that carried the same old names, so the
+mix-up could not show in it. The corrected program was tested against the old one on samples made with the correct names, 200 per
+signal-to-noise: no difference outside the noise of the test. Details and the raw runs: `../checks/real_sample_names/`.
+
 **Baseline fit, corrected 2026-12-25.** The old fit (a cubic) left a curved rest. In a crowded region without signal-free points, for example 1 to 2.5 ppm of
 caryophyllene, it moved all integrals the same way, by about 0.025 protons, which is as large as many NOEs. This caused false `MISFIT` warnings and undecided samples.
 The new fit chooses the polynomial order that best bridges such regions, and adds the error of the bridge to the noise. Caryophyllene, 20 simulated runs with
@@ -112,5 +120,7 @@ noise is left of the baseline, so averaged tables can differ by about 0.01). The
 ## Rehearsals before a real measurement
 - `four_compound_rehearsal/` humulene, caryophyllene, limonin and isopimpinellin, with the present program.
 - `zerumbone_rehearsal/` the first one, provisional: older baseline fit and older shape set.
+
+Both were run with the old CH2 proton names, and their case files still hold them. Build the case again with the present `make_case.py` before measuring.
 
 Shift table: nmrshiftdb2 (nmrshiftdb2 Database License).

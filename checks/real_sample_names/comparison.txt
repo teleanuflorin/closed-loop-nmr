@@ -1,0 +1,22 @@
+SNR 1000: 185 samples in both (left out, no C-H proton at a selected peak: 15)
+   structure {'old': {'right': 173, 'open': 6, 'misfit': 4, 'wrong': 2}, 'new': {'right': 173, 'open': 6, 'misfit': 3, 'wrong': 3}}
+      right: change +0.0 points (-3.2 to +3.2); only corrected 5, only old 5
+      wrong: change +0.5 points (-1.1 to +2.7); only corrected 2, only old 1
+      misfit: change -0.5 points (-1.6 to +0.0); only corrected 0, only old 1
+   full {'old': {'right': 165, 'open': 9, 'misfit': 4, 'wrong': 7}, 'new': {'right': 171, 'open': 7, 'misfit': 3, 'wrong': 4}}
+      right: change +3.2 points (-0.5 to +7.0); only corrected 10, only old 4
+      wrong: change -1.6 points (-4.9 to +1.6); only corrected 3, only old 6
+      misfit: change -0.5 points (-1.6 to +0.0); only corrected 0, only old 1
+   spectra per sample {'old': 5.24, 'new': 5.16} median fit {'old': 0.9, 'new': 0.9} fit below 0.05, % {'old': 1.5, 'new': 1.5}
+   wrong full structure: {'old': [('NMRShiftDB2-064', 16), ('NMRShiftDB2-257', 3), ('NMRShiftDB2-257', 13), ('NMRexp-056', 8), ('NMRexp-110', 14), ('NMRexp-110', 16), ('NMRexp-480', 11)], 'new': [('NMRShiftDB2-064', 9), ('NMRexp-056', 16), ('NMRexp-110', 5), ('NMRexp-480', 11)]}
+SNR 100: 185 samples in both (left out, no C-H proton at a selected peak: 15)
+   structure {'old': {'right': 153, 'open': 28, 'misfit': 3, 'wrong': 1}, 'new': {'right': 154, 'open': 25, 'misfit': 5, 'wrong': 1}}
+      right: change +0.5 points (-3.2 to +4.3); only corrected 7, only old 6
+      wrong: change +0.0 points (-1.6 to +1.6); only corrected 1, only old 1
+      misfit: change +1.1 points (-1.6 to +3.8); only corrected 4, only old 2
+   full {'old': {'right': 133, 'open': 47, 'misfit': 3, 'wrong': 2}, 'new': {'right': 134, 'open': 45, 'misfit': 5, 'wrong': 1}}
+      right: change +0.5 points (-3.8 to +4.3); only corrected 8, only old 7
+      wrong: change -0.5 points (-1.6 to +0.0); only corrected 0, only old 1
+      misfit: change +1.1 points (-1.6 to +3.8); only corrected 4, only old 2
+   spectra per sample {'old': 7.04, 'new': 7.12} median fit {'old': 0.756, 'new': 0.751} fit below 0.05, % {'old': 2.4, 'new': 2.2}
+   wrong full structure: {'old': [('NMRShiftDB2-204', 11), ('NMRexp-110', 2)], 'new': [('NMRShiftDB2-204', 11)]}

@@ -16,6 +16,8 @@ NEAR, TOP, N_DISTORTED = .4, 60.0, 80
 
 def measure(mh, cf, iso, g, J):
     """J(HH) and group distances of one conformer, as in gencase.conformers, and the heavy-atom distances."""
+    if G.FIX_LABELS:                                                                 # the two H of a CH2 get the same names in every shape, by geometry; on a copy, so that the shapes themselves do not change
+        w = Chem.Mol(mh, confId=cf.GetId()); k = w.GetConformer().GetId(); G.same_names(w, [k], g, iso.GetNumAtoms()); mh, cf = w, w.GetConformer(k)
     hs = {a.GetIdx(): [x.GetIdx() for x in mh.GetAtomWithIdx(a.GetIdx()).GetNeighbors() if x.GetAtomicNum() == 1] for a in iso.GetAtoms()}
     at = [hs[q["C"]] if not q["half"] else [hs[q["C"]]["ab".index(q["half"])]] for q in g]; X = cf.GetPositions(); jv = []
     for a, b, k in J:

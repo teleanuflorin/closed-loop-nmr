@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("SHIFTTAB", os.path.join(HERE, "shift_table_1H.pkl"))
 sys.path[:0] = [os.environ.get("TEN", os.path.join(HERE, "..", "chefnmr2_ten_cases", "code"))]
 import gencase as G
+if not hasattr(G, "same_names"): raise SystemExit("gencase.py is the version before 2026-12-29, which mixes the two protons of a CH2 group. Use the corrected one")
 
 
 def make(s, max_iso=4, shapes="more", workers=4):
