@@ -45,8 +45,8 @@ TOCSY on the ester CH₂ settles them. The panel on the right shows how the expe
 
 ![The loop and the ester example](figures/fig1.png)
 
-**A real ambiguous case: taxane-004.** ChefNMR2 ranks the 7-OAc isomer first and the reported 5-OAc second. Two selective TOCSY
-and one NOESY, together under a minute of spectrometer time, give the reported 5α-OAc structure.
+**A real ambiguous case: taxane-004.** ChefNMR2 ranks the 7-OAc isomer first and the reported 5-OAc second. One selective TOCSY
+and one NOESY, 39 s of spectrometer time in all, give the reported 5α-OAc structure.
 
 ![Taxane-004](figures/fig2.png)
 
@@ -65,7 +65,8 @@ mean time to reach the same share of right structures.
 ![The loop against a fixed set](figures/fig5_tradeoff.png)
 
 **The step-by-step pages.** Every page replays a run in the browser: the ranking of experiments, the spectra, the integrals
-and the new odds, step by step. This is `viewers/taxane-004.html` after the three experiments.
+and the new odds, step by step. This is `viewers/taxane-004.html` after the two experiments: the page replays the run of
+Fig. 2 above, the same sample and the same experiments.
 
 ![A viewer page](figures/viewer_taxane004.png)
 
