@@ -1,0 +1,28 @@
+{
+ "snr1000_candidate": {
+  "kinds": {
+   "tocsy": {
+    "best_rate": 4.834,
+    "best_rate_bits": 1.066,
+    "best_rate_label": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+    "most_bits": 1.066,
+    "most_bits_min": 0.22,
+    "most_bits_label": "sel-TOCSY 1H 5.31 ppm, 40 ms"
+   }
+  },
+  "per_n_t1": {}
+ },
+ "snr1000_constitution": {
+  "kinds": {
+   "tocsy": {
+    "best_rate": 4.552,
+    "best_rate_bits": 0.997,
+    "best_rate_label": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+    "most_bits": 0.997,
+    "most_bits_min": 0.22,
+    "most_bits_label": "sel-TOCSY 1H 5.31 ppm, 20 ms"
+   }
+  },
+  "per_n_t1": {}
+ }
+}

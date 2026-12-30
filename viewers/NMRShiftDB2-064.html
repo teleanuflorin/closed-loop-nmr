@@ -73,7 +73,7 @@ details summary { cursor:pointer; font-weight:600; } li { margin:4px 0; }
     <li><b>TOCSY first.</b> The vicinal couplings are treated as unknown, so TOCSY can decide between connectivities but never between stereoisomers. NOESY then decides the stereochemistry from distances.</li>
     <li><b>Choice.</b> Expected information gain in bits, divided by the experiment time including delays and dummy scans. It is computed here, in your browser, with 150 simulated outcomes per experiment.</li>
     <li><b>Data.</b> The integrals over the regions of the 1D multiplets, with noise and a model error. Signal-to-noise is that of a one-proton singlet in one scan.</li>
-    <li><b>Stop.</b> At 0.99 for one structure, after one hour, or when no experiment promises more than 0.005 bits.</li>
+    <li><b>Stop.</b> At 0.99 for one structure, after one hour, or when the experiment ranked first promises less than 0.005 bits.</li>
     <li><b>Assumed.</b> The <sup>1</sup>H assignment is known, the right structure is among the candidates, and the samples come from the same model as the predictions. Pulses are ideal, without artefacts or impurities. Real samples will be harder.</li>
   </ul></details></section>
 </div>

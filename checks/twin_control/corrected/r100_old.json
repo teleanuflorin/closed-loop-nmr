@@ -1,0 +1,4440 @@
+{
+ "summary": {
+  "snr": 1000.0,
+  "kinds": [
+   "noesy"
+  ],
+  "replicates": 100,
+  "decided": 5,
+  "decided_right": 3,
+  "top_right": 44,
+  "median_minutes": 2.0433333333333334,
+  "mean_p_truth": 0.47139213413756936,
+  "constitution_right": 97,
+  "kinds_used": {
+   "noesy": 440
+  }
+ },
+ "runs": [
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.7475763249857034,
+   "p_truth": 0.7475763249857034,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.994,
+     "minutes": 0.42,
+     "p_truth": 0.4699
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.239,
+     "minutes": 0.83,
+     "p_truth": 0.3448
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.219,
+     "minutes": 1.23,
+     "p_truth": 0.6097
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.301,
+     "minutes": 1.63,
+     "p_truth": 0.5405
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.239,
+     "minutes": 2.04,
+     "p_truth": 0.6002
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.32,
+     "minutes": 2.44,
+     "p_truth": 0.7476
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.5553202560175216,
+   "p_truth": 0.4446797439824784,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.004,
+     "minutes": 0.42,
+     "p_truth": 0.4224
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.327,
+     "minutes": 0.83,
+     "p_truth": 0.4221
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.548,
+     "minutes": 1.23,
+     "p_truth": 0.3333
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.569,
+     "minutes": 1.63,
+     "p_truth": 0.2705
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.375,
+     "minutes": 2.02,
+     "p_truth": 0.3266
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.455,
+     "minutes": 2.44,
+     "p_truth": 0.4447
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.7524276018277636,
+   "p_truth": 0.7524276018277636,
+   "minutes": 2.8366666666666664,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.074,
+     "minutes": 0.42,
+     "p_truth": 0.5557
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.204,
+     "minutes": 0.83,
+     "p_truth": 0.5479
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.22,
+     "minutes": 1.23,
+     "p_truth": 0.6934
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.198,
+     "minutes": 1.63,
+     "p_truth": 0.7284
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.181,
+     "minutes": 2.04,
+     "p_truth": 0.8073
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.032,
+     "minutes": 2.84,
+     "p_truth": 0.7524
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.8729586520845144,
+   "p_truth": 0.12704134791548563,
+   "minutes": 1.6666666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.031,
+     "minutes": 0.42,
+     "p_truth": 0.4245
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.099,
+     "minutes": 0.83,
+     "p_truth": 0.2327
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.026,
+     "minutes": 1.67,
+     "p_truth": 0.127
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8947725198512771,
+   "p_truth": 0.8947725198512771,
+   "minutes": 0.8133333333333332,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.043,
+     "minutes": 0.42,
+     "p_truth": 0.8237
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.061,
+     "minutes": 0.81,
+     "p_truth": 0.8948
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.9834124256125295,
+   "p_truth": 0.01658755725870128,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.033,
+     "minutes": 0.42,
+     "p_truth": 0.1011
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.081,
+     "minutes": 0.83,
+     "p_truth": 0.2991
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.513,
+     "minutes": 1.23,
+     "p_truth": 0.8936
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.065,
+     "minutes": 1.63,
+     "p_truth": 0.626
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.691,
+     "minutes": 2.04,
+     "p_truth": 0.8448
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.177,
+     "minutes": 2.44,
+     "p_truth": 0.0166
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.611019741953157,
+   "p_truth": 0.37655905649620824,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.033,
+     "minutes": 0.42,
+     "p_truth": 0.5162
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.276,
+     "minutes": 0.81,
+     "p_truth": 0.4842
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.156,
+     "minutes": 1.23,
+     "p_truth": 0.4613
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.148,
+     "minutes": 1.65,
+     "p_truth": 0.4018
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.3,
+     "minutes": 2.04,
+     "p_truth": 0.429
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.286,
+     "minutes": 2.44,
+     "p_truth": 0.3766
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.7694531324004352,
+   "p_truth": 0.7694531324004352,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.044,
+     "minutes": 0.42,
+     "p_truth": 0.4753
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.254,
+     "minutes": 0.83,
+     "p_truth": 0.4652
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.263,
+     "minutes": 1.23,
+     "p_truth": 0.5118
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.408,
+     "minutes": 1.65,
+     "p_truth": 0.5277
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.597,
+     "minutes": 2.04,
+     "p_truth": 0.7409
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.598,
+     "minutes": 2.44,
+     "p_truth": 0.7695
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8451013225714724,
+   "p_truth": 0.8451013225714724,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.988,
+     "minutes": 0.42,
+     "p_truth": 0.6224
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.208,
+     "minutes": 0.83,
+     "p_truth": 0.8451
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "A2",
+   "p_top": 0.46523228159580865,
+   "p_truth": 0.15911584919911942,
+   "minutes": 2.856666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.038,
+     "minutes": 0.42,
+     "p_truth": 0.2844
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.518,
+     "minutes": 0.81,
+     "p_truth": 0.2322
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.079,
+     "minutes": 1.23,
+     "p_truth": 0.205
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.041,
+     "minutes": 2.06,
+     "p_truth": 0.1924
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.072,
+     "minutes": 2.46,
+     "p_truth": 0.1567
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.069,
+     "minutes": 2.86,
+     "p_truth": 0.1591
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.9484823578582504,
+   "p_truth": 0.05151764214174969,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.058,
+     "minutes": 0.42,
+     "p_truth": 0.5079
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.349,
+     "minutes": 0.81,
+     "p_truth": 0.6346
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.521,
+     "minutes": 1.23,
+     "p_truth": 0.0515
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.8271984489437335,
+   "p_truth": 0.8271984489437335,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.049,
+     "minutes": 0.42,
+     "p_truth": 0.546
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.395,
+     "minutes": 0.83,
+     "p_truth": 0.3506
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.187,
+     "minutes": 1.23,
+     "p_truth": 0.5031
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.611,
+     "minutes": 1.63,
+     "p_truth": 0.5297
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.266,
+     "minutes": 2.02,
+     "p_truth": 0.3964
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.222,
+     "minutes": 2.44,
+     "p_truth": 0.8272
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.9960478742236616,
+   "p_truth": 0.9960478742236616,
+   "minutes": 1.6266666666666665,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.032,
+     "minutes": 0.42,
+     "p_truth": 0.7036
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.684,
+     "minutes": 0.81,
+     "p_truth": 0.6804
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.88,
+     "minutes": 1.21,
+     "p_truth": 0.9683
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.198,
+     "minutes": 1.63,
+     "p_truth": 0.996
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9999648776187269,
+   "p_truth": 3.512234829276504e-05,
+   "minutes": 0.4166666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.026,
+     "minutes": 0.42,
+     "p_truth": 0.0
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.5521220477859151,
+   "p_truth": 0.447877952214085,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.035,
+     "minutes": 0.42,
+     "p_truth": 0.4694
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.253,
+     "minutes": 0.83,
+     "p_truth": 0.6246
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.146,
+     "minutes": 1.23,
+     "p_truth": 0.6294
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.219,
+     "minutes": 1.63,
+     "p_truth": 0.5817
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.38,
+     "minutes": 2.04,
+     "p_truth": 0.5023
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.391,
+     "minutes": 2.44,
+     "p_truth": 0.4479
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.9932122130905335,
+   "p_truth": 0.9932122130905335,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.038,
+     "minutes": 0.42,
+     "p_truth": 0.2587
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.024,
+     "minutes": 0.83,
+     "p_truth": 0.7085
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.322,
+     "minutes": 1.23,
+     "p_truth": 0.9932
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.7153349152538625,
+   "p_truth": 0.7153349152538625,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.993,
+     "minutes": 0.42,
+     "p_truth": 0.6317
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.121,
+     "minutes": 0.83,
+     "p_truth": 0.7351
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.044,
+     "minutes": 1.25,
+     "p_truth": 0.5675
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.27,
+     "minutes": 1.65,
+     "p_truth": 0.7138
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.036,
+     "minutes": 2.04,
+     "p_truth": 0.6953
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.052,
+     "minutes": 2.44,
+     "p_truth": 0.7153
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.6324901341812773,
+   "p_truth": 0.15301086994626717,
+   "minutes": 2.0433333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.031,
+     "minutes": 0.42,
+     "p_truth": 0.1994
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.359,
+     "minutes": 0.81,
+     "p_truth": 0.0909
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.362,
+     "minutes": 1.23,
+     "p_truth": 0.0589
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.355,
+     "minutes": 1.65,
+     "p_truth": 0.0914
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.278,
+     "minutes": 2.04,
+     "p_truth": 0.153
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.8667377888256069,
+   "p_truth": 0.1332605439639039,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.021,
+     "minutes": 0.42,
+     "p_truth": 0.3839
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.239,
+     "minutes": 0.83,
+     "p_truth": 0.1333
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.9505195428964742,
+   "p_truth": 0.9505195428964742,
+   "minutes": 0.8133333333333332,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.987,
+     "minutes": 0.42,
+     "p_truth": 0.8396
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.134,
+     "minutes": 0.81,
+     "p_truth": 0.9505
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8670552426341158,
+   "p_truth": 0.8670552426341158,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.0,
+     "minutes": 0.42,
+     "p_truth": 0.4732
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.212,
+     "minutes": 0.83,
+     "p_truth": 0.8671
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.7005545230200768,
+   "p_truth": 0.2994454769799233,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.029,
+     "minutes": 0.42,
+     "p_truth": 0.3941
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.149,
+     "minutes": 0.83,
+     "p_truth": 0.3926
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.188,
+     "minutes": 1.23,
+     "p_truth": 0.2786
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.223,
+     "minutes": 1.63,
+     "p_truth": 0.576
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.362,
+     "minutes": 2.04,
+     "p_truth": 0.2844
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.142,
+     "minutes": 2.44,
+     "p_truth": 0.2994
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.8212878356007457,
+   "p_truth": 0.17871216439925422,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.031,
+     "minutes": 0.42,
+     "p_truth": 0.5647
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.29,
+     "minutes": 0.83,
+     "p_truth": 0.6166
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.224,
+     "minutes": 1.23,
+     "p_truth": 0.4182
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.326,
+     "minutes": 1.65,
+     "p_truth": 0.5153
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.422,
+     "minutes": 2.04,
+     "p_truth": 0.3364
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.423,
+     "minutes": 2.44,
+     "p_truth": 0.1787
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.9463489028129368,
+   "p_truth": 0.9463489028129368,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.045,
+     "minutes": 0.42,
+     "p_truth": 0.788
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.049,
+     "minutes": 0.83,
+     "p_truth": 0.6268
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.449,
+     "minutes": 1.23,
+     "p_truth": 0.9463
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.9771685490392475,
+   "p_truth": 0.9771685490392475,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.99,
+     "minutes": 0.42,
+     "p_truth": 0.6335
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.136,
+     "minutes": 0.83,
+     "p_truth": 0.9772
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7779121082288359,
+   "p_truth": 0.22208789177116392,
+   "minutes": 1.6266666666666665,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.073,
+     "minutes": 0.42,
+     "p_truth": 0.6284
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.16,
+     "minutes": 0.83,
+     "p_truth": 0.4948
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.233,
+     "minutes": 1.23,
+     "p_truth": 0.6449
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.147,
+     "minutes": 1.63,
+     "p_truth": 0.2221
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.9826576115374859,
+   "p_truth": 0.9826576115374859,
+   "minutes": 0.8133333333333332,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.046,
+     "minutes": 0.42,
+     "p_truth": 0.8893
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.214,
+     "minutes": 0.81,
+     "p_truth": 0.9827
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.7683609403301888,
+   "p_truth": 0.23163905966981127,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.991,
+     "minutes": 0.42,
+     "p_truth": 0.3991
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.169,
+     "minutes": 0.83,
+     "p_truth": 0.5541
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.224,
+     "minutes": 1.23,
+     "p_truth": 0.4638
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.243,
+     "minutes": 1.63,
+     "p_truth": 0.4339
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.453,
+     "minutes": 2.04,
+     "p_truth": 0.355
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.393,
+     "minutes": 2.44,
+     "p_truth": 0.2316
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.9562098865530597,
+   "p_truth": 0.9562098865530597,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.021,
+     "minutes": 0.42,
+     "p_truth": 0.5121
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.207,
+     "minutes": 0.83,
+     "p_truth": 0.8742
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.051,
+     "minutes": 1.23,
+     "p_truth": 0.8013
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.083,
+     "minutes": 1.65,
+     "p_truth": 0.9562
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.839906523380645,
+   "p_truth": 0.839906523380645,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.011,
+     "minutes": 0.42,
+     "p_truth": 0.4574
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.346,
+     "minutes": 0.83,
+     "p_truth": 0.7675
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.256,
+     "minutes": 1.23,
+     "p_truth": 0.7186
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.447,
+     "minutes": 1.63,
+     "p_truth": 0.7798
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.539,
+     "minutes": 2.02,
+     "p_truth": 0.9308
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.051,
+     "minutes": 2.44,
+     "p_truth": 0.8399
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.8633734713697885,
+   "p_truth": 0.13662652863021157,
+   "minutes": 2.0233333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.034,
+     "minutes": 0.42,
+     "p_truth": 0.4372
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.164,
+     "minutes": 0.83,
+     "p_truth": 0.302
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.054,
+     "minutes": 1.23,
+     "p_truth": 0.164
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.01,
+     "minutes": 2.02,
+     "p_truth": 0.1366
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.7840773056267675,
+   "p_truth": 0.7840773056267675,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.003,
+     "minutes": 0.42,
+     "p_truth": 0.378
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.358,
+     "minutes": 0.83,
+     "p_truth": 0.2191
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.135,
+     "minutes": 1.23,
+     "p_truth": 0.3232
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.302,
+     "minutes": 1.65,
+     "p_truth": 0.6296
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.448,
+     "minutes": 2.04,
+     "p_truth": 0.8145
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.125,
+     "minutes": 2.44,
+     "p_truth": 0.7841
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.84167201744634,
+   "p_truth": 0.84167201744634,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.985,
+     "minutes": 0.42,
+     "p_truth": 0.4351
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.244,
+     "minutes": 0.83,
+     "p_truth": 0.8417
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.8557246868258062,
+   "p_truth": 0.14427531317419384,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.097,
+     "minutes": 0.42,
+     "p_truth": 0.2392
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.217,
+     "minutes": 0.83,
+     "p_truth": 0.6891
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.144,
+     "minutes": 1.23,
+     "p_truth": 0.8093
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.029,
+     "minutes": 1.65,
+     "p_truth": 0.4299
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.268,
+     "minutes": 2.04,
+     "p_truth": 0.2328
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.12,
+     "minutes": 2.44,
+     "p_truth": 0.1443
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.8159716834224646,
+   "p_truth": 0.18402831657753538,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.994,
+     "minutes": 0.42,
+     "p_truth": 0.4002
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.725,
+     "minutes": 0.83,
+     "p_truth": 0.3599
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.131,
+     "minutes": 1.25,
+     "p_truth": 0.3053
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.1,
+     "minutes": 1.65,
+     "p_truth": 0.184
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.6291219518169346,
+   "p_truth": 0.37087804818306547,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.083,
+     "minutes": 0.42,
+     "p_truth": 0.5665
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.152,
+     "minutes": 0.83,
+     "p_truth": 0.2424
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.068,
+     "minutes": 1.23,
+     "p_truth": 0.3942
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.319,
+     "minutes": 1.63,
+     "p_truth": 0.2525
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.055,
+     "minutes": 2.04,
+     "p_truth": 0.3482
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.148,
+     "minutes": 2.44,
+     "p_truth": 0.3709
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.8776471240674679,
+   "p_truth": 0.1223528759325322,
+   "minutes": 2.856666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.078,
+     "minutes": 0.42,
+     "p_truth": 0.2724
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.092,
+     "minutes": 0.83,
+     "p_truth": 0.2454
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.079,
+     "minutes": 1.23,
+     "p_truth": 0.1247
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.014,
+     "minutes": 2.06,
+     "p_truth": 0.2293
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.067,
+     "minutes": 2.46,
+     "p_truth": 0.3371
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.349,
+     "minutes": 2.86,
+     "p_truth": 0.1224
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8550494705259076,
+   "p_truth": 0.8550494705259076,
+   "minutes": 2.8366666666666664,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.058,
+     "minutes": 0.42,
+     "p_truth": 0.7076
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.131,
+     "minutes": 0.81,
+     "p_truth": 0.717
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.2,
+     "minutes": 1.23,
+     "p_truth": 0.7864
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.083,
+     "minutes": 1.63,
+     "p_truth": 0.7748
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.136,
+     "minutes": 2.04,
+     "p_truth": 0.849
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.013,
+     "minutes": 2.84,
+     "p_truth": 0.855
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.8562046466487727,
+   "p_truth": 0.8562046466487727,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.02,
+     "minutes": 0.42,
+     "p_truth": 0.5677
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.188,
+     "minutes": 0.83,
+     "p_truth": 0.6832
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.099,
+     "minutes": 1.23,
+     "p_truth": 0.8562
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.8050578851645898,
+   "p_truth": 0.8050578851645898,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.978,
+     "minutes": 0.42,
+     "p_truth": 0.5995
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.153,
+     "minutes": 0.83,
+     "p_truth": 0.6158
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.128,
+     "minutes": 1.23,
+     "p_truth": 0.8051
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.7716282497477529,
+   "p_truth": 0.22837175025224707,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.014,
+     "minutes": 0.42,
+     "p_truth": 0.4747
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.205,
+     "minutes": 0.83,
+     "p_truth": 0.6135
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.147,
+     "minutes": 1.23,
+     "p_truth": 0.3997
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.145,
+     "minutes": 1.65,
+     "p_truth": 0.4322
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.201,
+     "minutes": 2.04,
+     "p_truth": 0.2656
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.107,
+     "minutes": 2.44,
+     "p_truth": 0.2284
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.8644606152776843,
+   "p_truth": 0.13553938472231566,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.007,
+     "minutes": 0.42,
+     "p_truth": 0.4504
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.23,
+     "minutes": 0.83,
+     "p_truth": 0.741
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.105,
+     "minutes": 1.23,
+     "p_truth": 0.7758
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.06,
+     "minutes": 1.63,
+     "p_truth": 0.6635
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.11,
+     "minutes": 2.04,
+     "p_truth": 0.3478
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.173,
+     "minutes": 2.44,
+     "p_truth": 0.1355
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9197387731692295,
+   "p_truth": 0.08025714900639978,
+   "minutes": 0.8133333333333332,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.993,
+     "minutes": 0.42,
+     "p_truth": 0.204
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.117,
+     "minutes": 0.81,
+     "p_truth": 0.0803
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.9506440849380586,
+   "p_truth": 0.9506440849380586,
+   "minutes": 2.0433333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.011,
+     "minutes": 0.42,
+     "p_truth": 0.5221
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.28,
+     "minutes": 0.83,
+     "p_truth": 0.4216
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.137,
+     "minutes": 1.25,
+     "p_truth": 0.5196
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.173,
+     "minutes": 1.65,
+     "p_truth": 0.8158
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.023,
+     "minutes": 2.04,
+     "p_truth": 0.9506
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.9625811744872917,
+   "p_truth": 0.03741882551270826,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.059,
+     "minutes": 0.42,
+     "p_truth": 0.3218
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.208,
+     "minutes": 0.83,
+     "p_truth": 0.2321
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.341,
+     "minutes": 1.23,
+     "p_truth": 0.6368
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.506,
+     "minutes": 1.65,
+     "p_truth": 0.0374
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.9032893530005682,
+   "p_truth": 0.09558688793246184,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.004,
+     "minutes": 0.42,
+     "p_truth": 0.2193
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.522,
+     "minutes": 0.83,
+     "p_truth": 0.0956
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.886827450209619,
+   "p_truth": 0.11317254784763157,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.02,
+     "minutes": 0.42,
+     "p_truth": 0.4209
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.135,
+     "minutes": 0.81,
+     "p_truth": 0.3107
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.161,
+     "minutes": 1.23,
+     "p_truth": 0.1132
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8482318199685345,
+   "p_truth": 0.8482318199685345,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.021,
+     "minutes": 0.42,
+     "p_truth": 0.4754
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.214,
+     "minutes": 0.83,
+     "p_truth": 0.8482
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "A1",
+   "p_top": 0.6723400720152516,
+   "p_truth": 0.031033533358769242,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.006,
+     "minutes": 0.42,
+     "p_truth": 0.0577
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.318,
+     "minutes": 0.81,
+     "p_truth": 0.1007
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.052,
+     "minutes": 1.65,
+     "p_truth": 0.031
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.7666196864308922,
+   "p_truth": 0.7666196864308922,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.982,
+     "minutes": 0.42,
+     "p_truth": 0.1392
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.142,
+     "minutes": 0.83,
+     "p_truth": 0.1464
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.328,
+     "minutes": 1.25,
+     "p_truth": 0.3931
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.622,
+     "minutes": 1.65,
+     "p_truth": 0.6213
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.796,
+     "minutes": 2.04,
+     "p_truth": 0.2298
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.318,
+     "minutes": 2.44,
+     "p_truth": 0.7666
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9177171886890495,
+   "p_truth": 0.08228281131095048,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.031,
+     "minutes": 0.42,
+     "p_truth": 0.1887
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.075,
+     "minutes": 0.83,
+     "p_truth": 0.176
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.023,
+     "minutes": 1.23,
+     "p_truth": 0.0823
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.9207174993582689,
+   "p_truth": 0.9207174993582689,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.031,
+     "minutes": 0.42,
+     "p_truth": 0.7865
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.116,
+     "minutes": 0.83,
+     "p_truth": 0.8479
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.031,
+     "minutes": 1.23,
+     "p_truth": 0.9207
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9624117711936725,
+   "p_truth": 0.03758611962516068,
+   "minutes": 1.25,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.059,
+     "minutes": 0.42,
+     "p_truth": 0.4657
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.509,
+     "minutes": 0.83,
+     "p_truth": 0.2951
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.15,
+     "minutes": 1.25,
+     "p_truth": 0.0376
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.5722529305076811,
+   "p_truth": 0.5722529305076811,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.075,
+     "minutes": 0.42,
+     "p_truth": 0.4422
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.189,
+     "minutes": 0.83,
+     "p_truth": 0.4272
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.317,
+     "minutes": 1.23,
+     "p_truth": 0.4031
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.274,
+     "minutes": 1.63,
+     "p_truth": 0.2835
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.031,
+     "minutes": 2.04,
+     "p_truth": 0.4895
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.145,
+     "minutes": 2.44,
+     "p_truth": 0.5723
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.7082052012977276,
+   "p_truth": 0.7082052012977276,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.014,
+     "minutes": 0.42,
+     "p_truth": 0.6508
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.178,
+     "minutes": 0.81,
+     "p_truth": 0.5961
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.345,
+     "minutes": 1.23,
+     "p_truth": 0.8104
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.105,
+     "minutes": 1.65,
+     "p_truth": 0.7265
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.356,
+     "minutes": 2.04,
+     "p_truth": 0.6471
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.468,
+     "minutes": 2.44,
+     "p_truth": 0.7082
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.9878016579295695,
+   "p_truth": 0.9878016579295695,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.036,
+     "minutes": 0.42,
+     "p_truth": 0.8634
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.093,
+     "minutes": 0.83,
+     "p_truth": 0.9878
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.8853662228253976,
+   "p_truth": 0.8853662228253976,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.054,
+     "minutes": 0.42,
+     "p_truth": 0.4305
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.197,
+     "minutes": 0.83,
+     "p_truth": 0.7828
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.048,
+     "minutes": 1.23,
+     "p_truth": 0.8854
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.8612029620440254,
+   "p_truth": 0.8612029620440254,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.045,
+     "minutes": 0.42,
+     "p_truth": 0.6966
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.133,
+     "minutes": 0.83,
+     "p_truth": 0.7716
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.113,
+     "minutes": 1.25,
+     "p_truth": 0.8432
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.09,
+     "minutes": 1.65,
+     "p_truth": 0.859
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.043,
+     "minutes": 2.44,
+     "p_truth": 0.8612
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.5489496304498099,
+   "p_truth": 0.45105036955019007,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.023,
+     "minutes": 0.42,
+     "p_truth": 0.3818
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.221,
+     "minutes": 0.83,
+     "p_truth": 0.4172
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.328,
+     "minutes": 1.23,
+     "p_truth": 0.5124
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.481,
+     "minutes": 1.63,
+     "p_truth": 0.547
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.475,
+     "minutes": 2.04,
+     "p_truth": 0.5181
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.489,
+     "minutes": 2.44,
+     "p_truth": 0.4511
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8020462054137002,
+   "p_truth": 0.8020462054137002,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.034,
+     "minutes": 0.42,
+     "p_truth": 0.7617
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.199,
+     "minutes": 0.81,
+     "p_truth": 0.845
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.071,
+     "minutes": 1.23,
+     "p_truth": 0.7037
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.29,
+     "minutes": 1.63,
+     "p_truth": 0.6265
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.311,
+     "minutes": 2.04,
+     "p_truth": 0.6339
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.17,
+     "minutes": 2.44,
+     "p_truth": 0.802
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.8972729784593944,
+   "p_truth": 0.8972729784593944,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.061,
+     "minutes": 0.42,
+     "p_truth": 0.2311
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.632,
+     "minutes": 0.83,
+     "p_truth": 0.4789
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.409,
+     "minutes": 1.23,
+     "p_truth": 0.399
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.726,
+     "minutes": 1.63,
+     "p_truth": 0.5635
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.735,
+     "minutes": 2.04,
+     "p_truth": 0.8882
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.384,
+     "minutes": 2.44,
+     "p_truth": 0.8973
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.9999825705168898,
+   "p_truth": 1.7429483110364907e-05,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.005,
+     "minutes": 0.42,
+     "p_truth": 0.6897
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.837,
+     "minutes": 0.81,
+     "p_truth": 0.9488
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.196,
+     "minutes": 1.21,
+     "p_truth": 0.9224
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.376,
+     "minutes": 1.63,
+     "p_truth": 0.6942
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.884,
+     "minutes": 2.02,
+     "p_truth": 0.0463
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.229,
+     "minutes": 2.44,
+     "p_truth": 0.0
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.9922173659672144,
+   "p_truth": 0.9922173659672144,
+   "minutes": 2.0233333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.013,
+     "minutes": 0.42,
+     "p_truth": 0.8548
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.298,
+     "minutes": 0.83,
+     "p_truth": 0.8905
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.107,
+     "minutes": 1.23,
+     "p_truth": 0.9612
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.011,
+     "minutes": 2.02,
+     "p_truth": 0.9922
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7439196641149206,
+   "p_truth": 0.2560803358829305,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.01,
+     "minutes": 0.42,
+     "p_truth": 0.3695
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.161,
+     "minutes": 0.81,
+     "p_truth": 0.3709
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.145,
+     "minutes": 1.23,
+     "p_truth": 0.4548
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.367,
+     "minutes": 1.63,
+     "p_truth": 0.5963
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.435,
+     "minutes": 2.02,
+     "p_truth": 0.4041
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.345,
+     "minutes": 2.44,
+     "p_truth": 0.2561
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.8867847346914638,
+   "p_truth": 0.8867847346914638,
+   "minutes": 1.25,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.993,
+     "minutes": 0.42,
+     "p_truth": 0.4419
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.181,
+     "minutes": 0.83,
+     "p_truth": 0.7195
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.095,
+     "minutes": 1.25,
+     "p_truth": 0.8868
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.969575116973242,
+   "p_truth": 0.03042488302675806,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.039,
+     "minutes": 0.42,
+     "p_truth": 0.6928
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.14,
+     "minutes": 0.83,
+     "p_truth": 0.4512
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.337,
+     "minutes": 1.25,
+     "p_truth": 0.1719
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.17,
+     "minutes": 1.65,
+     "p_truth": 0.0304
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.7899484772752899,
+   "p_truth": 0.21005152272471,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.03,
+     "minutes": 0.42,
+     "p_truth": 0.5851
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.189,
+     "minutes": 0.83,
+     "p_truth": 0.6909
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.17,
+     "minutes": 1.23,
+     "p_truth": 0.7153
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.278,
+     "minutes": 1.65,
+     "p_truth": 0.262
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.374,
+     "minutes": 2.04,
+     "p_truth": 0.2674
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.524,
+     "minutes": 2.44,
+     "p_truth": 0.2101
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.890525178163574,
+   "p_truth": 0.10947476951449252,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.019,
+     "minutes": 0.42,
+     "p_truth": 0.3967
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.176,
+     "minutes": 0.83,
+     "p_truth": 0.1095
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.8894638139377264,
+   "p_truth": 0.11053618606227358,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.967,
+     "minutes": 0.42,
+     "p_truth": 0.3237
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.108,
+     "minutes": 0.83,
+     "p_truth": 0.4111
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.158,
+     "minutes": 1.25,
+     "p_truth": 0.1963
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.012,
+     "minutes": 1.65,
+     "p_truth": 0.1105
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.6143353629468383,
+   "p_truth": 0.6143353629468383,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.019,
+     "minutes": 0.42,
+     "p_truth": 0.6973
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.265,
+     "minutes": 0.83,
+     "p_truth": 0.655
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.16,
+     "minutes": 1.23,
+     "p_truth": 0.5528
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.257,
+     "minutes": 1.65,
+     "p_truth": 0.6899
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.246,
+     "minutes": 2.04,
+     "p_truth": 0.6006
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.176,
+     "minutes": 2.44,
+     "p_truth": 0.6143
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8415437247563223,
+   "p_truth": 0.8415437247563223,
+   "minutes": 0.8133333333333332,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.017,
+     "minutes": 0.42,
+     "p_truth": 0.7393
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.091,
+     "minutes": 0.81,
+     "p_truth": 0.8415
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.9866808122422362,
+   "p_truth": 0.9866808122422362,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.995,
+     "minutes": 0.42,
+     "p_truth": 0.8589
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.145,
+     "minutes": 0.83,
+     "p_truth": 0.9867
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.5330888351562235,
+   "p_truth": 0.4669111648437764,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.013,
+     "minutes": 0.42,
+     "p_truth": 0.4633
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.201,
+     "minutes": 0.83,
+     "p_truth": 0.6188
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.152,
+     "minutes": 1.23,
+     "p_truth": 0.7447
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.078,
+     "minutes": 1.63,
+     "p_truth": 0.6249
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.133,
+     "minutes": 2.04,
+     "p_truth": 0.5184
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.102,
+     "minutes": 2.44,
+     "p_truth": 0.4669
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9091852053387195,
+   "p_truth": 0.09081467108891915,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.078,
+     "minutes": 0.42,
+     "p_truth": 0.5093
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.182,
+     "minutes": 0.83,
+     "p_truth": 0.0908
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7052931085988399,
+   "p_truth": 0.2947068914011601,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.03,
+     "minutes": 0.42,
+     "p_truth": 0.2894
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.147,
+     "minutes": 0.83,
+     "p_truth": 0.5423
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.313,
+     "minutes": 1.23,
+     "p_truth": 0.3728
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.18,
+     "minutes": 1.65,
+     "p_truth": 0.2892
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.556,
+     "minutes": 2.04,
+     "p_truth": 0.3627
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.519,
+     "minutes": 2.44,
+     "p_truth": 0.2947
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.5455794164179413,
+   "p_truth": 0.5455794164179413,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.977,
+     "minutes": 0.42,
+     "p_truth": 0.6769
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.175,
+     "minutes": 0.83,
+     "p_truth": 0.3359
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.126,
+     "minutes": 1.23,
+     "p_truth": 0.3018
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.084,
+     "minutes": 1.65,
+     "p_truth": 0.4102
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.202,
+     "minutes": 2.04,
+     "p_truth": 0.4345
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.181,
+     "minutes": 2.44,
+     "p_truth": 0.5456
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.9532087682148207,
+   "p_truth": 0.9532087682148207,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.983,
+     "minutes": 0.42,
+     "p_truth": 0.9223
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.044,
+     "minutes": 0.81,
+     "p_truth": 0.9274
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.056,
+     "minutes": 1.23,
+     "p_truth": 0.9532
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.8528335422162467,
+   "p_truth": 0.8528335422162467,
+   "minutes": 1.6466666666666667,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.019,
+     "minutes": 0.42,
+     "p_truth": 0.5813
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.099,
+     "minutes": 0.83,
+     "p_truth": 0.6736
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.079,
+     "minutes": 1.23,
+     "p_truth": 0.6456
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.146,
+     "minutes": 1.65,
+     "p_truth": 0.8528
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.8675003038545718,
+   "p_truth": 0.13249969461237,
+   "minutes": 1.6266666666666665,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.027,
+     "minutes": 0.42,
+     "p_truth": 0.4079
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.155,
+     "minutes": 0.83,
+     "p_truth": 0.272
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.113,
+     "minutes": 1.23,
+     "p_truth": 0.3098
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.286,
+     "minutes": 1.63,
+     "p_truth": 0.1325
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7699088114813231,
+   "p_truth": 0.23009118851867685,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.011,
+     "minutes": 0.42,
+     "p_truth": 0.2385
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.139,
+     "minutes": 0.81,
+     "p_truth": 0.1921
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.133,
+     "minutes": 1.23,
+     "p_truth": 0.1706
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 8,
+     "eig_bits": 0.041,
+     "minutes": 2.02,
+     "p_truth": 0.2321
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.032,
+     "minutes": 2.44,
+     "p_truth": 0.2301
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.8240397869270919,
+   "p_truth": 0.8240397869270919,
+   "minutes": 1.6266666666666665,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.09,
+     "minutes": 0.42,
+     "p_truth": 0.5331
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.204,
+     "minutes": 0.83,
+     "p_truth": 0.5273
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.259,
+     "minutes": 1.23,
+     "p_truth": 0.4952
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.267,
+     "minutes": 1.63,
+     "p_truth": 0.824
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7806636214318466,
+   "p_truth": 0.2193363785681533,
+   "minutes": 2.0433333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.053,
+     "minutes": 0.42,
+     "p_truth": 0.5645
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.129,
+     "minutes": 0.83,
+     "p_truth": 0.462
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.175,
+     "minutes": 1.25,
+     "p_truth": 0.4052
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.162,
+     "minutes": 1.65,
+     "p_truth": 0.248
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.052,
+     "minutes": 2.04,
+     "p_truth": 0.2193
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A1",
+   "p_top": 0.9121729559434377,
+   "p_truth": 0.9121729559434377,
+   "minutes": 1.23,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.998,
+     "minutes": 0.42,
+     "p_truth": 0.7559
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.294,
+     "minutes": 0.81,
+     "p_truth": 0.8391
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.267,
+     "minutes": 1.23,
+     "p_truth": 0.9122
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.6625408773362044,
+   "p_truth": 0.33745912266379563,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.049,
+     "minutes": 0.42,
+     "p_truth": 0.2404
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.147,
+     "minutes": 0.83,
+     "p_truth": 0.4107
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.224,
+     "minutes": 1.23,
+     "p_truth": 0.3346
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.161,
+     "minutes": 1.63,
+     "p_truth": 0.5519
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.24,
+     "minutes": 2.04,
+     "p_truth": 0.4532
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.243,
+     "minutes": 2.44,
+     "p_truth": 0.3375
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.6609113085339285,
+   "p_truth": 0.3390886914660715,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.978,
+     "minutes": 0.42,
+     "p_truth": 0.6023
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.192,
+     "minutes": 0.83,
+     "p_truth": 0.5906
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.33,
+     "minutes": 1.23,
+     "p_truth": 0.6121
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.221,
+     "minutes": 1.63,
+     "p_truth": 0.5799
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.295,
+     "minutes": 2.04,
+     "p_truth": 0.37
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.579,
+     "minutes": 2.44,
+     "p_truth": 0.3391
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.7682958184448341,
+   "p_truth": 0.23170418155516592,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.025,
+     "minutes": 0.42,
+     "p_truth": 0.5582
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.289,
+     "minutes": 0.81,
+     "p_truth": 0.5967
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.503,
+     "minutes": 1.21,
+     "p_truth": 0.8374
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.297,
+     "minutes": 1.63,
+     "p_truth": 0.9417
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.041,
+     "minutes": 2.02,
+     "p_truth": 0.8652
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.075,
+     "minutes": 2.44,
+     "p_truth": 0.2317
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.970840597918366,
+   "p_truth": 0.02915938344976484,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.98,
+     "minutes": 0.42,
+     "p_truth": 0.3365
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.322,
+     "minutes": 0.83,
+     "p_truth": 0.0292
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.6823572347520812,
+   "p_truth": 0.00951546033750718,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.06,
+     "minutes": 0.42,
+     "p_truth": 0.0854
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.424,
+     "minutes": 0.81,
+     "p_truth": 0.0098
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.167,
+     "minutes": 1.23,
+     "p_truth": 0.0076
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.182,
+     "minutes": 1.63,
+     "p_truth": 0.009
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.13,
+     "minutes": 2.04,
+     "p_truth": 0.0092
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.068,
+     "minutes": 2.44,
+     "p_truth": 0.0095
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.9216151281721251,
+   "p_truth": 0.07838400464266443,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.015,
+     "minutes": 0.42,
+     "p_truth": 0.3046
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.148,
+     "minutes": 0.83,
+     "p_truth": 0.0784
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A1",
+   "p_top": 0.5954658632803717,
+   "p_truth": 0.40453413671962846,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.056,
+     "minutes": 0.42,
+     "p_truth": 0.512
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.253,
+     "minutes": 0.83,
+     "p_truth": 0.4078
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.273,
+     "minutes": 1.23,
+     "p_truth": 0.6534
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.203,
+     "minutes": 1.63,
+     "p_truth": 0.6368
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.37,
+     "minutes": 2.04,
+     "p_truth": 0.3958
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.352,
+     "minutes": 2.44,
+     "p_truth": 0.4045
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.8535928981185814,
+   "p_truth": 0.1464070931004093,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.017,
+     "minutes": 0.42,
+     "p_truth": 0.2351
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.355,
+     "minutes": 0.83,
+     "p_truth": 0.1464
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.7962928968834916,
+   "p_truth": 0.20370710311639534,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.992,
+     "minutes": 0.42,
+     "p_truth": 0.335
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.217,
+     "minutes": 0.81,
+     "p_truth": 0.5514
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.654,
+     "minutes": 1.21,
+     "p_truth": 0.4612
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.741,
+     "minutes": 1.61,
+     "p_truth": 0.3161
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.772,
+     "minutes": 2.02,
+     "p_truth": 0.1604
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.512,
+     "minutes": 2.44,
+     "p_truth": 0.2037
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.9553110399011643,
+   "p_truth": 0.04468896009883564,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.983,
+     "minutes": 0.42,
+     "p_truth": 0.6541
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.154,
+     "minutes": 0.83,
+     "p_truth": 0.3358
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.248,
+     "minutes": 1.25,
+     "p_truth": 0.3308
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.32,
+     "minutes": 1.65,
+     "p_truth": 0.2321
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.145,
+     "minutes": 2.04,
+     "p_truth": 0.1856
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.131,
+     "minutes": 2.44,
+     "p_truth": 0.0447
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B1",
+   "p_top": 0.6027781660042704,
+   "p_truth": 0.6027781660042704,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.998,
+     "minutes": 0.42,
+     "p_truth": 0.2183
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.17,
+     "minutes": 0.81,
+     "p_truth": 0.1846
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.147,
+     "minutes": 1.23,
+     "p_truth": 0.5196
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.202,
+     "minutes": 1.63,
+     "p_truth": 0.7216
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.074,
+     "minutes": 2.04,
+     "p_truth": 0.6399
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.086,
+     "minutes": 2.44,
+     "p_truth": 0.6028
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.9291222705398884,
+   "p_truth": 0.0708777294601117,
+   "minutes": 2.0433333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.043,
+     "minutes": 0.42,
+     "p_truth": 0.3299
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.111,
+     "minutes": 0.83,
+     "p_truth": 0.1757
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.032,
+     "minutes": 1.23,
+     "p_truth": 0.2037
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.112,
+     "minutes": 1.63,
+     "p_truth": 0.1685
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.057,
+     "minutes": 2.04,
+     "p_truth": 0.0709
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.6420329317222889,
+   "p_truth": 0.35796706827771096,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.002,
+     "minutes": 0.42,
+     "p_truth": 0.5929
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.196,
+     "minutes": 0.83,
+     "p_truth": 0.5707
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.241,
+     "minutes": 1.25,
+     "p_truth": 0.3236
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.315,
+     "minutes": 1.65,
+     "p_truth": 0.4633
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.34,
+     "minutes": 2.04,
+     "p_truth": 0.4774
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.362,
+     "minutes": 2.44,
+     "p_truth": 0.358
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.9233971944283053,
+   "p_truth": 0.07660280557169487,
+   "minutes": 2.4399999999999995,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.021,
+     "minutes": 0.42,
+     "p_truth": 0.7089
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.168,
+     "minutes": 0.83,
+     "p_truth": 0.3994
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.611,
+     "minutes": 1.23,
+     "p_truth": 0.2412
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.629,
+     "minutes": 1.63,
+     "p_truth": 0.1322
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.446,
+     "minutes": 2.02,
+     "p_truth": 0.0411
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.146,
+     "minutes": 2.44,
+     "p_truth": 0.0766
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8836527303897411,
+   "p_truth": 0.8836527303897411,
+   "minutes": 0.8333333333333334,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.959,
+     "minutes": 0.42,
+     "p_truth": 0.6106
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.216,
+     "minutes": 0.83,
+     "p_truth": 0.8837
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "A2",
+   "p_top": 0.7269346603393464,
+   "p_truth": 0.00043538365706038816,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 1.013,
+     "minutes": 0.42,
+     "p_truth": 0.0231
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.355,
+     "minutes": 0.81,
+     "p_truth": 0.0011
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.288,
+     "minutes": 1.23,
+     "p_truth": 0.0008
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.308,
+     "minutes": 1.63,
+     "p_truth": 0.0007
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.219,
+     "minutes": 2.04,
+     "p_truth": 0.0006
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.289,
+     "minutes": 2.44,
+     "p_truth": 0.0004
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.733534119295696,
+   "p_truth": 0.266465880704304,
+   "minutes": 2.44,
+   "steps": [
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.991,
+     "minutes": 0.42,
+     "p_truth": 0.5292
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.14,
+     "minutes": 0.83,
+     "p_truth": 0.588
+    },
+    {
+     "experiment": "sel-NOESY 1H 1.22 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.177,
+     "minutes": 1.23,
+     "p_truth": 0.6772
+    },
+    {
+     "experiment": "sel-NOESY 1H 0.78 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.177,
+     "minutes": 1.63,
+     "p_truth": 0.6666
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 400 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.179,
+     "minutes": 2.04,
+     "p_truth": 0.3463
+    },
+    {
+     "experiment": "sel-NOESY 1H 5.31 ppm, 200 ms",
+     "kind": "noesy",
+     "ns": 2,
+     "eig_bits": 0.195,
+     "minutes": 2.44,
+     "p_truth": 0.2665
+    }
+   ]
+  }
+ ]
+}
