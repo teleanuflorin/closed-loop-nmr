@@ -5,7 +5,9 @@ ChefNMR2 repository. Every follow-up TOCSY and NOESY here is simulated with Spyn
 
 > **Corrected proton names, 2026-12-29.** `cases/<id>/case.json`, `runs.json` and `log.txt` are the runs repeated after the CH2
 > naming fault of [`LABEL_FIX.md`](../LABEL_FIX.md) was corrected; the runs before it are in the Git history at commit `e060a75`.
-> The figures in `figures/` and `summary_ten_cases.pdf` still show the old runs.
+> The figures in `figures/` were redrawn from the corrected runs with `code/make_case_figure.py` and `code/make_summary_figures.py`.
+> `summary_ten_cases.pdf`, the typeset two-page summary of 2026-12-24, was not made by a script here and still shows the old
+> figures and numbers (98 / 94 / 86 % right instead of 98 / 93 / 85).
 
 ## Default for real samples: average over the 1H assignment
 The loop treats the 1H assignment as uncertain by default. `code/run_case.py` therefore runs only the `aware` mode

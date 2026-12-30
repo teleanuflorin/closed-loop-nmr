@@ -1,0 +1,25 @@
+assignment,snr,run,cases,right,wrong,stereo_right,stereo_wrong,change_right,change_stereo_right,min_pooled,min_geomean
+known,1000.0,corrected main runs,10,97.8,0.35,91.73,0.45,,,0.836,0.659
+known,1000.0,no relaxation,10,98.0,0.25,91.83,0.35,,,0.835,0.661
+known,1000.0,relaxation in samples only,10,98.13,0.2,92.22,0.3,+0.1 (-0.4 to +0.7),+0.4 (-0.3 to +1.1),0.835,0.661
+known,1000.0,relaxation in both,10,98.15,0.3,92.33,0.4,+0.1 (-0.3 to +0.7),+0.5 (-0.1 to +1.1),0.835,0.663
+known,100.0,corrected main runs,10,93.05,0.5,80.62,0.6,,,2.424,1.944
+known,100.0,no relaxation,10,92.75,0.4,80.22,0.5,,,2.422,1.945
+known,100.0,relaxation in samples only,10,93.1,0.45,80.47,0.5,+0.4 (-0.8 to +1.6),+0.2 (-1.1 to +1.6),2.424,1.936
+known,100.0,relaxation in both,10,93.85,0.3,81.07,0.35,+1.1 (+0.1 to +2.2),+0.9 (-0.4 to +2.1),2.422,1.927
+known,30.0,corrected main runs,10,85.2,0.1,62.2,0.1,,,17.101,6.86
+known,30.0,no relaxation,10,85.38,0.1,62.3,0.2,,,17.172,6.9
+known,30.0,relaxation in samples only,10,85.67,0.05,63.23,0.15,+0.3 (-0.6 to +1.2),+0.9 (-0.0 to +1.9),17.408,6.847
+known,30.0,relaxation in both,10,85.75,0.05,63.02,0.0,+0.4 (-0.8 to +1.6),+0.7 (-0.4 to +1.9),17.287,6.712
+averaged,1000.0,corrected main runs,10,93.18,1.62,81.57,2.3,,,1.054,0.826
+averaged,1000.0,no relaxation,10,92.83,1.32,81.0,2.15,,,1.056,0.821
+averaged,1000.0,relaxation in samples only,10,93.27,1.5,81.92,2.38,+0.4 (-0.6 to +1.5),+0.9 (-0.2 to +2.0),1.055,0.829
+averaged,1000.0,relaxation in both,10,93.78,1.33,82.3,2.08,+0.9 (-0.2 to +2.2),+1.3 (+0.0 to +2.6),1.054,0.809
+averaged,100.0,corrected main runs,10,87.23,1.48,67.82,2.9,,,3.173,2.218
+averaged,100.0,no relaxation,10,86.9,1.23,67.82,2.77,,,3.089,2.199
+averaged,100.0,relaxation in samples only,10,87.15,0.67,69.02,1.67,+0.2 (-1.2 to +1.7),+1.2 (-0.4 to +2.8),3.3,2.226
+averaged,100.0,relaxation in both,10,87.27,0.87,67.98,2.02,+0.4 (-1.2 to +2.0),+0.2 (-1.5 to +1.8),3.217,2.223
+averaged,30.0,corrected main runs,10,79.55,0.45,52.23,0.52,,,16.403,6.377
+averaged,30.0,no relaxation,10,78.58,0.3,50.87,0.57,,,16.24,6.094
+averaged,30.0,relaxation in samples only,10,77.98,0.38,51.12,0.72,-0.6 (-2.0 to +0.8),+0.2 (-1.4 to +1.9),16.09,6.311
+averaged,30.0,relaxation in both,10,78.05,0.22,51.4,0.53,-0.5 (-2.0 to +0.9),+0.5 (-1.1 to +2.1),15.72,6.071

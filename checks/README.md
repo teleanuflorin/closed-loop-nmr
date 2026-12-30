@@ -9,5 +9,11 @@ How far the results can be trusted. Everything here is simulated.
 | `ring_shapes/` | what more 3D shapes per candidate are worth for stereochemistry |
 | `confidence/` | what a stated probability is worth: calibration, intervals, a fixed set of experiments for comparison, noise of the ranking |
 | `twin_control/` | two exactly identical candidates, which no experiment may separate |
+| `convergence/` | how much of a result comes from the finite number of parameter draws |
+| `relaxation/` | what the missing relaxation during the TOCSY mixing costs |
 
 All of them use the ten cases in `../chefnmr2_ten_cases/`, except `twin_control/` (taxane-004) and the ester scripts in `confidence/ranking_noise/`.
+
+All of them were repeated with the corrected CH2 proton names of [`LABEL_FIX.md`](../LABEL_FIX.md), except `twin_control/`, whose runs cannot be repeated with the
+code kept here; its README says what the correction does to its numbers. Test 2 of `extra_tests/` is the superseded version of `right_structure_missing/` and keeps
+the old names on purpose.
