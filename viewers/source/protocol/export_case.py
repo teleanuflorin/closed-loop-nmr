@@ -3,6 +3,9 @@
     python viewers/source/protocol/export_case.py chefnmr2_ten_cases/cases/SpecTeach-190 [--workers 4]     writes viewers/data/SpecTeach-190.json
     python viewers/source/protocol/export_case.py taxane004                                                the 5-OAc / 7-OAc x alpha / beta case
 
+The taxane page replays the run of Fig. 2 of the paper (sample 40, see FIG2 below), not the single run on the case's own ground-truth sample
+that examples/results/taxane004_stereo_protocol/ holds; that one is still there and is quoted in examples/README.md.
+
 The predictions are those of the published runs (assignment known, 1000 TOCSY and 1600 NOESY draws per hypothesis, same seeds), rounded to
 1e-4 and 4e-5 protons (coarser only for the large integral of the excited signal), far below the model error. check_viewers.js repeats the stored updates with them and compares the odds.
 """
@@ -18,6 +21,9 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit.Chem.Draw import rdMolDraw2D
 PER = 50                                             # simulated samples per constitution in run_case.py
+FIG2 = 40                                            # the taxane page replays the sample of Fig. 2 of the paper: sample 40 of the 50
+                                                     # "as predicted" samples (design_tocsy_noesy.truth_draw with seed [13, candidate, 40]),
+                                                     # run again by examples/rerun_fig2_sample.py, which keeps the measured values
 STEP = {"T": 1e-4, "N": 4e-5}
 WIN = 0.11                                           # half width (ppm) kept around each multiplet
 
@@ -115,14 +121,14 @@ def load_taxane(pool, workers):
     flat = [Chem.MolToSmiles(Chem.MolFromSmiles(c["smiles"]), isomericSmiles=False) for c in case["candidates"]]; k0 = [int(np.flatnonzero(cls == k)[0]) for k in range(cls.max() + 1)]
     col = F.colours(cls.tolist(), tr); ms = F.aligned([flat[i] for i in k0], flat[tr]); runs = []
     for snr in (1000, 100):
-        r = json.load(open(ROOT / f"examples/results/taxane004_stereo_protocol/run_snr{snr}.json")); runs.append({"snr": snr, "steps": r["steps"]})
+        r = json.load(open(ROOT / f"examples/results/taxane004_tocsy_noesy/run_fig2_snr{snr}.json")); runs.append({"snr": snr, "steps": r["steps"]})
     votes = [3, 1] if case["candidates"][k0[0]]["prior"] > case["candidates"][k0[1]]["prior"] else [1, 3]
     info = {"id": "taxane-004", "title": "abeo-taxusin", "formula": "C28H40O9", "h": [[p["ppm"], p.get("nH", ""), p.get("mult", "")] for p in case["measured_peaks"]], "c": [p["ppm"] for p in case.get("measured_peaks_13C", [])], "n_valid": 19,
             "figure": "../examples/summary_figure/taxane004_protocol_results.png", "summary": None,
             "cons": [{"name": case["candidates"][i]["name"].split("-")[0][:1] + "-OAc", "smiles": flat[i], "votes": votes[k], "color": col[k], "svg": svg(ms[k][0], [] if k == cls[tr] else ms[k][1], col[k])} for k, i in enumerate(k0)]}
     cfg = {"taxane": 1, "case": case, "cons": None, "alts": alts}
     ma = selexp.Library(D.sub(case, "tocsy")).model_abs
-    return cfg, info, cls, T, N, tr, {i: case["truth"]["seed"] for i in range(len(cls))}, runs, [c["name"].replace(" (reported)", "") for c in case["candidates"]], ma
+    return cfg, info, cls, T, N, tr, {i: [13, i, FIG2] for i in range(len(cls))}, runs, [c["name"].replace(" (reported)", "") for c in case["candidates"]], ma
 
 
 def main():
