@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper below and this repository."
+title: "closed-loop-nmr: an adaptive Bayesian loop of NMR experiments over AI structure candidates"
+abstract: "Code, simulated and measured results, and step-by-step browser pages of the paper named under preferred-citation."
+type: software
+authors:
+  - family-names: Teleanu
+    given-names: Florin
+  - family-names: Seetharam
+    given-names: Kushal
+  - family-names: Arthanari
+    given-names: Haribabu
+  - family-names: Jerschow
+    given-names: Alexej
+license: MIT
+repository-code: "https://github.com/teleanuflorin/closed-loop-nmr"
+preferred-citation:
+  type: article
+  title: "Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments"
+  year: 2026
+  authors:
+    - family-names: Teleanu
+      given-names: Florin
+    - family-names: Seetharam
+      given-names: Kushal
+    - family-names: Arthanari
+      given-names: Haribabu
+    - family-names: Jerschow
+      given-names: Alexej

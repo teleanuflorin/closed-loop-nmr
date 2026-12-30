@@ -1,4 +1,7 @@
-# Closing the loop between AI structure prediction and NMR experiments
+# Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments
+
+The code, results and step-by-step pages of the paper of that title, by Florin Teleanu, Kushal Seetharam, Haribabu Arthanari and
+Alexej Jerschow. The paper is not posted yet, so there is no link to it here.
 
 [ChefNMR2](https://github.com/ml-struct-bio/chefnmr2) proposes candidate structures from 1D ¹H and ¹³C peak lists. When no candidate clearly wins, this code
 
@@ -157,6 +160,12 @@ The loop may add scans to an experiment it has already measured. All stored resu
 - **Your own molecule:** `real_sample/README.md` goes from a peak list and ChefNMR2 candidates to the next experiment, and reads Bruker spectra. It has only been tested on synthetic files.
 - **Rebuild a page:** `python viewers/source/protocol/export_case.py chefnmr2_ten_cases/cases/<id>` (or `taxane004`), then `python viewers/source/protocol/make_viewers.py`. This takes up to about 15 minutes per case. `node viewers/source/protocol/check_viewers.js` repeats the stored runs with the code inside the pages and compares the odds. A page's data holds the runs of one export, so old and new runs are never mixed in one page; `python viewers/source/protocol/add_assignment.py` adds the assignment to a data file exported before it existed, and a new export writes it already.
 - **Large files:** the prediction libraries (`library.npz`, `fine.npz`) are not stored. The scripts rebuild them.
+
+## How to cite
+
+Until the paper is posted, cite it as Florin Teleanu, Kushal Seetharam, Haribabu Arthanari and Alexej Jerschow, "Beyond AI
+structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments" (2026), and this repository by its
+address. [CITATION.cff](CITATION.cff) holds the same in machine-readable form.
 
 ## Licence
 
