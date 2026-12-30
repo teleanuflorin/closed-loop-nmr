@@ -1,0 +1,28 @@
+{
+ "snr1000_candidate": {
+  "kinds": {
+   "noesy": {
+    "best_rate": 2.493,
+    "best_rate_bits": 1.039,
+    "best_rate_label": "sel-NOESY 1H 1.22 ppm, 400 ms",
+    "most_bits": 1.039,
+    "most_bits_min": 0.42,
+    "most_bits_label": "sel-NOESY 1H 1.22 ppm, 400 ms"
+   }
+  },
+  "per_n_t1": {}
+ },
+ "snr1000_constitution": {
+  "kinds": {
+   "noesy": {
+    "best_rate": 2.227,
+    "best_rate_bits": 0.928,
+    "best_rate_label": "sel-NOESY 1H 5.31 ppm, 400 ms",
+    "most_bits": 0.928,
+    "most_bits_min": 0.42,
+    "most_bits_label": "sel-NOESY 1H 5.31 ppm, 400 ms"
+   }
+  },
+  "per_n_t1": {}
+ }
+}

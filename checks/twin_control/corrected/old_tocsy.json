@@ -1,0 +1,356 @@
+{
+ "summary": {
+  "snr": 1000.0,
+  "kinds": [
+   "tocsy"
+  ],
+  "replicates": 8,
+  "decided": 0,
+  "decided_right": 0,
+  "top_right": 3,
+  "median_minutes": 0.8791111111111112,
+  "mean_p_truth": 0.3906624704952902,
+  "constitution_right": 8,
+  "kinds_used": {
+   "tocsy": 33
+  }
+ },
+ "runs": [
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.8284565026191099,
+   "p_truth": 0.8284565026191099,
+   "minutes": 1.0982222222222224,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.129,
+     "minutes": 0.22,
+     "p_truth": 0.5331
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.233,
+     "minutes": 0.44,
+     "p_truth": 0.6495
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.18,
+     "minutes": 0.66,
+     "p_truth": 0.7326
+    },
+    {
+     "experiment": "sel-TOCSY 1H 0.78 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.212,
+     "minutes": 0.88,
+     "p_truth": 0.7289
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.194,
+     "minutes": 1.1,
+     "p_truth": 0.8285
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.5963719191498446,
+   "p_truth": 0.4036280808501554,
+   "minutes": 1.3186666666666667,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.095,
+     "minutes": 0.22,
+     "p_truth": 0.4518
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.167,
+     "minutes": 0.44,
+     "p_truth": 0.3683
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.259,
+     "minutes": 0.66,
+     "p_truth": 0.4775
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.614,
+     "minutes": 0.88,
+     "p_truth": 0.4042
+    },
+    {
+     "experiment": "sel-TOCSY 1H 0.78 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.604,
+     "minutes": 1.1,
+     "p_truth": 0.4039
+    },
+    {
+     "experiment": "sel-TOCSY 1H 0.78 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.606,
+     "minutes": 1.32,
+     "p_truth": 0.4036
+    }
+   ]
+  },
+  {
+   "truth": "A1",
+   "top": "A2",
+   "p_top": 0.6278998962316273,
+   "p_truth": 0.3721001037683727,
+   "minutes": 0.8791111111111112,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.098,
+     "minutes": 0.22,
+     "p_truth": 0.3952
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.08,
+     "minutes": 0.44,
+     "p_truth": 0.3391
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.077,
+     "minutes": 0.66,
+     "p_truth": 0.3627
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.101,
+     "minutes": 0.88,
+     "p_truth": 0.3721
+    }
+   ]
+  },
+  {
+   "truth": "A2",
+   "top": "A2",
+   "p_top": 0.6247054169566407,
+   "p_truth": 0.6247054169566407,
+   "minutes": 0.8791111111111112,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.069,
+     "minutes": 0.22,
+     "p_truth": 0.5884
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.082,
+     "minutes": 0.44,
+     "p_truth": 0.5405
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.033,
+     "minutes": 0.66,
+     "p_truth": 0.5517
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.054,
+     "minutes": 0.88,
+     "p_truth": 0.6247
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B1",
+   "p_top": 0.9279142635654644,
+   "p_truth": 0.0720857364345356,
+   "minutes": 0.8791111111111112,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.06,
+     "minutes": 0.22,
+     "p_truth": 0.5106
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.335,
+     "minutes": 0.44,
+     "p_truth": 0.1458
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.125,
+     "minutes": 0.66,
+     "p_truth": 0.1974
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.128,
+     "minutes": 0.88,
+     "p_truth": 0.0721
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.950157851969611,
+   "p_truth": 0.049842148030388965,
+   "minutes": 0.66,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.074,
+     "minutes": 0.22,
+     "p_truth": 0.4119
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.193,
+     "minutes": 0.44,
+     "p_truth": 0.2872
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.143,
+     "minutes": 0.66,
+     "p_truth": 0.0498
+    }
+   ]
+  },
+  {
+   "truth": "B2",
+   "top": "B2",
+   "p_top": 0.7608120733812983,
+   "p_truth": 0.7608120733812983,
+   "minutes": 0.8791111111111112,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.081,
+     "minutes": 0.22,
+     "p_truth": 0.4312
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.113,
+     "minutes": 0.44,
+     "p_truth": 0.6952
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.076,
+     "minutes": 0.66,
+     "p_truth": 0.6048
+    },
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.114,
+     "minutes": 0.88,
+     "p_truth": 0.7608
+    }
+   ]
+  },
+  {
+   "truth": "B1",
+   "top": "B2",
+   "p_top": 0.9863302980781802,
+   "p_truth": 0.0136697019218199,
+   "minutes": 0.66,
+   "steps": [
+    {
+     "experiment": "sel-TOCSY 1H 5.31 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 1.082,
+     "minutes": 0.22,
+     "p_truth": 0.7335
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 40 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.192,
+     "minutes": 0.44,
+     "p_truth": 0.3079
+    },
+    {
+     "experiment": "sel-TOCSY 1H 1.22 ppm, 20 ms",
+     "kind": "tocsy",
+     "ns": 2,
+     "eig_bits": 0.322,
+     "minutes": 0.66,
+     "p_truth": 0.0137
+    }
+   ]
+  }
+ ]
+}

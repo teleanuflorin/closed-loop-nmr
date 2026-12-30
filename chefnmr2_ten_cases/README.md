@@ -47,7 +47,9 @@ unless told otherwise: every prediction averages over the plausible assignments 
 - TOCSY: isotropic mixing with the exact Spynach Hamiltonian in the 9 nearest spins (10 for the simulated samples). Vicinal couplings unknown (wide prior).
 - NOESY: full relaxation matrix, unknown correlation time, 25 % weight on other conformers.
 - Data: integrals of multiplet regions, with noise. SNR is that of a one-proton singlet in one scan (`noise_1scan` in `../loop/selexp.py`), as for taxane-004.
-- At most 4 TOCSY, then NOESY. Stops at 0.99 for one stereoisomer; no new experiment is started after 1 h.
+- At most 4 TOCSY, then NOESY. Stops at 0.99 for one stereoisomer; no new experiment is started after 1 h. A stage also ends when
+  the experiment **ranked first** by bits per minute promises less than 0.005 bit; the other options are not checked, which ends about 3 % of
+  the runs earlier than a full check would (`../checks/stop_rule/`). Every stored result rests on this rule.
 - Up to 4 stereoisomers per structure, votes split equally. The reported one is always included.
 - Three ways to treat the 1H assignment: `known` (correct, the main result), `unaware` (the sample has another plausible assignment and the
   predictions ignore that), `aware` (predictions average over 40 plausible assignments, the right one always among them).

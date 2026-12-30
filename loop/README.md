@@ -76,24 +76,25 @@ while the predictions stay as they were.
 |---|---|---|---|---|
 | all | 1000 | 40 | 39 | 0.4 min |
 | tocsy only | 1000 | 40 | 39 | 0.4 min |
-| noesy only | 1000 | 38 | 38 | 0.4 min |
+| noesy only | 1000 | 39 | 39 | 0.4 min |
 | hsqc + hmbc only | 1000 | 40 | 40 | 0.7 min |
-| all, stress | 1000 | 40 | **36** | 0.4 min |
-| noesy only, stress | 1000 | 28 | 27 | 0.8 min |
-| hsqc + hmbc only, stress | 1000 | 40 | 39 | 0.7 min |
+| all, stress | 1000 | 40 | **37** | 0.4 min |
+| noesy only, stress | 1000 | 28 | **26** | 0.8 min |
+| hsqc + hmbc only, stress | 1000 | 40 | 40 | 0.7 min |
 | all | 30 | 40 | 38 | 0.7 min |
-| noesy only | 30 | 29 | 29 | 23 min |
-| hsqc + hmbc only | 30 | 7 | 7 | 43 min |
+| noesy only | 30 | 28 | 28 | 22 min |
+| hsqc + hmbc only | 30 | 4 | 4 | 40 min |
 
-"Median time" is until the decision or until the loop gave up.
+"Median time" is until the decision or until the loop gave up. Every row is read from `../examples/results/taxane004_stereo/replicates_*.json`.
 
 - **1H-selected HMBC** separates all four candidates at good signal. t1 values such as 1 ms make the partner carbons
   interfere differently for each candidate (`hsqc_hmbc_t1.png`).
 - **HSQC** carries almost no information here: 5.31 ppm sits on the 74.7 ppm carbon in every candidate.
 - **Confirmation with a different kind.** After a decision, `confirm()` starts again from equal odds using only kinds not yet
-  used. At SNR 1000 it contradicted all wrong decisions (1 normal, 4 stress), agreed with 38 + 35 right ones and wrongly
-  contradicted 1 + 1. Median extra time 0.7 min (normal), 0.3 min (stress).
-- **Overconfidence.** 1 to 2 wrong in 40 is more than a 0.99 threshold should give.
+  used. At SNR 1000 it contradicted the one wrong decision of the normal runs and agreed with all 39 right ones; in the stress
+  runs it contradicted 2 of the 3 wrong decisions, agreed with the third, and wrongly contradicted 2 of the 37 right ones.
+  Median extra time 0.7 min (normal), 0.5 min (stress).
+- **Overconfidence.** 1 to 3 wrong in 40 is more than a 0.99 threshold should give.
   With TOCSY alone, 5 times more parameter draws (1500 instead of 300) gave 38/39 right at SNR 30 and 39/40 at SNR 1000,
   against 40/40 and 39/40: the number of draws is not the main cause, and 40 samples are too few to measure an error rate of 1 to 5 %.
 - **tau_c.** An earlier version with a narrow prior (30 %) made NOESY alone confidently wrong in 11 of 40 stress runs. The prior
@@ -115,6 +116,12 @@ A new case should name a file of other ring shapes in `alternative_conformers`, 
   epimers, so TOCSY cannot move the alpha/beta odds. What remains is which protons are connected at all.
 - **NOESY stage.** Its integrals do not depend on J. It uses predicted distances, with a quarter of the draws in a random other
   ring shape (`../examples/alternative_conformers_taxane004.json`, up to 70 kJ/mol).
+
+**The stop rule.** A run ends at 0.99 for one structure, after the time budget, or when the experiment **ranked first** by bits per minute
+promises less than 0.005 bit (`design_multi.py`, `design_tocsy_noesy.py`, and the viewers' `engine.js`). The other options are not checked,
+so a run can end while a lower-ranked experiment would still have been worth recording: that happens in about 3 % of the ten-case runs, and
+checking the whole menu raises the share of right constitutions by 0.1 to 1.3 points (`../checks/stop_rule/`). Every result stored in this
+repository was made with the rule as it stands, so do not change the default without repeating the runs.
 
 **Adding scans.** The loop may go back to an experiment it has already measured and add scans to it. The model error is the same in every scan
 of an experiment, so only the thermal noise averages, and 2 + 8 + 32 scans give exactly the same odds as 42 at once (`test_add_scans.py`).

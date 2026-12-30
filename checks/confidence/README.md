@@ -26,7 +26,12 @@ are nearly equally good: the chosen experiment gave 3.3 % fewer bits per minute 
 was left to gain), against 64 % for an experiment drawn at random, and in the median only 2 of 26 experiments are within 10 %
 of the best. So the loop finds the few good experiments rather than the single most informative one. After a first TOCSY the
 gain of the next TOCSY is overestimated by about half as much again, and those steps reach 77 % of the best rate (23 % lost),
-because the ranking uses 60 to 300 of the 1,000 to 1,600 draws. The probabilities are not affected: the update always uses
-all draws.
+because the ranking uses 60 to 300 of the 1,000 to 1,600 draws. The noise of the ranking does not enter the update, which always uses
+all draws; the probabilities have a sampling error of their own, measured in `../convergence/`.
+
+**Reading `ranking_noise/ranking_noise_all_steps.csv`.** `fullK_pick_rel` is the rate of the chosen experiment judged with all draws,
+as a share of the best. Three of its 262 values are negative, because an experiment judged with all draws can have a negative
+estimated gain; the largest is −34. The shares quoted above count such a value as zero, which is why the 73 later TOCSY steps give
+77 % rather than the 28 % of a plain mean.
 
 Set `SBD` to the repository root if you run a script from elsewhere, and `EIG` to the folder with the rebuilt libraries.

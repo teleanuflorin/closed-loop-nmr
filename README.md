@@ -76,11 +76,11 @@ GitHub does not display HTML pages. Download the repository (Code, Download ZIP)
 
 | page in `viewers/` | molecule | candidates | stored run at signal-to-noise 1000 |
 |---|---|---|---|
-| `taxane-004.html` | abeo-taxusin | 2 structures, 4 with stereochemistry | 2 TOCSY, 1 NOESY, 0.9 min: reported structure and stereochemistry |
-| `NMRShiftDB2-064.html` | lignan lactone | 4 structures, 16 with stereochemistry | 1 TOCSY, 3 NOESY, 1.5 min: reported structure and stereochemistry |
+| `taxane-004.html` | abeo-taxusin | 2 structures, 4 with stereochemistry | 1 TOCSY, 1 NOESY, 39 s: reported structure and stereochemistry (the run of Fig. 2) |
+| `NMRShiftDB2-064.html` | lignan lactone | 4 structures, 16 with stereochemistry | 4 TOCSY, 2 NOESY, 1.8 min: reported structure and stereochemistry |
 | `NMRShiftDB2-204.html` | acetyl octalin diol | 3 structures, 12 with stereochemistry | 1 TOCSY, 2 NOESY, 1.0 min: reported structure and stereochemistry |
 | `NMRShiftDB2-247.html` | altenuene-type lactone | 4 structures, 7 with stereochemistry | 2 TOCSY, 2 NOESY, 1.2 min: reported structure and stereochemistry |
-| `NMRShiftDB2-257.html` | zerumbone | 4 structures, 16 with stereochemistry | 1 TOCSY, 1 NOESY, 0.6 min: reported structure and stereochemistry |
+| `NMRShiftDB2-257.html` | zerumbone | 4 structures, 16 with stereochemistry | 1 TOCSY, 2 NOESY, 1.0 min: reported structure and stereochemistry |
 | `NMRShiftDB2-289.html` | dihydrofuran ester | 2 structures | 4 TOCSY, 2 NOESY, 1.8 min: reported structure |
 | `NMRexp-056.html` | sulfinyl enamine | 4 structures, 12 with stereochemistry | 2 TOCSY, 1 NOESY, 0.9 min: reported structure and stereochemistry |
 | `NMRexp-110.html` | piperidinyl cinnamamide | 4 structures, 8 with stereochemistry | 1 TOCSY, 1 NOESY, 0.6 min: reported structure and stereochemistry |
@@ -112,8 +112,8 @@ Each step also shows **which proton is which**: every candidate is drawn with th
 | New draws of the unknown parameters | simulated, 1000, 100, 30 | the means move by less than their intervals, single runs change in 2 to 12 % of cases | `checks/convergence/` |
 | Rehearsal on four compounds that could be bought | simulated, 1000 and 100 | right in 6 to 10 of 10 runs per compound and noise level, except isopimpinellin at 100, which decides nothing | `real_sample/four_compound_rehearsal/` |
 | Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20. Provisional: run with the older baseline fit and the older shape set | `real_sample/zerumbone_rehearsal/` |
-| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000. Right in 96, 89 and 56 % of 200 runs at 1000, 100 and 30 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
-| Taxane J-053, 6-OH or 7-OH | measured COSY, HMBC, NOESY | 7-OH, as in the published revision. Not a blind test | `published_spectra/j053/` |
+| Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments and 52 s at 1000 in the run of `examples/summary_figure/`, 2 experiments and 39 s in the run of Fig. 2. Right in 96, 89 and 56 % of 200 runs at 1000, 100 and 30 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
+| Taxane J-053, 6-OH or 7-OH, α or β | measured 1H, COSY, HMBC, NOESY | 7-OH, as in the published revision (ln Bayes factor 17.1), and 7β among the four epimers at 0.9998. Not a blind test | `published_spectra/j053/` |
 | AJK-070, 4-vinyl or 2-vinyl pyrimidine, or neither | measured HMBC | undecided | `published_spectra/ajk070/` |
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.

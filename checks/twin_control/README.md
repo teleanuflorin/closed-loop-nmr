@@ -1,6 +1,6 @@
 # Identical-twin control: what the stopping rule and the estimator cannot see
 
-> **Old proton names**, see [`LABEL_FIX.md`](../../LABEL_FIX.md). Repeating the control with the corrected names: a twin passed 0.99 in 2 of 100 NOESY runs, against 5 of 100 with the old names. The eight published runs below, highest 0.955, were luck of eight runs.
+> **The eight published runs below use the old proton names**, see [`LABEL_FIX.md`](../../LABEL_FIX.md). The control was repeated with the corrected names, outside this repository but with its results stored here in `corrected/`: in 100 NOESY runs a twin passed 0.99 twice, against 5 of 100 with the old names, so the published "never above 0.955" was luck of eight runs. In 100 runs the right constitution was still found 99 times, and the mean probability of the true twin was 0.44, close to the honest ceiling of 0.5.
 
 
 `make_twins.py` duplicates a candidate exactly, so that **no experiment of any kind can tell the twins apart**. The honest
@@ -19,3 +19,20 @@ ceiling is then 0.5 for a single twin, and any run that passes 0.99 on one of th
 part of this paper and is kept out of this repository, so the twin runs cannot be repeated with the code here as it stands;
 the twin cases and the results of every run are stored instead. `make_twins.py` itself needs nothing but a case file.
 Simulated data only.
+
+## The repeat with the corrected names (`corrected/`)
+
+Taxane-004 twinned as above, signal-to-noise 1000, one menu per file. `r100_new.json` and `r100_old.json` are 100 runs each with
+a NOESY-only menu, corrected and old names; `new_*.json` and `old_*.json` are the eight-run sets and the sweeps of the whole menu.
+Each file holds a summary and every run with its steps.
+
+| | corrected names | old names |
+|---|---|---|
+| NOESY only, 100 runs: twin above 0.99 | 2 | 5 |
+| the same: right constitution | 99 | 97 |
+| the same: mean probability of the true twin (ceiling 0.5) | 0.44 | 0.47 |
+| NOESY only, 8 runs: highest probability of a twin | 0.998 | 0.999 |
+| TOCSY only, 8 runs: highest probability of a twin | 0.89 | 0.99 |
+
+The eight-run sets are too small to compare; the 100-run pair is the one to read. These runs come from the same driver as the
+published ones, which is not part of this repository.
