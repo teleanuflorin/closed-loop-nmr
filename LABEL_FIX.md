@@ -31,6 +31,7 @@ only names. `gencase.py` keeps the old behaviour under `FIX_LABELS=0`.
 | `checks/extra_tests/` (tests 1, 3 and 4), `checks/ring_shapes/`, `checks/right_structure_missing/`, `checks/confidence/` | repeated on 2026-12-29 and 30 with the same rules, samples and seeds |
 | `checks/convergence/`, `checks/relaxation/` | new checks, made with the corrected names from the start |
 | `chefnmr2_ten_cases/figures/`, `examples/summary_figure/taxane004_protocol_results.png`, `figures/viewer_taxane004.png` | redrawn from the corrected runs with the repository's own scripts |
+| `chefnmr2_ten_cases/summary_ten_cases.pdf` | rebuilt by the new `chefnmr2_ten_cases/code/make_summary_pdf.py`, which reads every number from `cases/*/runs.json` |
 
 Nine of the ten molecules are affected; SpecTeach-190 is not (its two protons share a peak).
 
@@ -71,9 +72,6 @@ These were **not** repeated. They say so in their own READMEs:
   they were run.
 - Test 2 of `checks/extra_tests/` (the "none of these" test with the old baseline fit, `results/none.jsonl`). Its successor,
   `checks/right_structure_missing/`, was repeated, and that is the version the paper quotes.
-- `chefnmr2_ten_cases/summary_ten_cases.pdf`, the two-page typeset summary of 2026-12-24. It was not made by any script in
-  this repository, so it still shows the old figures and numbers (98 / 94 / 86 % right). `README.md` and the figures in
-  `chefnmr2_ten_cases/figures/` are the corrected version of the same thing.
 
 `examples/summary_figure/bayes_nmr_summary.png` is unaffected: it shows the TOCSY and HMBC panels of the first taxane study,
 whose couplings were typed in by hand, and its "39 of 40 right" still matches the corrected runs.
