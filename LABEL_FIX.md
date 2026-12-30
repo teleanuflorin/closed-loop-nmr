@@ -32,6 +32,7 @@ only names. `gencase.py` keeps the old behaviour under `FIX_LABELS=0`.
 | `checks/convergence/`, `checks/relaxation/` | new checks, made with the corrected names from the start |
 | `chefnmr2_ten_cases/figures/`, `examples/summary_figure/taxane004_protocol_results.png`, `figures/viewer_taxane004.png` | redrawn from the corrected runs with the repository's own scripts |
 | `chefnmr2_ten_cases/summary_ten_cases.pdf` | rebuilt by the new `chefnmr2_ten_cases/code/make_summary_pdf.py`, which reads every number from `cases/*/runs.json` |
+| `real_sample/ring_shapes.py`, `real_sample/make_case.py` | the program for **measured** samples, corrected on 30 December and tested in `checks/real_sample_names/` |
 
 Nine of the ten molecules are affected; SpecTeach-190 is not (its two protons share a peak).
 
@@ -69,7 +70,9 @@ These were **not** repeated. They say so in their own READMEs:
   100 NOESY runs with the corrected names, against 5 of 100 with the old ones, so the published eight runs that reached at
   most 0.955 were luck of eight runs.
 - `real_sample/zerumbone_rehearsal/` and `real_sample/four_compound_rehearsal/`: rehearsals of planned measurements, kept as
-  they were run.
+  they were run. **Their case files hold the old names, as does every case file built with `real_sample/make_case.py` before
+  30 December. Build the case again before a real measurement.** In 200 simulated samples the correction made no clear
+  difference to what the program decides (`checks/real_sample_names/`).
 - Test 2 of `checks/extra_tests/` (the "none of these" test with the old baseline fit, `results/none.jsonl`). Its successor,
   `checks/right_structure_missing/`, was repeated, and that is the version the paper quotes.
 
