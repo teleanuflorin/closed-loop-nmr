@@ -5,9 +5,9 @@ ChefNMR2 repository. Every follow-up TOCSY and NOESY here is simulated with Spyn
 
 > **Corrected proton names, 2026-12-29.** `cases/<id>/case.json`, `runs.json` and `log.txt` are the runs repeated after the CH2
 > naming fault of [`LABEL_FIX.md`](../LABEL_FIX.md) was corrected; the runs before it are in the Git history at commit `e060a75`.
-> The figures in `figures/` were redrawn from the corrected runs with `code/make_case_figure.py` and `code/make_summary_figures.py`.
-> `summary_ten_cases.pdf`, the typeset two-page summary of 2026-12-24, was not made by a script here and still shows the old
-> figures and numbers (98 / 94 / 86 % right instead of 98 / 93 / 85).
+> The figures in `figures/` were redrawn from the corrected runs with `code/make_case_figure.py` and `code/make_summary_figures.py`,
+> and `summary_ten_cases.pdf` with the new `code/make_summary_pdf.py`, which computes every number in it from `cases/*/runs.json`
+> (needs reportlab). The first version of that summary, typeset by hand on 2026-12-24, quoted 98 / 94 / 86 % right.
 
 ## Default for real samples: average over the 1H assignment
 The loop treats the 1H assignment as uncertain by default. `code/run_case.py` therefore runs only the `aware` mode
@@ -30,7 +30,8 @@ unless told otherwise: every prediction averages over the plausible assignments 
   - `ten_cases_ranked_candidates.csv` inputs and full ranked candidate list of the ten cases
   - `screen_12_samples.jsonl` 67 molecules, 12 ChefNMR2 samples each; `ranking_100_samples.jsonl` the 17 ambiguous ones, 100 samples
 - `cases/<id>/` `case.json` (hypotheses, spin systems, shifts, geometries), `runs.json` (every simulated run and the counts), `log.txt`
-- `code/` everything needed to repeat it
+- `code/` everything needed to repeat it, including `make_case_figure.py`, `make_summary_figures.py` and `make_summary_pdf.py`,
+  which writes the two-page `summary_ten_cases.pdf` from the stored runs and the two summary figures (`python3 code/make_summary_pdf.py`, needs reportlab)
 
 ## How the ten were chosen
 1. The repository holds no ranked candidates, so ChefNMR2 was run here (public checkpoints, CPU, bfloat16).
