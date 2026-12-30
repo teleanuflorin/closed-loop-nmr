@@ -28,6 +28,9 @@ only names. `gencase.py` keeps the old behaviour under `FIX_LABELS=0`.
 | `examples/results/taxane004_stereo_protocol/`, `examples/results/taxane004_stereo/`, `examples/results/taxane004_tocsy_noesy/` | taxane-004 runs, repeated |
 | `chefnmr2_ten_cases/cases/<id>/case.json`, `runs.json`, `log.txt` | all ten molecules rerun: 50 samples per constitution, assignment known, averaged and ignored, at signal-to-noise 1000, 100 and 30, with the engine, seeds and settings of the published runs |
 | `viewers/*.html` | exported again from the corrected runs |
+| `checks/extra_tests/` (tests 1, 3 and 4), `checks/ring_shapes/`, `checks/right_structure_missing/`, `checks/confidence/` | repeated on 2026-12-29 and 30 with the same rules, samples and seeds |
+| `checks/convergence/`, `checks/relaxation/` | new checks, made with the corrected names from the start |
+| `chefnmr2_ten_cases/figures/`, `examples/summary_figure/taxane004_protocol_results.png`, `figures/viewer_taxane004.png` | redrawn from the corrected runs with the repository's own scripts |
 
 Nine of the ten molecules are affected; SpecTeach-190 is not (its two protons share a peak).
 
@@ -56,26 +59,24 @@ Taxane-004 moves most at low signal: right in **56 %** of 200 runs at signal-to-
 64 %, and the median time of the protocol runs is 2.4 and 18 min instead of 2.2 and 15 min. At 1000
 and 100 it is unchanged (96 and 89 %). Wrong runs: 2 of 600, not 1.
 
-The full comparison, number by number, is in the working folder of the rerun (not in this
-repository): `label_fix_2026-12-29/README.md` and `ten_cases/full_rerun/README.md`.
-
 ## What still rests on the old names
 
-These were **not** rerun. Their stored results, tables and figures come from runs made with the
-faulty names, and they say so in their own READMEs:
+These were **not** repeated. They say so in their own READMEs:
 
-- `checks/extra_tests/` (stress, choice of experiments, assignment, "none of these")
-- `checks/ring_shapes/`, `checks/right_structure_missing/`, `checks/confidence/`, `checks/twin_control/`
-- `real_sample/zerumbone_rehearsal/` and `real_sample/four_compound_rehearsal/`
-- the figures in `chefnmr2_ten_cases/figures/`, `chefnmr2_ten_cases/summary_ten_cases.pdf` and
-  `examples/summary_figure/`
+- `checks/twin_control/`: its runs were made with a driver that is not part of this repository (see its README), so they
+  cannot be repeated with the code kept here. The control was repeated outside the repository: a twin passed 0.99 in 2 of
+  100 NOESY runs with the corrected names, against 5 of 100 with the old ones, so the published eight runs that reached at
+  most 0.955 were luck of eight runs.
+- `real_sample/zerumbone_rehearsal/` and `real_sample/four_compound_rehearsal/`: rehearsals of planned measurements, kept as
+  they were run.
+- Test 2 of `checks/extra_tests/` (the "none of these" test with the old baseline fit, `results/none.jsonl`). Its successor,
+  `checks/right_structure_missing/`, was repeated, and that is the version the paper quotes.
+- `chefnmr2_ten_cases/summary_ten_cases.pdf`, the two-page typeset summary of 2026-12-24. It was not made by any script in
+  this repository, so it still shows the old figures and numbers (98 / 94 / 86 % right). `README.md` and the figures in
+  `chefnmr2_ten_cases/figures/` are the corrected version of the same thing.
 
-So a table that mixes the two, for example the "as predicted" row of
-`checks/extra_tests/TABLES.md` against the new `chefnmr2_ten_cases` numbers, no longer agrees to the
-last point (93.5 against 93.0 % at signal-to-noise 100). `checks/extra_tests/code/tables.py` and
-`checks/confidence/` read `chefnmr2_ten_cases/cases/<id>/runs.json`, so running them now gives
-numbers for the corrected runs, not the stored ones.
+`examples/summary_figure/bayes_nmr_summary.png` is unaffected: it shows the TOCSY and HMBC panels of the first taxane study,
+whose couplings were typed in by hand, and its "39 of 40 right" still matches the corrected runs.
 
-Found while checking, and not caused by the names: the identical-twin control of
-`checks/twin_control/` passed 0.99 on a twin in 5 of 100 runs with the old names and 2 of 100 with
-the corrected ones. The eight published runs that reached at most 0.955 were luck of eight runs.
+The full comparison of the rerun, number by number, is in the working folder of the rerun (not in this repository):
+`label_fix_2026-12-29/README.md`, `ten_cases/full_rerun/README.md` and the README of each test folder beside it.

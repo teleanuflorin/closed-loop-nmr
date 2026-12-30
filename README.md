@@ -101,12 +101,14 @@ Each step also shows **which proton is which**: every candidate is drawn with th
 | Ten ambiguous ChefNMR2 cases, ¹H assignment known | simulated follow-up | right / wrong: 98 / 0.4 % at signal-to-noise 1000, 93 / 0.5 % at 100, 85 / 0.1 % at 30 | `chefnmr2_ten_cases/` |
 | The same, assignment uncertain and averaged over | simulated, 1000, 100, 30 | 93 / 1.6 %, 87 / 1.5 %, 80 / 0.5 % | same, `checks/extra_tests/` |
 | The same, assignment wrong and unnoticed | simulated, 1000, 100, 30 | 63 / 34 %, 60 / 33 %, 56 / 29 % | same |
-| Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.3 and 4.0 %, instead of 0.3 and 0.4 % | `checks/extra_tests/` |
-| Chosen experiments or random ones with typical scan numbers | simulated, 1000, 100, 30 | right 98, 94, 86 % against 98, 85, 73 %. Median time 0.65, 2.0, 6.9 min against 1.4, 4.8, 9.4 min | same |
-| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 85 of 152 runs (56 %). With a stricter rule 38 of 152 (25 %) | `checks/right_structure_missing/` |
-| What a stated probability is worth | simulated, all 14,850 runs | structures accepted at 0.99 were right in 99.8 % of runs with a known assignment, 98.8 % with averaged assignments, 63 % when the assignment uncertainty is ignored | `checks/confidence/` |
-| Control in which a candidate is duplicated exactly | simulated, 1000 | neither menu passed 0.99 on a twin, but one reached 0.955, so the rule is not safe by construction | `checks/twin_control/` |
-| More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 4.5 and 4.2 %, against 11.0 and 7.5 % | `checks/ring_shapes/` |
+| Stress: couplings, conformer and distances wrong together | simulated, 1000, 100 | wrong 4.7 and 4.0 %, instead of 0.3 and 0.5 % | `checks/extra_tests/` |
+| Chosen experiments or random ones with typical scan numbers | simulated, 1000, 100, 30 | right 98, 93, 85 % against 97, 86, 76 %. Median time 0.66, 1.9, 6.9 min against 1.4, 4.7, 10.2 min | same |
+| Right structure missing from the candidates | simulated, 1000 and 100 | a wrong structure accepted in 86 of 153 runs (56 %). With a stricter rule 42 of 153 (27 %) | `checks/right_structure_missing/` |
+| What a stated probability is worth | simulated, all 14,850 runs | structures accepted at 0.99 were right in 99.7 % of runs with a known assignment, 98.6 % with averaged assignments, 63 % when the assignment uncertainty is ignored | `checks/confidence/` |
+| Control in which a candidate is duplicated exactly | simulated, 1000 | a twin passed 0.99 in 2 of 100 NOESY runs, so the rule is not safe by construction | `checks/twin_control/` |
+| More 3D ring shapes per candidate | simulated, 1000 and 100 | wrong configurations when the true shape is not predicted: 3.4 and 4.0 %, against 9.3 and 6.7 % | `checks/ring_shapes/` |
+| Relaxation during the TOCSY mixing, left out of the model | simulated, 1000, 100, 30 | right changes by at most 1.1 points, upwards | `checks/relaxation/` |
+| New draws of the unknown parameters | simulated, 1000, 100, 30 | the means move by less than their intervals, single runs change in 2 to 12 % of cases | `checks/convergence/` |
 | Rehearsal on four compounds that could be bought | simulated, 1000 and 100 | right in 6 to 10 of 10 runs per compound and noise level, except isopimpinellin at 100, which decides nothing | `real_sample/four_compound_rehearsal/` |
 | Zerumbone, rehearsal of a first real measurement | simulated, 1000 and 100 | right in 20 of 20 runs. With zerumbone left out of the candidates, a wrong structure passed 0.99 in 7 of 20. Provisional: run with the older baseline fit and the older shape set | `real_sample/zerumbone_rehearsal/` |
 | Taxane-004, 5-OAc or 7-OAc, α or β | simulated follow-up | 5α-OAc, the reported structure, in 3 experiments at 1000. Right in 96, 89 and 56 % of 200 runs at 1000, 100 and 30 | `examples/results/taxane004_stereo_protocol/`, `examples/summary_figure/` |
@@ -115,20 +117,22 @@ Each step also shows **which proton is which**: every candidate is drawn with th
 
 The percentages are means over the ten cases and count the connectivity. The rest is undecided.
 
-The ten-case and taxane-004 rows come from runs repeated on 2026-12-29, after a fault in the naming of the two
-protons of a CH₂ was corrected ([`LABEL_FIX.md`](LABEL_FIX.md)). The conclusions are unchanged; the largest
-move is the full structure of taxane-004 at signal-to-noise 30, 64 % to 56 %. The other rows of this table, the
-figures and everything under `checks/` were **not** repeated and still come from runs made with the old names, so
-they no longer agree with the ten-case rows to the last point. `LABEL_FIX.md` lists which ones.
+Every row and every figure comes from runs repeated on 2026-12-29 and 30, after a fault in the naming of the two
+protons of a CH₂ was corrected ([`LABEL_FIX.md`](LABEL_FIX.md)). The conclusions are unchanged; the largest move
+is the full structure of taxane-004 at signal-to-noise 30, 64 % to 56 %. Three things still rest on the old
+names and say so in their own place: the twin control, the two rehearsals in `real_sample/`, and the superseded
+"none of these" test 2 of `checks/extra_tests/`. `LABEL_FIX.md` lists them.
 
 **Main limits.**
 
 - The simulated samples come from the same model as the predictions, so real error rates will be higher. The stress test changes couplings, conformers and distances, but not artefacts, impurities or wrong peak lists.
-- **The right structure must be among the candidates.** With it left out from the start, the present rule (0.99) accepted a wrong structure in 85 of 152 runs (56 %, eight cases that keep at least two candidates). A stricter rule asks for 0.999 after three more NOESY scans and adds a "none of these" candidate. It still accepted a wrong one in 38 of 152 (25 %), and it accepts the right structure less often when that is listed (76 % instead of 88 %). The stricter rule is a test and is not the default in `real_sample/`. The same rehearsal on four other compounds gives the same picture.
+- **The right structure must be among the candidates.** With it left out from the start, the present rule (0.99) accepted a wrong structure in 86 of 153 runs (56 %, eight cases that keep at least two candidates). A stricter rule asks for 0.999 after three more NOESY scans and adds a "none of these" candidate. It still accepted a wrong one in 42 of 153 (27 %), and it accepts the right structure less often when that is listed (75 % instead of 89 %). The stricter rule is a test and is not the default in `real_sample/`. The same rehearsal on four other compounds gives the same picture.
 - An earlier and smaller test in `real_sample/README.md` gives 21 of 47. It reused spectra chosen with the right structure listed, so the two counts are not the same test.
-- Stereochemistry is weak when the true ring shape is missing from the predictions. With more shapes per candidate, the default since 2026-12-25, the configuration is wrong in 4.5 % of samples at signal-to-noise 1000 and 4.2 % at 100, against 11.0 and 7.5 % before, and the price is more undecided samples (`checks/ring_shapes/`).
-- **Taken as a whole chain**, with the ChefNMR2 list as it comes, the estimate is 65 % right and 15 % wrong structures at 0.99, or 56 % and 6 % under the stricter rule (`checks/confidence/`). It is an estimate, not a result: the two rates behind it come from different sets of molecules.
-- The ranking of experiments is itself noisy: in two of three decisions the best experiment leads by less than twice its standard error, so the loop finds the few good experiments rather than the single best one (`checks/confidence/ranking_noise/`). The probabilities are not affected.
+- Stereochemistry is weak when the true ring shape is missing from the predictions. With more shapes per candidate, the default since 2026-12-25, the configuration is wrong in 3.4 % of samples at signal-to-noise 1000 and 4.0 % at 100, against 9.3 and 6.7 % before, and the price is more undecided samples (`checks/ring_shapes/`).
+- **Taken as a whole chain**, with the ChefNMR2 list as it comes, the estimate is 66 % right and 15 % wrong structures at 0.99, or 56 % and 8 % under the stricter rule (`checks/confidence/`). It is an estimate, not a result: the two rates behind it come from different sets of molecules.
+- The ranking of experiments is itself noisy: in nearly two of three decisions the best experiment leads by less than twice its standard error, so the loop finds the few good experiments rather than the single best one (`checks/confidence/ranking_noise/`). The update does not use the shortened set of draws that the ranking uses.
+- **A single run is not reproducible to the last digit.** With a new set of parameter draws the log-odds of the true structure moves by about 1.3 nats in the median, 2 to 12 % of runs end on another outcome, and 8 % of the structures accepted at 0.99 are left undecided. The means over the ten cases move by less than their intervals (`checks/convergence/`).
+- Relaxation during the selective TOCSY mixing is left out of the model. Putting it in changes the mean share of right structures by at most 1.1 points, upwards, so the approximation does not flatter the results (`checks/relaxation/`).
 - Automatic ¹H assignment is right for only 64 % of proton groups. A wrong assignment that goes unnoticed gives about a third wrong structures at every signal-to-noise, so the loop averages over plausible assignments.
 
 ## Run it

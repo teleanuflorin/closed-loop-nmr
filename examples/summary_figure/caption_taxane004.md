@@ -14,11 +14,11 @@ is simulated too.
 candidate, drawn without noise. Tall peaks, including the selected one, are clipped. Shading: regions that are integrated for the update.
 
 (e) Probability after each round, with the total time. The ChefNMR2 votes (7-OAc 0.75, 5-OAc 0.25) were split equally over the epimers, an
-assumption. Dotted line: 0.99. The example is the first simulated 5α sample that needed one TOCSY and one NOESY, at signal-to-noise 1000.
+assumption. Dotted line: 0.99. The example is the simulated 5α sample whose two spectra lie nearest the median of all 50, among those that needed one TOCSY and one NOESY, at signal-to-noise 1000.
 
 (f) Share of samples decided correctly within a given spectrometer time. 200 simulated samples (50 per candidate) at each signal-to-noise, which is
 that of one proton in one scan. Medians include undecided samples, up to the end of their run. Runs can pass 1 h because the last experiment may be
 long. "Wrong" means a wrong candidate above 0.99. The samples come from the same model as the predictions, so these numbers are a best case.
-When the sample's couplings were off by about 3 Hz (signal-to-noise 1000), 191 of 200 were right, none wrong and 9 undecided.
+When the sample's couplings were off by about 3 Hz (signal-to-noise 1000), 188 of 200 were right, none wrong and 12 undecided.
 
 The NOESY model has no zero-quantum artefacts.

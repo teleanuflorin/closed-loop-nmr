@@ -20,12 +20,21 @@ AI, EXP = "#ECE8F4", "#E4F0E8"           # card tints: computer, spectrometer
 
 
 def example():
-    """First 5a sample 'as predicted' that took the usual one TOCSY and one NOESY (the run fig_tocsy_noesy.py shows)."""
+    """A 5a sample 'as predicted' that took the usual one TOCSY and one NOESY: of those, the one whose two spectra lie nearest
+    the median of all 50 samples, region by region, as for the predictions (2026-12-29; it used to be the first such run)."""
     runs = json.load(open(RES / "TOCSY_then_NOESY_snr1000.json"))["runs"]
     own = [r for r in runs if r["truth"] == 3 and r["sample"] == "as predicted"]
-    n = next(i for i, r in enumerate(own) if len(r["steps"]) == 2 and r["steps"][-1]["p"][3] > .99)
     pairs = [[s["experiment"] for s in r["steps"]] for r in own]
-    assert pairs[n] == PAIR and max(map(pairs.count, pairs)) == pairs.count(PAIR)       # also the commonest sequence
+    assert max(map(pairs.count, pairs)) == pairs.count(PAIR)                            # the commonest sequence
+    sys.path.insert(0, str(ROOT.parent / "loop")); cwd = os.getcwd(); os.chdir(ROOT)
+    import selexp, seltocsy, design_tocsy_noesy as D
+    case = seltocsy.load_case("case_taxane004_stereo.json"); os.chdir(cwd)
+    tr = np.load(RES / "library.npz")["tr"][0, 3]
+    lab = [e.label() for e in selexp.Library(D.sub(case, "tocsy")).exps] + [e.label() for e in selexp.Library(D.sub(case, "noesy")).exps]
+    dist = 0
+    for q in PAIR:
+        m = tr[:, lab.index(q)]; p = np.percentile(m, [10, 50, 90], axis=0); w = np.maximum(p[2] - p[0], .1 * np.abs(p[1]).max()); dist = dist + (((m - p[1]) / w) ** 2).sum(1)
+    n = min((i for i in range(len(own)) if pairs[i] == PAIR and own[i]["steps"][-1]["p"][3] > .99), key=lambda i: dist[i])
     return n, own[n]
 
 
@@ -133,9 +142,9 @@ def bottom(fig, run, T):
     for k, snr in enumerate((1000, 100, 30)):
         t, n, ok, dec = outcomes(snr); v = np.sort(t[ok]); c, ls = C[snr]; yy = y + .28 + .17 * k
         ax.step(np.r_[.5, v, 220], np.r_[0, np.arange(1, len(v) + 1), len(v)] / 2, where="post", color=c, ls=ls, lw=1.4)
-        for x, s in zip(cols, (f"{np.median(t):.1f}" if np.median(t) < 10 else f"{np.median(t):.0f}", f"{np.median(n):.0f}", f"{ok.sum() / 2:.0f}", f"{(dec & ~ok).sum() / 2:.1f}".replace("0.0", "0"))): text(fig, x, yy, s, ha="center")
+        for x, s in zip(cols, (f"{np.median(t):.2f}" if np.median(t) < 1 else f"{np.median(t):.1f}" if np.median(t) < 10 else f"{np.median(t):.0f}", f"{np.median(n):.0f}", f"{np.floor(ok.sum() / 2 + .5):.0f}", f"{(dec & ~ok).sum() / 2:.1f}".replace("0.0", "0"))): text(fig, x, yy, s, ha="center")
         fig.add_artist(plt.Line2D([5.0 / M.W, 5.16 / M.W], [1 - (yy + .05) / M.H] * 2, color=c, ls=ls, lw=1.4))
-        ax.text(*{1000: (.8, 68), 100: (4.2, 66), 30: (16, 30)}[snr], f"{snr}", color=c, va="center", fontsize=7)
+        ax.text(*{1000: (.8, 68), 100: (4.2, 66), 30: (16, 15)}[snr], f"{snr}", color=c, va="center", fontsize=7)
     ax.set_xscale("log"); ax.set_xlim(.5, 220); ax.set_ylim(0, 104); ax.set_yticks([0, 50, 100]); ax.set_xticks([1, 10, 100], ["1", "10", "100"]); ax.minorticks_off(); ax.set_ylabel("Right (%)"); ax.tick_params(pad=1.5)
     text(fig, 4.11, y + H + .19, "spectrometer time (min)", ha="center"); text(fig, 5.03, y + H + .19, "the remaining samples stay undecided", color=GREY)
 
