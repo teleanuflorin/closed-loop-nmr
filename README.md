@@ -1,7 +1,7 @@
 # Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments
 
 The code, results and step-by-step pages of the paper of that title, by Florin Teleanu, Kushal Seetharam, Haribabu Arthanari and
-Alexej Jerschow. The paper is not posted yet, so there is no link to it here.
+Alexej Jerschow: [arXiv:2612.48764](https://arxiv.org/abs/2612.48764).
 
 [ChefNMR2](https://github.com/ml-struct-bio/chefnmr2) proposes candidate structures from 1D ¹H and ¹³C peak lists. When no candidate clearly wins, this code
 
@@ -163,9 +163,10 @@ The loop may add scans to an experiment it has already measured. All stored resu
 
 ## How to cite
 
-Until the paper is posted, cite it as Florin Teleanu, Kushal Seetharam, Haribabu Arthanari and Alexej Jerschow, "Beyond AI
-structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments" (2026), and this repository by its
-address. [CITATION.cff](CITATION.cff) holds the same in machine-readable form.
+Cite the paper: Florin Teleanu, Kushal Seetharam, Haribabu Arthanari and Alexej Jerschow, "Beyond AI structure prediction:
+Resolving ambiguity with an adaptive Bayesian loop of NMR experiments", arXiv:2612.48764 (2026),
+<https://arxiv.org/abs/2612.48764>. [CITATION.cff](CITATION.cff) holds the same in machine-readable form, and this repository
+can be cited by its address.
 
 ## Licence
 
