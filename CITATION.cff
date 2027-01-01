@@ -18,6 +18,12 @@ preferred-citation:
   type: article
   title: "Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments"
   year: 2026
+  journal: "arXiv"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.48764"
+      description: "arXiv preprint, v1, 30 December 2026"
+  url: "https://arxiv.org/abs/2612.48764"
   authors:
     - family-names: Teleanu
       given-names: Florin
